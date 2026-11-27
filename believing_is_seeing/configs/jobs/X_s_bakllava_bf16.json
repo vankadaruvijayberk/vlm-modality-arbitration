@@ -1,0 +1,27 @@
+{
+ "job_id": "X_s_bakllava_bf16",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 12,
+ "parameters": {
+  "MODEL_TAG": "bakllava_x",
+  "CKPT": "llava-hf/bakLlava-v1-hf",
+  "ARCH": "llava",
+  "ARCH_LABEL": "BakLLaVA (adapter code)",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "S"
+  ],
+  "X_DTYPE": "bfloat16",
+  "ATTN_IMPL": "sdpa",
+  "S_TAG": "bf16"
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 10.0,
+ "gpu_required": true
+}

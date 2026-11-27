@@ -1,0 +1,29 @@
+{
+ "job_id": "V_bakllava",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 13,
+ "parameters": {
+  "MODEL_TAG": "bakllava_x",
+  "CKPT": "llava-hf/bakLlava-v1-hf",
+  "ARCH": "llava",
+  "ARCH_LABEL": "BakLLaVA (adapter code)",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "G",
+   "F"
+  ],
+  "DOSE_SOURCE": "vilp",
+  "X_DTYPE": "bfloat16",
+  "ATTN_IMPL": "sdpa",
+  "DOSE_AT": 336
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 2.0,
+ "gpu_required": true
+}

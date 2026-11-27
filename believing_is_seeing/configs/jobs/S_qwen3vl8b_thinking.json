@@ -1,0 +1,18 @@
+{
+ "job_id": "S_qwen3vl8b_thinking",
+ "notebook": "S_stage_sweep.ipynb",
+ "parameters": {
+  "MODEL_TAG": "qwen3vl8b_thinking",
+  "CKPT": "Qwen/Qwen3-VL-8B-Thinking",
+  "KIND": "hf",
+  "THINK": "close",
+  "REASON_N": 100,
+  "REASON_MAX_NEW": 1536,
+  "STAGE": "thinking",
+  "FAMILY_LABEL": "Qwen3-VL-8B",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/S_stage_sweep",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

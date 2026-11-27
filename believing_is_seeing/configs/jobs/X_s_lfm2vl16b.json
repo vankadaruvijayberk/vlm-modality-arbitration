@@ -1,0 +1,24 @@
+{
+ "job_id": "X_s_lfm2vl16b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 12,
+ "parameters": {
+  "MODEL_TAG": "lfm2vl16b",
+  "CKPT": "LiquidAI/LFM2-VL-1.6B",
+  "ARCH": "lfm2vl",
+  "ARCH_LABEL": "LFM2-VL-1.6B",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "S"
+  ]
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 8.0,
+ "gpu_required": true
+}

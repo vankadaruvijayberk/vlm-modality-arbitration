@@ -1,0 +1,31 @@
+{
+ "job_id": "X_bakllava_common",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "bakllava_x",
+  "CKPT": "llava-hf/bakLlava-v1-hf",
+  "ARCH": "llava",
+  "ARCH_LABEL": "BakLLaVA (common protocol)",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B",
+   "H",
+   "E",
+   "T"
+  ],
+  "H_RAND": 20,
+  "X_DTYPE": "bfloat16",
+  "ATTN_IMPL": "sdpa",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

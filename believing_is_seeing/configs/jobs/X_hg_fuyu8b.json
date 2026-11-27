@@ -1,0 +1,27 @@
+{
+ "job_id": "X_hg_fuyu8b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 9,
+ "parameters": {
+  "MODEL_TAG": "fuyu8b",
+  "CKPT": "adept/fuyu-8b",
+  "ARCH": "fuyu",
+  "ARCH_LABEL": "Fuyu-8B",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "H"
+  ],
+  "H_RAND": 20,
+  "H_SELECT": "grad",
+  "H_VERIFY": 30
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

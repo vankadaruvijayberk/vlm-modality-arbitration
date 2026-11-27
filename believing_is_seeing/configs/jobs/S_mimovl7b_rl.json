@@ -1,0 +1,18 @@
+{
+ "job_id": "S_mimovl7b_rl",
+ "notebook": "S_stage_sweep.ipynb",
+ "parameters": {
+  "MODEL_TAG": "mimovl7b_rl",
+  "CKPT": "XiaomiMiMo/MiMo-VL-7B-RL",
+  "KIND": "hf",
+  "THINK": "empty",
+  "REASON_N": 100,
+  "REASON_MAX_NEW": 1536,
+  "STAGE": "rl",
+  "FAMILY_LABEL": "MiMo-VL-7B",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/S_stage_sweep",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

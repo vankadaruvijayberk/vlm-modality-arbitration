@@ -1,0 +1,14 @@
+{
+ "job_id": "AT_qwen25vl7b",
+ "notebook": "AT_arbtrace.ipynb",
+ "parameters": {
+  "MODEL_TAG": "qwen25vl7b",
+  "N_IMAGES": 500,
+  "MAX_NEW": 160,
+  "GRAD": true,
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/AT_arbtrace",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

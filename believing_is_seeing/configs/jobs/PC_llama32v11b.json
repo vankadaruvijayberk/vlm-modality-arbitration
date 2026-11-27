@@ -1,0 +1,31 @@
+{
+ "job_id": "PC_llama32v11b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "llama32v11b",
+  "CKPT": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "ARCH": "mllama",
+  "ARCH_LABEL": "Llama-3.2-11B-Vision-Instruct",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "DOSE_AT": 560,
+  "N_BASE": "blur8",
+  "N_FAMS": {
+   "restore": [
+    1
+   ]
+  },
+  "RUN_UNITS": [
+   "O",
+   "N"
+  ],
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 2.5,
+ "gpu_required": true
+}

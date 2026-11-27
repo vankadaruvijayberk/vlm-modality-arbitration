@@ -1,0 +1,24 @@
+{
+ "job_id": "X_internvl35_8b_b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "internvl35_8b_x",
+  "CKPT": "OpenGVLab/InternVL3_5-8B-HF",
+  "ARCH": "internvl",
+  "ARCH_LABEL": "InternVL3.5-8B (HF-format weights)",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B"
+  ],
+  "X_DTYPE": "bfloat16",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 4.0,
+ "gpu_required": true
+}

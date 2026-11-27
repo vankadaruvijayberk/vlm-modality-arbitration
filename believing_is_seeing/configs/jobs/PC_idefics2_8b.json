@@ -1,0 +1,25 @@
+{
+ "job_id": "PC_idefics2_8b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "idefics2_8b",
+  "CKPT": "HuggingFaceM4/idefics2-8b",
+  "ARCH": "idefics2",
+  "ARCH_LABEL": "Idefics2-8B",
+  "N_BASE": "blur8",
+  "N_FAMS": {
+   "restore": [
+    1
+   ]
+  },
+  "RUN_UNITS": [
+   "O",
+   "N"
+  ],
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 2.0,
+ "gpu_required": true
+}

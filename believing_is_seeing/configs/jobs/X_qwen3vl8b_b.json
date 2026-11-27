@@ -1,0 +1,24 @@
+{
+ "job_id": "X_qwen3vl8b_b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "qwen3vl8b_instruct_x",
+  "CKPT": "Qwen/Qwen3-VL-8B-Instruct",
+  "ARCH": "qwen3vl",
+  "ARCH_LABEL": "Qwen3-VL-8B-Instruct",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B"
+  ],
+  "X_DTYPE": "bfloat16",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 4.0,
+ "gpu_required": true
+}

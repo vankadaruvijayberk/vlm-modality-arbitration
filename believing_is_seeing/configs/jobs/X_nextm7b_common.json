@@ -1,0 +1,30 @@
+{
+ "job_id": "X_nextm7b_common",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "nextm7b_x",
+  "CKPT": "llava-hf/llava-v1.6-mistral-7b-hf",
+  "ARCH": "llavanext",
+  "ARCH_LABEL": "LLaVA-NeXT-7B (common protocol)",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B",
+   "G",
+   "F",
+   "H",
+   "E",
+   "T"
+  ],
+  "H_RAND": 20,
+  "X_DTYPE": "float16",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 10.0,
+ "gpu_required": true
+}

@@ -1,0 +1,15 @@
+{
+ "job_id": "B_subspace_nextm7b_full",
+ "notebook": "B_subspace_controls.ipynb",
+ "parameters": {
+  "STUB": false,
+  "HEADLESS": true,
+  "TAGS": [
+   "nextm7b"
+  ],
+  "NEC_MAX_EXAMPLES": null
+ },
+ "output_dir": "data/runs/B_subspace_controls",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

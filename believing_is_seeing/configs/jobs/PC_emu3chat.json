@@ -1,0 +1,31 @@
+{
+ "job_id": "PC_emu3chat",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "emu3chat",
+  "CKPT": "BAAI/Emu3-Chat-hf",
+  "ARCH": "emu3",
+  "ARCH_LABEL": "Emu3-Chat",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "DOSE_AREA": 262144,
+  "N_BASE": "blur8",
+  "N_FAMS": {
+   "restore": [
+    1
+   ]
+  },
+  "RUN_UNITS": [
+   "O",
+   "N"
+  ],
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 2.5,
+ "gpu_required": true
+}

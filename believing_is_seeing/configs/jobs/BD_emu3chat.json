@@ -1,0 +1,26 @@
+{
+ "job_id": "BD_emu3chat",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 15,
+ "parameters": {
+  "MODEL_TAG": "emu3chat",
+  "CKPT": "BAAI/Emu3-Chat-hf",
+  "ARCH": "emu3",
+  "ARCH_LABEL": "Emu3-Chat",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "B"
+  ],
+  "B_DONOR": "blur8",
+  "B_DONOR_PX": 512
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 4.5,
+ "gpu_required": true
+}

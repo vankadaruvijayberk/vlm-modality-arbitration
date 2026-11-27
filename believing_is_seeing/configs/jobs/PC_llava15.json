@@ -1,0 +1,31 @@
+{
+ "job_id": "PC_llava15",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "llava15_x",
+  "CKPT": "llava-hf/llava-1.5-7b-hf",
+  "ARCH": "llava",
+  "ARCH_LABEL": "LLaVA-1.5-7B (calibration)",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "X_DTYPE": "float16",
+  "ATTN_IMPL": "eager",
+  "DOSE_AT": 336,
+  "N_BASE": "blur8",
+  "N_FAMS": {
+   "restore": [
+    1
+   ]
+  },
+  "RUN_UNITS": [
+   "O",
+   "N"
+  ],
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 2.0,
+ "gpu_required": true
+}

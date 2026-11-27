@@ -1,0 +1,25 @@
+{
+ "job_id": "X_gemma3_27b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 7,
+ "parameters": {
+  "MODEL_TAG": "gemma3_27b",
+  "CKPT": "google/gemma-3-27b-it",
+  "ARCH": "gemma3",
+  "ARCH_LABEL": "Gemma-3-27B-it",
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B",
+   "G",
+   "F",
+   "H",
+   "E",
+   "T"
+  ]
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 9.0,
+ "gpu_required": true
+}

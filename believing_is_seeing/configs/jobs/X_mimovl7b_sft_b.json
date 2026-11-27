@@ -1,0 +1,24 @@
+{
+ "job_id": "X_mimovl7b_sft_b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 16,
+ "parameters": {
+  "MODEL_TAG": "mimovl7b_sft_x",
+  "CKPT": "XiaomiMiMo/MiMo-VL-7B-SFT",
+  "ARCH": "qwen25vl",
+  "ARCH_LABEL": "MiMo-VL-7B-SFT (Qwen2.5-VL architecture)",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B"
+  ],
+  "X_DTYPE": "bfloat16",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 4.0,
+ "gpu_required": true
+}

@@ -1,0 +1,25 @@
+{
+ "job_id": "X_llava15_calib",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 1,
+ "parameters": {
+  "MODEL_TAG": "llava15_x",
+  "CKPT": "llava-hf/llava-1.5-7b-hf",
+  "ARCH": "llava",
+  "ARCH_LABEL": "LLaVA-1.5-7B (calibration)",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B"
+  ],
+  "HEADLESS": true,
+  "X_DTYPE": "float16",
+  "ATTN_IMPL": "eager"
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 3.0,
+ "gpu_required": true
+}

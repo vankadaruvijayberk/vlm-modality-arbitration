@@ -1,0 +1,38 @@
+{
+ "job_id": "X_s_idefics2_k384",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 12,
+ "parameters": {
+  "MODEL_TAG": "idefics2_8b",
+  "CKPT": "HuggingFaceM4/idefics2-8b",
+  "ARCH": "idefics2",
+  "ARCH_LABEL": "Idefics2-8B",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "S"
+  ],
+  "S_K": 384,
+  "S_KLIST": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   384
+  ],
+  "S_TAG": "k384"
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 10.0,
+ "gpu_required": true
+}

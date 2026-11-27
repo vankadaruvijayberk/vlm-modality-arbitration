@@ -1,0 +1,23 @@
+{
+ "job_id": "X_instructblip7b_l32_d",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 15,
+ "parameters": {
+  "MODEL_TAG": "instructblip7b_l32",
+  "CKPT": "Salesforce/instructblip-vicuna-7b",
+  "ARCH": "instructblip",
+  "ARCH_LABEL": "InstructBLIP-Vicuna-7B (per-layer band map)",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "B"
+  ],
+  "N_BANDS": 32
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 5.0,
+ "gpu_required": true
+}

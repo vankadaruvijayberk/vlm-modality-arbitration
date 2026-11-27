@@ -1,0 +1,27 @@
+{
+ "job_id": "X_hg_lfm2vl3b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 9,
+ "parameters": {
+  "MODEL_TAG": "lfm2vl3b",
+  "CKPT": "LiquidAI/LFM2-VL-3B",
+  "ARCH": "lfm2vl",
+  "ARCH_LABEL": "LFM2-VL-3B",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "H"
+  ],
+  "H_RAND": 20,
+  "H_SELECT": "grad",
+  "H_VERIFY": 30
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

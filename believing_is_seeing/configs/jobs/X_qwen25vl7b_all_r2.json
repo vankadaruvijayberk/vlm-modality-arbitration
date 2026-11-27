@@ -1,0 +1,29 @@
+{
+ "job_id": "X_qwen25vl7b_all_r2",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 12,
+ "parameters": {
+  "MODEL_TAG": "qwen25vl7b_x",
+  "CKPT": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "ARCH": "qwen25vl",
+  "ARCH_LABEL": "Qwen2.5-VL-7B (adapter code)",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B",
+   "H",
+   "E",
+   "S"
+  ],
+  "X_DTYPE": "bfloat16"
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 16.0,
+ "gpu_required": true
+}

@@ -1,0 +1,27 @@
+{
+ "job_id": "BD_qwen25vl7b_noise60",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 15,
+ "parameters": {
+  "MODEL_TAG": "qwen25vl7b_x",
+  "CKPT": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "ARCH": "qwen25vl",
+  "ARCH_LABEL": "Qwen2.5-VL-7B",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "B"
+  ],
+  "X_DTYPE": "bfloat16",
+  "B_DONOR": "noise60",
+  "B_DONOR_PX": 0
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 3.0,
+ "gpu_required": true
+}

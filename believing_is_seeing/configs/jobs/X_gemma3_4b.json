@@ -1,0 +1,25 @@
+{
+ "job_id": "X_gemma3_4b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 7,
+ "parameters": {
+  "MODEL_TAG": "gemma3_4b",
+  "CKPT": "google/gemma-3-4b-it",
+  "ARCH": "gemma3",
+  "ARCH_LABEL": "Gemma-3-4B-it",
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "R",
+   "B",
+   "G",
+   "F",
+   "H",
+   "E",
+   "T"
+  ]
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 4.0,
+ "gpu_required": true
+}

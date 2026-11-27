@@ -1,0 +1,18 @@
+{
+ "job_id": "S_qwen3vl8b_instruct",
+ "notebook": "S_stage_sweep.ipynb",
+ "parameters": {
+  "MODEL_TAG": "qwen3vl8b_instruct",
+  "CKPT": "Qwen/Qwen3-VL-8B-Instruct",
+  "KIND": "hf",
+  "THINK": "none",
+  "REASON_N": 0,
+  "REASON_MAX_NEW": 1536,
+  "STAGE": "instruct",
+  "FAMILY_LABEL": "Qwen3-VL-8B",
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/S_stage_sweep",
+ "max_hours": 6.0,
+ "gpu_required": true
+}

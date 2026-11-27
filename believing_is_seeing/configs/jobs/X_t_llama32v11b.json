@@ -1,0 +1,19 @@
+{
+ "job_id": "X_t_llama32v11b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 6,
+ "parameters": {
+  "MODEL_TAG": "llama32v11b",
+  "CKPT": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "ARCH": "mllama",
+  "ARCH_LABEL": "Llama-3.2-11B-Vision-Instruct",
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "T"
+  ]
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 4.0,
+ "gpu_required": true
+}

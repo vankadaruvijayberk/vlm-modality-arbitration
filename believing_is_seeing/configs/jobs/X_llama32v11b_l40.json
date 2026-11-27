@@ -1,0 +1,23 @@
+{
+ "job_id": "X_llama32v11b_l40",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 15,
+ "parameters": {
+  "MODEL_TAG": "llama32v11b_l40",
+  "CKPT": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "ARCH": "mllama",
+  "ARCH_LABEL": "Llama-3.2-11B-Vision (per-layer band map)",
+  "SOURCES": [
+   "whoops_aha"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "B"
+  ],
+  "N_BANDS": 40
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 7.0,
+ "gpu_required": true
+}

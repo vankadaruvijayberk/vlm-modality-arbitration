@@ -1,0 +1,27 @@
+{
+ "job_id": "V_instructblip7b",
+ "notebook": "X_arch.ipynb",
+ "notebook_version": 13,
+ "parameters": {
+  "MODEL_TAG": "instructblip7b",
+  "CKPT": "Salesforce/instructblip-vicuna-7b",
+  "ARCH": "instructblip",
+  "ARCH_LABEL": "InstructBLIP-Vicuna-7B",
+  "SOURCES": [
+   "whoops_aha",
+   "vilp",
+   "visual_counterfact"
+  ],
+  "HEADLESS": true,
+  "RUN_UNITS": [
+   "O",
+   "G",
+   "F"
+  ],
+  "DOSE_SOURCE": "vilp",
+  "DOSE_AT": 224
+ },
+ "output_dir": "data/runs/X_arch",
+ "max_hours": 2.5,
+ "gpu_required": true
+}

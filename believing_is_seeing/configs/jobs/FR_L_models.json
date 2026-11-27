@@ -1,0 +1,13 @@
+{
+ "job_id": "FR_L_models",
+ "notebook": "FR_frontier.ipynb",
+ "parameters": {
+  "RUN_UNITS": [
+   "L"
+  ],
+  "HEADLESS": true
+ },
+ "output_dir": "data/runs/FR_frontier",
+ "max_hours": 0.3,
+ "gpu_required": false
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "name": "LLaVA-NeXT-7B",
+    "tag": "nextm7b_x",
+    "checkpoint": "llava-hf/llava-v1.6-mistral-7b-hf",
+    "image_route": "CLIP, MLP, multi-crop",
+    "dose_table": "nextm7b_x",
+    "restore_table": null
+  },
+  {
+    "name": "LLaVA-1.5-7B",
+    "tag": "llava15_x",
+    "checkpoint": "llava-hf/llava-1.5-7b-hf",
+    "image_route": "CLIP, MLP",
+    "dose_table": "llava15_x_d336",
+    "restore_table": "llava15_x_d336_baseblur8"
+  },
+  {
+    "name": "BakLLaVA-7B",
+    "tag": "bakllava_x",
+    "checkpoint": "llava-hf/bakLlava-v1-hf",
+    "image_route": "CLIP, MLP",
+    "dose_table": "bakllava_x_d336",
+    "restore_table": null
+  },
+  {
+    "name": "Qwen2.5-VL-7B",
+    "tag": "qwen25vl7b_x",
+    "checkpoint": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "image_route": "ViT, MLP, dynamic res.",
+    "dose_table": null,
+    "restore_table": "qwen25vl7b_x_baseblur8",
+    "pinned_fit": {
+      "outcomes": "outcomes_q_qwen25vl7b",
+      "dose": "dose_q_qwen25vl7b"
+    }
+  },
+  {
+    "name": "InstructBLIP-7B",
+    "tag": "instructblip7b",
+    "checkpoint": "Salesforce/instructblip-vicuna-7b",
+    "image_route": "Q-Former",
+    "dose_table": "instructblip7b_d224",
+    "restore_table": "instructblip7b_d224_baseblur8"
+  },
+  {
+    "name": "Idefics2-8B",
+    "tag": "idefics2_8b",
+    "checkpoint": "HuggingFaceM4/idefics2-8b",
+    "image_route": "Perceiver resampler",
+    "dose_table": "idefics2_8b",
+    "restore_table": "idefics2_8b_baseblur8"
+  },
+  {
+    "name": "LFM2-VL-3B",
+    "tag": "lfm2vl3b",
+    "checkpoint": "LiquidAI/LFM2-VL-3B",
+    "image_route": "Conv-attention LM",
+    "dose_table": "lfm2vl3b",
+    "restore_table": "lfm2vl3b_baseblur8"
+  },
+  {
+    "name": "Fuyu-8B",
+    "tag": "fuyu8b",
+    "checkpoint": "adept/fuyu-8b",
+    "image_route": "Raw patches",
+    "dose_table": "fuyu8b",
+    "restore_table": "fuyu8b_baseblur8"
+  },
+  {
+    "name": "Emu3-Chat",
+    "tag": "emu3chat",
+    "checkpoint": "BAAI/Emu3-Chat-hf",
+    "image_route": "Discrete VQ tokens",
+    "dose_table": "emu3chat_a262144",
+    "restore_table": "emu3chat_a262144_baseblur8"
+  },
+  {
+    "name": "Llama-3.2-11B",
+    "tag": "llama32v11b",
+    "checkpoint": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+    "image_route": "Cross-attention",
+    "dose_table": "llama32v11b_d560",
+    "restore_table": "llama32v11b_d560_baseblur8"
+  },
+  {
+    "name": "Gemma-3-12B",
+    "tag": "gemma3_12b",
+    "checkpoint": "google/gemma-3-12b-it",
+    "image_route": "SigLIP, pooled",
+    "dose_table": "gemma3_12b",
+    "restore_table": "gemma3_12b_baseblur8"
+  }
+]

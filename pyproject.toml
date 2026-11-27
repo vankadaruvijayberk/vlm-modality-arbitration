@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arbitration"
+version = "1.0.0"
+description = "Shared code for two papers on how vision-language models weigh an image against their prior"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Vijay Vankadaru", email = "vankadaruvijay@berkeley.edu" }, { name = "Vasha DuTell" }]
+requires-python = ">=3.12"
+dependencies = ["numpy", "pandas", "pyarrow", "scipy", "statsmodels", "pillow"]
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib", "scikit-learn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 110

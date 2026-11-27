@@ -1,0 +1,11 @@
+# Versions the analysis scripts, figure scripts and tests were run with (Python 3.13).
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+scipy==1.18.1
+statsmodels==0.15.0
+pillow==12.3.0
+matplotlib==3.11.2
+scikit-learn==1.9.1
+pytest==9.1.1
+pymupdf==2.1

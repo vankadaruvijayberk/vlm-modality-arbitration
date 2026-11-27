@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Large files stay out of git. docs/data.md says where each comes from.
+*.pt
+*.safetensors
+*.bin
+*.npz
+*.npy
+*.pkl
+*.zip
+**/data/images/
+**/data/masks/
+**/cache/
+**/activations/
+**/figures/out/
+out/

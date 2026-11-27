@@ -1,0 +1,7 @@
+{
+ "counts": {"items": 435, "image_wins": 334, "prior_wins": 101},
+ "head_layers": {"image_heads": 25.2, "prior_heads": 23.4},
+ "head_signal_r": {"image_heads": 0.51, "prior_heads": -0.51, "difference": 0.536},
+ "ablation_gap": {"baseline": 3.625, "image_heads_ablated": 2.264, "prior_heads_ablated": 4.296},
+ "scaling_gap": {"lowest": 1.79, "highest": 4.98}
+}

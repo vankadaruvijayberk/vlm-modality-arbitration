@@ -1,0 +1,5 @@
+===== llava15: vision-ablation arbiter (gray image) =====
+ vilp n= 592 | vision-wins 248, of which still vision-win with a GRAY image: 0.024 (ungrounded share) | gray-image vision-win overall 0.010
+ visual_counterfact n= 474 | vision-wins 459, of which still vision-win with a GRAY image: 0.035 (ungrounded share) | gray-image vision-win overall 0.034
+ whoops_aha n= 417 | vision-wins 305, of which still vision-win with a GRAY image: 0.043 (ungrounded share) | gray-image vision-win overall 0.036
+reading: near-zero survival means the vision-wins are grounded in the image (the arbiter passes); a large share means the readout is not image-driven for that source.

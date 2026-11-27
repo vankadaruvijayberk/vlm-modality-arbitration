@@ -1,0 +1,120 @@
+===== llava15: same-image band map, conflict vs prior-agree (grayscale copy -> clean run per 4-layer band; image tokens vs answer position) =====
+edit gray = apply_edit('saturation', img, 0.0) | sources ['whoops_aha'] | patch = forward pre-hooks on block inputs, hidden_states index (band L{a}-{b} -> indices a+1..b+1, final state index 32 included) | attention eager | errors rows 0
+conflict items: selected 416 (outcomes ok 2320, selected by rule 1950, degenerate ids dropped 1) | complete 416 | incomplete 0 | excluded |edit shift| < 0.5: 210 | images 415 | clean vision-win 0.733
+agree items: selected 75 (outcomes ok 2320, selected by rule 325, degenerate ids dropped 2) | complete 75 | incomplete 0 | excluded |edit shift| < 0.5: 56 | images 75 | clean vision-win 1.000
+extra arms: random4 = four distinct hidden_states indices drawn per item (seeded by uid) from the same pool as the bands; L28-31_nofinal = the last band without index 32
+self-checks:
+ T1 identity patch (clean into clean, indices 1..31, both sites): max |logit diff| 0 PASS
+ T1b final-state index 32 identity patch at the answer position: max |logit diff| 2.828 (INFO: inherited sprint convention; see L28-31_nofinal rows for the patch without it)
+ T2 L0-3 image-token patch, recovered on 3 items: 0.992, 0.923, 0.978 PASS
+ T3 edited->edited self patch at L0-3: max |gap diff| 0 PASS
+paper comparison (llava15, conflict condition, ratio of means, tolerance 0.05): band site this_run paper |diff| result
+ L0-3 image 1.002 1.00 0.002 PASS
+ L0-3 last 0.000 0.00 0.000 PASS
+ L4-7 image 0.997 1.00 0.003 PASS
+ L4-7 last 0.003 0.00 0.003 PASS
+ L8-11 image 0.983 0.98 0.003 PASS
+ L8-11 last 0.016 0.02 0.004 PASS
+ L12-15 image 0.947 0.95 0.003 PASS
+ L12-15 last 0.117 0.12 0.003 PASS
+ L16-19 image 0.770 0.77 0.000 PASS
+ L16-19 last 0.375 0.37 0.005 PASS
+ L20-23 image 0.281 0.28 0.001 PASS
+ L20-23 last 0.649 0.65 0.001 PASS
+ L24-27 image 0.066 0.07 0.004 PASS
+ L24-27 last 0.863 0.86 0.003 PASS
+ L28-31 image 0.033 0.03 0.003 PASS
+ L28-31 last 0.875 0.88 0.005 PASS
+ comparison summary: 16/16 within 0.05
+as-run comparison with writelayer_v1_llava15.parquet: 416 common uids | max |baseline gap diff| 0.000 | max |gray gap diff| 0.000
+ band site sprint_file this_run(common uids)
+ L0-3 image 1.002 1.002 n=416
+ L0-3 last 0.000 0.000 n=416
+ L4-7 image 0.997 0.997 n=416
+ L4-7 last 0.003 0.003 n=416
+ L8-11 image 0.983 0.983 n=416
+ L8-11 last 0.016 0.016 n=416
+ L12-15 image 0.947 0.947 n=416
+ L12-15 last 0.117 0.117 n=416
+ L16-19 image 0.770 0.770 n=416
+ L16-19 last 0.375 0.375 n=416
+ L20-23 image 0.281 0.281 n=416
+ L20-23 last 0.649 0.649 n=416
+ L24-27 image 0.066 0.066 n=416
+ L24-27 last 0.863 0.863 n=416
+ L28-31 image 0.033 0.033 n=416
+ L28-31 last 0.875 0.875 n=416
+statistics: rec_mean = mean over items of (gap_patched - gap_clean) / (gap_edited - gap_clean) with |edit shift| >= 0.5 [cluster bootstrap on image, 2000 draws, 95% CI]; rec_rom = mean patched shift / mean actual shift over all complete items (the paper statistic) [CI likewise]
+--- conflict (edit->clean) ---
+band hs_idx site n rec_mean 95% CI median rec_rom 95% CI d_gap
+L0-3 1,2,3,4 image 206 1.001 [+0.995, +1.005] 1.000 1.002 [+0.998, +1.006] -0.848
+L0-3 1,2,3,4 last 206 0.001 [-0.001, +0.003] 0.000 0.000 [-0.001, +0.002] -0.000
+L4-7 5,6,7,8 image 206 0.999 [+0.991, +1.006] 1.000 0.997 [+0.991, +1.002] -0.844
+L4-7 5,6,7,8 last 206 0.003 [-0.001, +0.007] 0.000 0.003 [-0.001, +0.006] -0.002
+L8-11 9,10,11,12 image 206 0.973 [+0.958, +0.987] 0.987 0.983 [+0.970, +0.995] -0.832
+L8-11 9,10,11,12 last 206 0.019 [+0.009, +0.030] 0.018 0.016 [+0.003, +0.029] -0.014
+L12-15 13,14,15,1 image 206 0.913 [+0.882, +0.943] 0.948 0.947 [+0.920, +0.975] -0.801
+L12-15 13,14,15,1 last 206 0.141 [+0.116, +0.169] 0.121 0.117 [+0.085, +0.150] -0.099
+L16-19 17,18,19,2 image 206 0.717 [+0.675, +0.759] 0.744 0.770 [+0.719, +0.820] -0.652
+L16-19 17,18,19,2 last 206 0.443 [+0.407, +0.480] 0.439 0.375 [+0.329, +0.419] -0.317
+L20-23 21,22,23,2 image 206 0.315 [+0.280, +0.353] 0.282 0.281 [+0.236, +0.323] -0.238
+L20-23 21,22,23,2 last 206 0.715 [+0.685, +0.746] 0.731 0.649 [+0.603, +0.698] -0.550
+L24-27 25,26,27,2 image 206 0.132 [+0.106, +0.156] 0.094 0.066 [+0.040, +0.090] -0.056
+L24-27 25,26,27,2 last 206 0.883 [+0.865, +0.901] 0.893 0.863 [+0.835, +0.887] -0.731
+L28-31 29,30,31,3 image 206 0.049 [+0.035, +0.063] 0.038 0.033 [+0.020, +0.048] -0.028
+L28-31 29,30,31,3 last 206 1.128 [+1.025, +1.235] 1.054 0.875 [+0.751, +0.968] -0.741
+random4 per-item image 206 0.944 [+0.918, +0.966] 0.996 0.945 [+0.890, +0.982] -0.800
+random4 per-item last 206 0.821 [+0.760, +0.890] 0.884 0.795 [+0.716, +0.875] -0.672
+L28-31_nofinal 29,30,31 image 206 0.049 [+0.035, +0.063] 0.038 0.033 [+0.020, +0.048] -0.028
+L28-31_nofinal 29,30,31 last 206 0.979 [+0.974, +0.984] 0.984 0.976 [+0.968, +0.983] -0.826
+ edit->edit self patch (40 items): rec_rom range 0.873..1.000, rec_mean range 1.000..1.218 (expected 1.000)
+ mean edit shift (gap_edited - gap_clean): -0.846 | crossover band (first band with last > image, rec_mean): L20-23 | bootstrap share per crossover band: L20-23 1.00
+--- agree (edit->clean) ---
+band hs_idx site n rec_mean 95% CI median rec_rom 95% CI d_gap
+L0-3 1,2,3,4 image 19 0.989 [+0.969, +1.010] 0.994 0.978 [+0.892, +1.034] -0.203
+L0-3 1,2,3,4 last 19 -0.019 [-0.065, +0.007] 0.000 0.028 [-0.006, +0.158] -0.006
+L4-7 5,6,7,8 image 19 0.980 [+0.952, +1.004] 0.989 0.937 [+0.715, +1.016] -0.195
+L4-7 5,6,7,8 last 19 0.019 [+0.008, +0.030] 0.021 0.045 [-0.007, +0.213] -0.009
+L8-11 9,10,11,12 image 19 0.950 [+0.916, +0.988] 0.930 0.835 [+0.232, +0.945] -0.174
+L8-11 9,10,11,12 last 19 0.044 [+0.016, +0.073] 0.035 0.023 [-0.135, +0.144] -0.005
+L12-15 13,14,15,1 image 19 0.909 [+0.838, +0.980] 0.905 0.869 [+0.354, +1.193] -0.181
+L12-15 13,14,15,1 last 19 0.162 [+0.080, +0.240] 0.210 0.087 [-0.287, +0.356] -0.018
+L16-19 17,18,19,2 image 19 0.701 [+0.585, +0.821] 0.657 0.662 [-0.047, +1.046] -0.138
+L16-19 17,18,19,2 last 19 0.481 [+0.351, +0.602] 0.547 0.286 [-0.665, +0.571] -0.060
+L20-23 21,22,23,2 image 19 0.222 [+0.111, +0.352] 0.156 0.118 [-0.166, +0.497] -0.025
+L20-23 21,22,23,2 last 19 0.778 [+0.637, +0.897] 0.885 0.550 [-0.480, +0.774] -0.115
+L24-27 25,26,27,2 image 19 0.062 [-0.042, +0.201] 0.027 0.003 [-0.246, +0.380] -0.001
+L24-27 25,26,27,2 last 19 0.836 [+0.733, +0.918] 0.886 0.773 [+0.287, +0.939] -0.161
+L28-31 29,30,31,3 image 19 0.067 [+0.003, +0.171] 0.016 0.035 [-0.064, +0.263] -0.007
+L28-31 29,30,31,3 last 19 0.839 [+0.373, +1.351] 0.814 -0.925 [-9.633, +0.354] +0.193
+random4 per-item image 19 0.958 [+0.893, +1.004] 0.992 0.940 [+0.573, +1.195] -0.196
+random4 per-item last 19 0.989 [+0.729, +1.393] 0.900 0.467 [-1.874, +0.964] -0.097
+L28-31_nofinal 29,30,31 image 19 0.067 [+0.003, +0.171] 0.016 0.035 [-0.064, +0.263] -0.007
+L28-31_nofinal 29,30,31 last 19 0.965 [+0.953, +0.977] 0.963 0.980 [+0.896, +1.045] -0.204
+ edit->edit self patch (40 items): rec_rom range -0.618..1.000, rec_mean range 1.000..1.084 (expected 1.000)
+ mean edit shift (gap_edited - gap_clean): -0.208 | crossover band (first band with last > image, rec_mean): L20-23 | bootstrap share per crossover band: L20-23 0.98, L16-19 0.02
+--- conflict minus agree (edit->clean), per-item mean statistic and ratio of means ---
+band site conflict agree diff 95% CI | rom_c rom_a diff 95% CI
+L0-3 image 1.001 0.989 +0.012 [-0.010, +0.032] | 1.002 0.978 +0.024 [-0.030, +0.111]
+L0-3 last 0.001 -0.019 +0.020 [-0.007, +0.066] | 0.000 0.028 -0.027 [-0.159, +0.006]
+L4-7 image 0.999 0.980 +0.019 [-0.006, +0.048] | 0.997 0.937 +0.059 [-0.018, +0.279]
+L4-7 last 0.003 0.019 -0.016 [-0.028, -0.005] | 0.003 0.045 -0.043 [-0.211, +0.011]
+L8-11 image 0.973 0.950 +0.022 [-0.018, +0.059] | 0.983 0.835 +0.148 [+0.036, +0.756]
+L8-11 last 0.019 0.044 -0.025 [-0.055, +0.006] | 0.016 0.023 -0.007 [-0.125, +0.151]
+L12-15 image 0.913 0.909 +0.004 [-0.075, +0.080] | 0.947 0.869 +0.077 [-0.243, +0.599]
+L12-15 last 0.141 0.162 -0.021 [-0.103, +0.064] | 0.117 0.087 +0.030 [-0.237, +0.392]
+L16-19 image 0.717 0.701 +0.016 [-0.112, +0.131] | 0.770 0.662 +0.108 [-0.290, +0.810]
+L16-19 last 0.443 0.481 -0.037 [-0.161, +0.102] | 0.375 0.286 +0.089 [-0.208, +1.053]
+L20-23 image 0.315 0.222 +0.093 [-0.045, +0.212] | 0.281 0.118 +0.163 [-0.228, +0.456]
+L20-23 last 0.715 0.778 -0.063 [-0.187, +0.087] | 0.649 0.550 +0.099 [-0.140, +1.136]
+L24-27 image 0.132 0.062 +0.070 [-0.067, +0.177] | 0.066 0.003 +0.063 [-0.310, +0.313]
+L24-27 last 0.883 0.836 +0.047 [-0.037, +0.155] | 0.863 0.773 +0.091 [-0.085, +0.566]
+L28-31 image 0.049 0.067 -0.017 [-0.124, +0.050] | 0.033 0.035 -0.001 [-0.236, +0.096]
+L28-31 last 1.128 0.839 +0.290 [-0.228, +0.768] | 0.875 -0.925 +1.801 [+0.529, +10.456]
+random4 image 0.944 0.958 -0.014 [-0.067, +0.054] | 0.945 0.940 +0.005 [-0.255, +0.375]
+random4 last 0.821 0.989 -0.168 [-0.582, +0.105] | 0.795 0.467 +0.328 [-0.170, +2.663]
+L28-31_nofinal image 0.049 0.067 -0.017 [-0.124, +0.050] | 0.033 0.035 -0.001 [-0.236, +0.096]
+L28-31_nofinal last 0.979 0.965 +0.014 [+0.000, +0.027] | 0.976 0.980 -0.004 [-0.071, +0.085]
+decision rule: 'same crossover band in both conditions and |conflict - agree| at that band below 0.10 with CI including zero (both sites)' = transport; '|difference| above 0.20 with CI excluding zero (either site at that band)' = conflict-specific; otherwise intermediate (numbers reported).
+DECISION (llava15): TRANSPORT -- crossover band L20-23 in both conditions; differences there image: +0.093 [-0.045, +0.212]; last: -0.063 [-0.187, +0.087]
+reading: if the prior-agree curves match the conflict curves (same crossover, differences near zero), the band map measures where image information is transported to the answer position in any forward pass, not something specific to trust arbitration; a conflict-specific difference at the crossover band would say the late answer-position sufficiency is tied to the conflict.

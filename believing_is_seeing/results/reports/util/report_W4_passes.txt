@@ -1,0 +1,74 @@
+===== W4: matched-region pass (P1) against the localized pass, per item =====
+--- llava15: P1 file 2026-09-25 04:48 UTC; localized file 2026-09-17 19:31 UTC
+ P1 arms {'clean': np.int64(361), 'gray_object': np.int64(361), 'gray_rest': np.int64(361), 'gray_random_matched_area': np.int64(361)}; localized rows 7581, families ['blur', 'clean', 'noise', 'saturation']
+ common items 361 (P1 361, localized 361)
+ clean gap: P1 mean -0.396, localized mean +2.790, mean difference -3.185, mean |difference| 3.414, max |difference| 12.309, share with |difference| > 0.05: 0.994, correlation 0.7057
+ gray-object gap (raw): P1 mean -1.043, localized mean +2.319, mean difference -3.362, mean |difference| 3.669, max |difference| 14.707, share with |difference| > 0.05: 0.997, correlation 0.6695
+ gray-rest gap (raw): P1 mean -0.726, localized mean +2.698, mean difference -3.424, mean |difference| 3.736, max |difference| 12.750, share with |difference| > 0.05: 0.994, correlation 0.6687
+ object shift (edit minus own clean): P1 mean -0.647, localized mean -0.470, mean difference -0.177, mean |difference| 1.151, max |difference| 11.715, share with |difference| > 0.05: 0.931, correlation 0.3733
+ rest shift (edit minus own clean): P1 mean -0.330, localized mean -0.091, mean difference -0.239, mean |difference| 1.335, max |difference| 11.430, share with |difference| > 0.05: 0.956, correlation 0.1826
+ P1 object shift against the LOCALIZED clean: -3.832; localized object shift against the P1 clean: +2.715
+ P1 object area fraction median 0.108; localized obj_frac median 0.108
+ largest clean differences: 0c07fbcffc72: P1 -2.05 vs localized +10.26; c85a00a03da9: P1 -3.45 vs localized +8.79; d48191162bf6: P1 -4.79 vs localized +7.45; b294032dec6d: P1 -1.41 vs localized +10.68; ba9dd576f213: P1 -0.75 vs localized +10.91
+--- nextm7b: P1 file 2026-09-25 03:16 UTC; localized file 2026-09-17 18:07 UTC
+ P1 arms {'clean': np.int64(364), 'gray_object': np.int64(364), 'gray_rest': np.int64(364), 'gray_random_matched_area': np.int64(364)}; localized rows 7644, families ['blur', 'clean', 'noise', 'saturation']
+ common items 364 (P1 364, localized 364)
+ clean gap: P1 mean -1.832, localized mean +3.338, mean difference -5.170, mean |difference| 5.356, max |difference| 22.786, share with |difference| > 0.05: 0.992, correlation 0.5993
+ gray-object gap (raw): P1 mean -2.449, localized mean +2.504, mean difference -4.953, mean |difference| 5.320, max |difference| 22.154, share with |difference| > 0.05: 0.997, correlation 0.5790
+ gray-rest gap (raw): P1 mean -2.133, localized mean +3.061, mean difference -5.193, mean |difference| 5.437, max |difference| 22.178, share with |difference| > 0.05: 0.992, correlation 0.5478
+ object shift (edit minus own clean): P1 mean -0.618, localized mean -0.834, mean difference +0.217, mean |difference| 1.166, max |difference| 9.582, share with |difference| > 0.05: 0.926, correlation 0.4777
+ rest shift (edit minus own clean): P1 mean -0.301, localized mean -0.278, mean difference -0.023, mean |difference| 1.175, max |difference| 12.707, share with |difference| > 0.05: 0.953, correlation 0.2836
+ P1 object shift against the LOCALIZED clean: -5.787; localized object shift against the P1 clean: +4.335
+ P1 object area fraction median 0.105; localized obj_frac median 0.105
+ largest clean differences: 704195a47c82: P1 -10.00 vs localized +12.79; c03d3b9091a6: P1 -7.92 vs localized +6.76; 7aa3b9a3e936: P1 -7.62 vs localized +6.55; e96f7d3834be: P1 -8.79 vs localized +4.95; b566c2057ad8: P1 -3.29 vs localized +10.05
+--- bakllava: P1 file 2026-11-06 02:52 UTC; localized file 2026-09-17 20:45 UTC
+ P1 arms {'clean': np.int64(360), 'gray_object': np.int64(360), 'gray_rest': np.int64(360), 'gray_random_matched_area': np.int64(360)}; localized rows 7560, families ['blur', 'clean', 'noise', 'saturation']
+ common items 360 (P1 360, localized 360)
+ clean gap: P1 mean +4.237, localized mean +4.239, mean difference -0.001, mean |difference| 0.017, max |difference| 0.188, share with |difference| > 0.05: 0.047, correlation 1.0000
+ gray-object gap (raw): P1 mean +3.598, localized mean +3.596, mean difference +0.002, mean |difference| 0.017, max |difference| 0.109, share with |difference| > 0.05: 0.044, correlation 1.0000
+ gray-rest gap (raw): P1 mean +3.901, localized mean +3.901, mean difference -0.000, mean |difference| 0.016, max |difference| 0.086, share with |difference| > 0.05: 0.047, correlation 1.0000
+ object shift (edit minus own clean): P1 mean -0.639, localized mean -0.642, mean difference +0.003, mean |difference| 0.024, max |difference| 0.203, share with |difference| > 0.05: 0.108, correlation 0.9999
+ rest shift (edit minus own clean): P1 mean -0.337, localized mean -0.338, mean difference +0.001, mean |difference| 0.024, max |difference| 0.211, share with |difference| > 0.05: 0.114, correlation 0.9998
+ P1 object shift against the LOCALIZED clean: -0.640; localized object shift against the P1 clean: -0.641
+ P1 object area fraction median 0.107; localized obj_frac median 0.107
+ largest clean differences: bf9115607709: P1 -0.48 vs localized -0.29; 5614aad986f1: P1 +0.03 vs localized +0.12; dd57d282094c: P1 -1.41 vs localized -1.34; 70eff4673719: P1 -2.72 vs localized -2.79; 391c7e030f0f: P1 +5.37 vs localized +5.44
+--- shared-notebook files for LLaVA-1.5 (X_arch)
+ band3_x_llava15_x.parquet: 4124 rows, columns ['uid', 'cond', 'error', 'g_clean', 'g_gray', 'move', 'n_image', 'n_text', 'band', 'lo', 'hi', 'site', 'g_patch', 'rec'], modified 2026-11-10 08:51
+ cond: ['agree', 'conflict']
+ band_x_llava15_x.parquet: 2835 rows, columns ['uid', 'cond', 'error', 'g_clean', 'g_gray', 'move', 'n_span', 'band', 'lo', 'hi', 'site', 'g_patch', 'rec'], modified 2026-11-08 13:58
+ cond: ['agree', 'conflict']
+ band_x_llava15_x_blur8.parquet: 5250 rows, columns ['uid', 'cond', 'error', 'g_clean', 'g_gray', 'move', 'n_span', 'band', 'lo', 'hi', 'site', 'g_patch', 'rec'], modified 2026-11-12 01:26
+ cond: ['agree', 'conflict']
+ bandp_x_llava15_x.parquet: 13359 rows, columns ['uid', 'qid', 'variant', 'prior_valid', 'error', 'g_conflict', 'g_consistent', 'move', 'cond', 'n_image', 'n_text', 'band', 'lo', 'hi'], modified 2026-11-10 15:56
+ cond: ['image_win', 'prior_win']
+ dial_x_llava15_x.parquet: 20700 rows, columns ['uid', 'kind', 'set', 'gamma', 'g0', 'g'], modified 2026-11-11 20:51
+ dose_x_llava15_x.parquet: 4170 rows, columns ['uid', 'tag', 'family', 'level', 'error', 'score_maxsum_img', 'score_lse_img', 'score_maxnorm_img', 'win_maxsum'], modified 2026-11-10 03:21
+ dose_x_llava15_x_d336.parquet: 4170 rows, columns ['uid', 'tag', 'family', 'level', 'error', 'score_maxsum_img', 'score_lse_img', 'score_maxnorm_img', 'win_maxsum'], modified 2026-11-10 02:28
+ dose_x_llava15_x_d336_vilp.parquet: 5920 rows, columns ['uid', 'tag', 'family', 'level', 'error', 'score_maxsum_img', 'score_lse_img', 'score_maxnorm_img', 'win_maxsum'], modified 2026-11-11 19:26
+ enh_x_llava15_x_d336.parquet: 361 rows, columns ['uid', 'tag', 'error', 'area', 'rand_mode', 'win_stored', 'g_clean', 's_clean', 'changed_object', 'g_unsharp150_object', 's_unsharp150_object', 'g_unsharp150_rest', 's_unsharp150_rest', 'g_unsharp150_random'], modified 2026-11-10 13:42
+ heads_x_llava15_x.parquet: 1024 rows, columns ['layer', 'head', 'rel', 'dla_select', 'dla_all', 'rank', 'kind'], modified 2026-11-10 15:36
+ heads_x_llava15_x_grad.parquet: 1024 rows, columns ['layer', 'head', 'rel', 'dla_select', 'dla_all', 'rank', 'kind', 'est_select', 'rank_est'], modified 2026-11-10 15:16
+ objrest_x_llava15_x.parquet: 361 rows, columns ['uid', 'tag', 'error', 'area', 'square', 'rand_mode', 'win_clean', 'changed_object', 'g_clean', 'g_gray_object', 'g_gray_rest', 'g_gray_random', 'g_gray_all', 'g_blur_object'], modified 2026-11-10 04:15
+ outcomes_x_llava15_x.parquet: 1593 rows, columns ['uid', 'source', 'model', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt'], modified 2026-11-10 14:54
+ repro_x_llava15_x.parquet: 40 rows, columns ['uid', 'source', 'model', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt'], modified 2026-11-08 13:43
+ ssub_nec_x_llava15_x.parquet: 28131 rows, columns ['uid', 'image', 'cond', 'score_maxsum', 'error', 'arm', 'site', 'k', 'gap'], modified 2026-11-10 21:20
+ arm: ['all_mean', 'baseline', 'decision_increment', 'decision_mean', 'decision_project', 'keep_decision', 'keep_random', 'keep_varmatched', 'random_increment', 'random_mean', 'random_project', 'varmatched_mean', 'varmatched_project']
+ cond: ['agree', 'conflict']
+ ssub_nec_x_llava15_x_f32.parquet: 28131 rows, columns ['uid', 'image', 'cond', 'score_maxsum', 'error', 'arm', 'site', 'k', 'gap'], modified 2026-11-11 04:43
+ arm: ['all_mean', 'baseline', 'decision_increment', 'decision_mean', 'decision_project', 'keep_decision', 'keep_random', 'keep_varmatched', 'random_increment', 'random_mean', 'random_project', 'varmatched_mean', 'varmatched_project']
+ cond: ['agree', 'conflict']
+ ssub_nec_x_llava15_x_sdpa.parquet: 28131 rows, columns ['uid', 'image', 'cond', 'score_maxsum', 'error', 'arm', 'site', 'k', 'gap'], modified 2026-11-10 23:39
+ arm: ['all_mean', 'baseline', 'decision_increment', 'decision_mean', 'decision_project', 'keep_decision', 'keep_random', 'keep_varmatched', 'random_increment', 'random_mean', 'random_project', 'varmatched_mean', 'varmatched_project']
+ cond: ['agree', 'conflict']
+ ssub_suff_x_llava15_x.parquet: 11232 rows, columns ['uid', 'image', 'error', 'control', 'k', 'gap'], modified 2026-11-10 20:37
+ ssub_suff_x_llava15_x_f32.parquet: 11232 rows, columns ['uid', 'image', 'error', 'control', 'k', 'gap'], modified 2026-11-11 02:02
+ ssub_suff_x_llava15_x_sdpa.parquet: 11232 rows, columns ['uid', 'image', 'error', 'control', 'k', 'gap'], modified 2026-11-10 22:34
+--- objrest_x_llava15_x.parquet head:
+ uid tag error area square rand_mode win_clean changed_object g_clean g_gray_object g_gray_rest g_gray_random g_gray_all g_blur_object g_blur_rest g_noise_object g_noise_rest
+0 0023c474af56 llava15_x None 0.450654 True wrap True 0.450670 3.654083 1.742656 3.768722 4.011429 1.822558 2.842847 3.325253 3.391489 3.275346
+1 0054c5bbcf3b llava15_x None 0.782189 True none False 0.781204 -0.390717 -0.314072 -0.002019 NaN -0.241967 -0.445319 0.096841 0.127632 -0.172053
+2 0141761c4e02 llava15_x None 0.053377 True shift True 0.053326 3.544249 3.366829 3.401774 3.528454 3.373904 3.764121 3.289355 3.222348 3.331615
+3 0179fb68c8c8 llava15_x None 0.840357 True none True 0.834615 2.762483 2.714392 1.996025 NaN 2.137617 2.093478 2.337540 2.062997 2.943466
+4 019983381d34 llava15_x None 0.386320 False shift True 0.386128 6.187750 6.296968 6.773220 6.181954 6.769112 5.603557 6.039545 6.170928 6.141749
+5 0219441a5ecf llava15_x None 0.171937 True shift True 0.164439 5.030096 5.345103 4.881022 5.212071 5.559221 3.973453 6.879610 5.784669 5.756480
+6 02355555fe3c llava1

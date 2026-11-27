@@ -1,0 +1,32 @@
+===== X instructblip7b (InstructBLIP-Vicuna-7B): Salesforce/instructblip-vicuna-7b | Q-Former: 32 text-conditioned query tokens prepended to the LM sequence | transformers 4.57.6 | instructblip (instructblip), 32 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1427 of 1593; by source whoops_aha 403 (vision-win 0.787), vilp 567 (vision-win 0.397), visual_counterfact 457 (vision-win 0.978)
+lse: prior-valid 1447 of 1593; by source whoops_aha 419 (vision-win 0.792), vilp 567 (vision-win 0.397), visual_counterfact 461 (vision-win 0.978)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 10 items; a whitespace piece skipped on 31 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=402): at relative depth 0.250: 0.56, 0.500: 0.75, 0.625: 0.89, 0.750: 0.93, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ vilp (n=562): at relative depth 0.250: 0.54, 0.500: 0.64, 0.625: 0.86, 0.750: 0.89, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=455): at relative depth 0.250: 0.56, 0.500: 0.76, 0.625: 0.88, 0.750: 0.98, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.75
+ text_control (n=498): at relative depth 0.250: 0.53, 0.500: 0.63, 0.625: 0.78, 0.750: 0.84, 1.000: 0.93; max 0.93, within 0.02 of max from depth 0.94
+runtime 9.6 min
+three-site band map (gray copy -> clean run; image positions / other prompt positions / answer position; self-test worst relative deviation 0.0e+00; errors 0):
+ conflict (screened 300, moved >= 0.5: 173; median positions: image 32, text 10); text-site peak 0.14 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.00 [-0.01, 0.01] 0.00 [-0.00, 0.01] 1.01
+ 1 4-7 0.12 1.01 [1.00, 1.03] 0.02 [-0.00, 0.04] 0.00 [-0.01, 0.01] 1.04
+ 2 8-11 0.25 0.96 [0.92, 0.99] 0.07 [0.02, 0.11] 0.03 [0.01, 0.05] 1.05
+ 3 12-15 0.38 0.87 [0.81, 0.92] 0.11 [0.07, 0.15] 0.15 [0.11, 0.19] 1.13
+ 4 16-19 0.50 0.67 [0.61, 0.74] 0.14 [0.11, 0.17] 0.47 [0.42, 0.51] 1.28
+ 5 20-23 0.62 0.35 [0.30, 0.40] 0.10 [0.08, 0.11] 0.73 [0.70, 0.77] 1.18
+ 6 24-27 0.75 0.08 [0.06, 0.11] 0.06 [0.05, 0.08] 0.89 [0.87, 0.91] 1.04
+ 7 28-31 0.88 0.04 [0.02, 0.06] 0.05 [0.04, 0.06] 0.97 [0.96, 0.98] 1.07
+ agree (screened 87, moved >= 0.5: 47; median positions: image 32, text 10); text-site peak 0.16 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.01 [-0.01, 0.03] 0.00 [-0.01, 0.01] 1.01
+ 1 4-7 0.12 0.98 [0.94, 1.02] 0.01 [-0.05, 0.07] 0.01 [-0.01, 0.02] 1.00
+ 2 8-11 0.25 0.92 [0.83, 0.99] 0.11 [0.04, 0.19] 0.06 [0.03, 0.08] 1.08
+ 3 12-15 0.38 0.80 [0.69, 0.89] 0.13 [0.07, 0.20] 0.19 [0.13, 0.26] 1.12
+ 4 16-19 0.50 0.64 [0.54, 0.73] 0.16 [0.10, 0.21] 0.49 [0.41, 0.56] 1.29
+ 5 20-23 0.62 0.31 [0.21, 0.40] 0.09 [0.06, 0.12] 0.76 [0.70, 0.84] 1.17
+ 6 24-27 0.75 0.09 [0.04, 0.15] 0.05 [0.03, 0.07] 0.87 [0.83, 0.91] 1.01
+ 7 28-31 0.88 0.06 [0.02, 0.09] 0.04 [0.02, 0.06] 0.96 [0.94, 0.98] 1.06

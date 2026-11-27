@@ -1,0 +1,1 @@
+===== llava15: does discernibility add to unimodal uncertainty (Zhang et al.)? AUROC entropy-only 0.719 | entropy + object area 0.724 (n=417) =====

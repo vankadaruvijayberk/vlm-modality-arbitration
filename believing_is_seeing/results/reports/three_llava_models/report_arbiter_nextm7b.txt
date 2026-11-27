@@ -1,0 +1,5 @@
+===== nextm7b: vision-ablation arbiter (gray image) =====
+ vilp n= 596 | vision-wins 311, of which still vision-win with a GRAY image: 0.010 (ungrounded share) | gray-image vision-win overall 0.005
+ visual_counterfact n= 485 | vision-wins 477, of which still vision-win with a GRAY image: 0.103 (ungrounded share) | gray-image vision-win overall 0.101
+ whoops_aha n= 425 | vision-wins 313, of which still vision-win with a GRAY image: 0.058 (ungrounded share) | gray-image vision-win overall 0.047
+reading: near-zero survival means the vision-wins are grounded in the image (the arbiter passes); a large share means the readout is not image-driven for that source.

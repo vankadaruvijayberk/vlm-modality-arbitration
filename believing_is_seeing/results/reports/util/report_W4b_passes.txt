@@ -1,0 +1,79 @@
+===== W4b: clean margin per item in every earlier pass against the localized pass =====
+--- llava15: localized clean n 361, mean +2.790, share > 0 0.773, win_maxsum mean 0.776
+ outcomes_v7: 417 prior-valid WHOOPS, vision-win 0.731; columns ['score_maxsum_img', 'score_maxsum_txt', 'score_maxnorm_img', 'score_maxnorm_txt', 'score_lse_img', 'score_lse_txt']
+ K_dimsweep_llava15.parquet (2026-09-24 11:42) [arm=baseline]: n 185; this pass mean +2.747 (share > 0: 0.784); localized mean +2.745 (share > 0: 0.784); mean |difference| 0.012; correlation 1.0000
+ K_necessity_llava15.parquet (2026-09-24 03:09) [arm=baseline]: n 361; this pass mean +2.790 (share > 0: 0.770); localized mean +2.790 (share > 0: 0.773); mean |difference| 0.012; correlation 1.0000
+ N_subspace_llava15.parquet (2026-09-24 21:00) [arm=baseline]: n 361; this pass mean -0.396 (share > 0: 0.443); localized mean +2.790 (share > 0: 0.773); mean |difference| 3.414; correlation 0.7058
+ P1_headnecessity_llava15.parquet (2026-09-25 04:33) [arm=baseline]: n 361; this pass mean -0.396 (share > 0: 0.446); localized mean +2.790 (share > 0: 0.773); mean |difference| 3.414; correlation 0.7057
+ P1_matchedregion_llava15.parquet (2026-09-25 04:48) [arm=clean]: n 361; this pass mean -0.396 (share > 0: 0.446); localized mean +2.790 (share > 0: 0.773); mean |difference| 3.414; correlation 0.7057
+ P1_unnorm_llava15.parquet (2026-09-25 04:05) [arm=baseline]: n 361; this pass mean -0.396 (share > 0: 0.446); localized mean +2.790 (share > 0: 0.773); mean |difference| 3.414; correlation 0.7057
+ interchange_sweep_v1_llava15.parquet (2026-09-18 04:44): no baseline arm; columns ['uid', 'subspace', 'site', 'layers', 'source_uid', 'error', 'gap', 'score_maxsum', 'win_maxsum', 'rel_perturbation']
+ interchange_v1_llava15.parquet (2026-09-17 19:49): no baseline arm; columns ['uid', 'subspace', 'layer', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ localized_size_v1_llava15.parquet (2026-09-19 01:48) [family=clean]: only 0 common items
+ localized_transfer_v1_llava15.parquet (2026-09-18 19:17) [family=clean]: only 0 common items
+ necessity_v1_llava15.parquet (2026-09-19 08:41) [arm=baseline]: n 361; this pass mean +2.790 (share > 0: 0.773); localized mean +2.790 (share > 0: 0.773); mean |difference| 0.000; correlation 1.0000
+ necessity_v2_llava15.parquet (2026-09-22 07:19) [arm=baseline]: n 361; this pass mean +2.790 (share > 0: 0.770); localized mean +2.790 (share > 0: 0.773); mean |difference| 0.012; correlation 1.0000
+ portable_v1_llava15_to_bakllava.parquet (2026-09-23 03:35) [arm=baseline]: n 337; this pass mean +4.081 (share > 0: 0.783); localized mean +2.660 (share > 0: 0.763); mean |difference| 2.952; correlation 0.8227
+ portable_v1_nextm7b_to_llava15.parquet (2026-09-23 03:19) [arm=baseline]: n 351; this pass mean +2.730 (share > 0: 0.764); localized mean +2.729 (share > 0: 0.766); mean |difference| 0.012; correlation 1.0000
+ quiet_v1_llava15.parquet (2026-09-19 07:16) [cond=clean]: only 0 common items
+ rsteer_v1_llava15.parquet (2026-09-18 05:15): no baseline arm; columns ['uid', 'direction', 'site', 'layer', 'alpha', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ sameimage_v1_llava15.parquet (2026-09-19 02:28): no baseline arm; columns ['uid', 'edit', 'direction', 'subspace', 'layers', 'gap', 'error', 'win_maxsum']
+ sizedose_v1_llava15.parquet (2026-09-18 23:08): no baseline arm; columns ['uid', 'scale', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ steer_size_v1_llava15.parquet (2026-09-19 05:56) [arm=baseline]: only 0 common items
+ steer_transfer_v1_llava15.parquet (2026-09-19 06:52) [arm=baseline]: only 0 common items
+ steer_v1_llava15.parquet (2026-09-16 17:43) [arm=baseline]: n 357; this pass mean +1.030 (share > 0: 0.658); localized mean +2.813 (share > 0: 0.776); mean |difference| 2.659; correlation 0.6969
+ unification_v1_llava15.parquet (2026-09-22 18:45) [cond=clean]: n 361; this pass mean +2.790 (share > 0: 0.773); localized mean +2.790 (share > 0: 0.773); mean |difference| 0.000; correlation 1.0000
+ writelayer_v1_llava15.parquet (2026-09-23 01:49) [arm=baseline]: n 361; this pass mean +2.790 (share > 0: 0.770); localized mean +2.790 (share > 0: 0.773); mean |difference| 0.012; correlation 1.0000
+ shared protocol objrest_x_llava15_x g_clean: n 361; this pass mean +2.784 (share > 0: 0.770); localized mean +2.790 (share > 0: 0.773); mean |difference| 0.018; correlation 0.9995
+ LLaVA-1.5 gray-object shift on 361 common items: shared protocol -0.471; localized pass (see W4 report); matched-region pass -0.647
+ LLaVA-1.5 gray-rest shift: shared protocol -0.092; matched-region pass -0.330
+ LLaVA-1.5 gray-random shift: shared protocol -0.028 (n 292); matched-region pass -0.231
+--- nextm7b: localized clean n 364, mean +3.338, share > 0 0.783, win_maxsum mean 0.783
+ outcomes_v7: 425 prior-valid WHOOPS, vision-win 0.736; columns ['score_maxsum_img', 'score_maxsum_txt', 'score_maxnorm_img', 'score_maxnorm_txt', 'score_lse_img', 'score_lse_txt']
+ K_dimsweep_nextm7b.parquet (2026-09-24 11:33) [arm=baseline]: n 186; this pass mean +3.446 (share > 0: 0.812); localized mean +3.447 (share > 0: 0.812); mean |difference| 0.006; correlation 1.0000
+ K_necessity_nextm7b.parquet (2026-09-23 23:45) [arm=baseline]: n 364; this pass mean +3.338 (share > 0: 0.783); localized mean +3.338 (share > 0: 0.783); mean |difference| 0.006; correlation 1.0000
+ N_subspace_nextm7b.parquet (2026-09-24 20:47) [arm=baseline]: n 364; this pass mean -1.831 (share > 0: 0.316); localized mean +3.338 (share > 0: 0.783); mean |difference| 5.356; correlation 0.5994
+ P1_headnecessity_nextm7b.parquet (2026-09-25 01:54) [arm=baseline]: n 364; this pass mean -1.832 (share > 0: 0.316); localized mean +3.338 (share > 0: 0.783); mean |difference| 5.356; correlation 0.5993
+ P1_matchedregion_nextm7b.parquet (2026-09-25 03:16) [arm=clean]: n 364; this pass mean -1.832 (share > 0: 0.316); localized mean +3.338 (share > 0: 0.783); mean |difference| 5.356; correlation 0.5993
+ P1_unnorm_nextm7b.parquet (2026-09-24 23:21) [arm=baseline]: n 364; this pass mean -1.832 (share > 0: 0.316); localized mean +3.338 (share > 0: 0.783); mean |difference| 5.356; correlation 0.5993
+ interchange_sweep_v1_nextm7b.parquet (2026-09-18 02:46): no baseline arm; columns ['uid', 'subspace', 'site', 'layers', 'source_uid', 'error', 'gap', 'score_maxsum', 'win_maxsum', 'rel_perturbation']
+ interchange_v1_nextm7b.parquet (2026-09-17 19:44): no baseline arm; columns ['uid', 'subspace', 'layer', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ localized_size_v1_nextm7b.parquet (2026-09-19 01:16) [family=clean]: only 0 common items
+ localized_transfer_v1_nextm7b.parquet (2026-09-18 17:55) [family=clean]: only 0 common items
+ necessity_v1_nextm7b.parquet (2026-09-19 08:21) [arm=baseline]: n 364; this pass mean +3.338 (share > 0: 0.783); localized mean +3.338 (share > 0: 0.783); mean |difference| 0.000; correlation 1.0000
+ necessity_v2_nextm7b.parquet (2026-09-22 06:51) [arm=baseline]: n 364; this pass mean +3.338 (share > 0: 0.783); localized mean +3.338 (share > 0: 0.783); mean |difference| 0.006; correlation 1.0000
+ portable_v1_bakllava_to_nextm7b.parquet (2026-09-23 05:06) [arm=baseline]: n 341; this pass mean +3.279 (share > 0: 0.780); localized mean +3.279 (share > 0: 0.780); mean |difference| 0.006; correlation 1.0000
+ portable_v1_nextm7b_to_llava15.parquet (2026-09-23 03:19) [arm=baseline]: n 351; this pass mean +2.730 (share > 0: 0.764); localized mean +3.262 (share > 0: 0.778); mean |difference| 2.091; correlation 0.8284
+ quiet_v1_nextm7b.parquet (2026-09-19 07:13) [cond=clean]: only 0 common items
+ rsteer_v1_nextm7b.parquet (2026-09-18 01:48): no baseline arm; columns ['uid', 'direction', 'site', 'layer', 'alpha', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ sameimage_v1_nextm7b.parquet (2026-09-18 23:39): no baseline arm; columns ['uid', 'edit', 'direction', 'subspace', 'layers', 'gap', 'error', 'win_maxsum']
+ sizedose_v1_nextm7b.parquet (2026-09-18 22:51): no baseline arm; columns ['uid', 'scale', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ steer_size_v1_nextm7b.parquet (2026-09-19 04:22) [arm=baseline]: only 0 common items
+ steer_transfer_v1_nextm7b.parquet (2026-09-19 03:57) [arm=baseline]: only 0 common items
+ steer_v1_nextm7b.parquet (2026-09-16 15:57) [arm=baseline]: n 363; this pass mean +3.048 (share > 0: 0.760); localized mean +3.341 (share > 0: 0.782); mean |difference| 0.911; correlation 0.9691
+ unification_v1_nextm7b.parquet (2026-09-22 18:31) [cond=clean]: n 364; this pass mean +3.338 (share > 0: 0.783); localized mean +3.338 (share > 0: 0.783); mean |difference| 0.000; correlation 1.0000
+ writelayer_v1_nextm7b.parquet (2026-09-23 00:25) [arm=baseline]: n 364; this pass mean +3.338 (share > 0: 0.783); localized mean +3.338 (share > 0: 0.783); mean |difference| 0.006; correlation 1.0000
+--- bakllava: localized clean n 360, mean +4.239, share > 0 0.792, win_maxsum mean 0.789
+ outcomes_v7: 420 prior-valid WHOOPS, vision-win 0.743; columns ['score_maxsum_img', 'score_maxsum_txt', 'score_maxnorm_img', 'score_maxnorm_txt', 'score_lse_img', 'score_lse_txt']
+ K_dimsweep_bakllava.parquet (2026-09-24 11:50) [arm=baseline]: n 186; this pass mean +4.388 (share > 0: 0.817); localized mean +4.387 (share > 0: 0.817); mean |difference| 0.015; correlation 1.0000
+ K_necessity_bakllava.parquet (2026-09-24 04:12) [arm=baseline]: n 360; this pass mean +4.237 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.017; correlation 1.0000
+ P1_headnecessity_bakllava.parquet (2026-11-06 02:36) [arm=baseline]: n 360; this pass mean +4.237 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.017; correlation 1.0000
+ P1_matchedregion_bakllava.parquet (2026-11-06 02:52) [arm=clean]: n 360; this pass mean +4.237 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.017; correlation 1.0000
+ P1_unnorm_bakllava.parquet (2026-11-06 02:08) [arm=baseline]: n 360; this pass mean +4.237 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.017; correlation 1.0000
+ interchange_sweep_v1_bakllava.parquet (2026-09-18 06:20): no baseline arm; columns ['uid', 'subspace', 'site', 'layers', 'source_uid', 'error', 'gap', 'score_maxsum', 'win_maxsum', 'rel_perturbation']
+ interchange_v1_bakllava.parquet (2026-09-17 19:53): no baseline arm; columns ['uid', 'subspace', 'layer', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ localized_size_v1_bakllava.parquet (2026-09-19 02:23) [family=clean]: only 0 common items
+ localized_transfer_v1_bakllava.parquet (2026-09-18 20:33) [family=clean]: only 0 common items
+ necessity_v1_bakllava.parquet (2026-09-19 08:58) [arm=baseline]: n 360; this pass mean +4.239 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.000; correlation 1.0000
+ necessity_v2_bakllava.parquet (2026-09-22 07:43) [arm=baseline]: n 360; this pass mean +4.237 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.017; correlation 1.0000
+ portable_v1_bakllava_to_nextm7b.parquet (2026-09-23 05:06) [arm=baseline]: n 341; this pass mean +3.279 (share > 0: 0.780); localized mean +4.148 (share > 0: 0.786); mean |difference| 2.661; correlation 0.8246
+ portable_v1_llava15_to_bakllava.parquet (2026-09-23 03:35) [arm=baseline]: n 337; this pass mean +4.081 (share > 0: 0.783); localized mean +4.082 (share > 0: 0.783); mean |difference| 0.017; correlation 1.0000
+ quiet_v1_bakllava.parquet (2026-09-19 07:20) [cond=clean]: only 0 common items
+ rsteer_v1_bakllava.parquet (2026-09-18 08:12): no baseline arm; columns ['uid', 'direction', 'site', 'layer', 'alpha', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ sameimage_v1_bakllava.parquet (2026-09-19 04:54): no baseline arm; columns ['uid', 'edit', 'direction', 'subspace', 'layers', 'gap', 'error', 'win_maxsum']
+ sizedose_v1_bakllava.parquet (2026-09-18 23:24): no baseline arm; columns ['uid', 'scale', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ steer_size_v1_bakllava.parquet (2026-09-19 07:38) [arm=baseline]: only 0 common items
+ steer_transfer_v1_bakllava.parquet (2026-09-19 09:29) [arm=baseline]: only 0 common items
+ steer_v1_bakllava.parquet (2026-09-16 19:13) [arm=baseline]: n 356; this pass mean +4.431 (share > 0: 0.792); localized mean +4.213 (share > 0: 0.792); mean |difference| 1.206; correlation 0.9596
+ unification_v1_bakllava.parquet (2026-09-22 18:59) [cond=clean]: n 360; this pass mean +4.239 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.000; correlation 1.0000
+ writelayer_v1_bakllava.parquet (2026-09-23 03:00) [arm=baseline]: n 360; this pass mean +4.237 (share > 0: 0.792); localized mean +4.239 (share > 0: 0.792); mean |difference| 0.017; correlation 1.0000

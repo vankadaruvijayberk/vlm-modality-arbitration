@@ -1,0 +1,7 @@
+===== bakllava: NaturalBench transfer (real photos) n_items=2400, natural conflicts=1200 =====
+accuracy: consistent items 0.817 | conflicting items 0.554 (gap = language-prior override rate on real photos)
+untrained L20 margin predicts image-following on natural conflicts: AUROC 0.920 (n=1200)
+gray conflicting (image right, prior wrong): trust shift -0.236 (n=1200)
+gray consistent (prior agrees) : trust shift -0.317 (n=1200)
+blur8 conflicting (image right, prior wrong): trust shift -0.210 (n=1200)
+blur8 consistent (prior agrees) : trust shift -0.884 (n=1200)

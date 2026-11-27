@@ -1,0 +1,49 @@
+===== nextm7b: E01 cue-combination (STAGE 2: prior p5, evidence proxy; WHOOPS items with C2 rows) and band readout =====
+rows 4675 items 425 clusters 424 families blur+noise prior mode selection (tertiles) | clean rows all sources 425 ({'whoops_aha': 425})
+prior term: mean of 5 C2 phrasings (maxsum each) on 425 items (1696 without P5 rows dropped); corr with the single phrasing 0.960; mean within-item sd 0.817 nats; mean > 0 on 0.986; tertile edges [3.411, 6.168]; pooled center 4.8893 nats
+size split guard: prior_valid fraction 0.846 (expected 0.64 to 0.85: True; reversed: False) | WHOOPS image==uid False | clean rows disagreeing across families 0 | blur-0 vs outcomes_v7 agreement 1.000
+prior manipulation: not run (no prior_manip/grid_manip cache)
+dose x prior correlation (rows used): spearman 0.000 ; prior x m_img(clean): -0.277 (flag if |r| > 0.3); interior test cells below n=30: 0 (min 43); protocol folds single; separated train cells 0 []
+primary fit (OOD, F1): a 0.128 [0.043, 0.212] (boot [0.037, 0.215]) b 0.244 [0.088, 0.401] (boot [0.106, 0.428]) c 1.377 [1.037, 1.718] n 1286 clusters 296 penalty None
+ family covariates (vs blur): fam[noise] +0.317 [+0.095, +0.539]
+held-out (interior cells, test items): deviance explained 0.145 (null p95 0.002, null mean -0.006), brier 0.192, auroc 0.708, calib max gap 0.136 | in-distribution F1: deviance explained 0.082
+forms (OOD deviance explained): F1 0.145 F2 0.144 (a_tau 0.291) F3 -0.395 (b fixed at 1; a 0.298) F4 0.124 (gain over F1 -0.0212; interaction g +0.053)
+tau sensitivity (a): F1 0.128, F1_sig4 0.119, F1_sig16 0.139, F1_blur4 0.172 | F1_std (within-family standardized log_tau): a 0.185 b 0.245 | F1_allfam (blur+noise+resolution+saturation+size): a 0.116 b 0.271 | F1_mimg b 0.125 (m_img coef +1.522)
+proxy check (level dummies vs log_tau, spearman per family; pass >= 0.9): blur 1.00, noise 0.94, resolution 0.77, saturation 0.70, size 0.30 -> PASS on fit families
+barua reduced B1 / B2 (margin space): not computable from cache (no prior-neutral vision probe; brief 3.3, stage 2 unit evidence_ev)
+TOST vs llava15: a delta +1.169 [+0.003, +2.336] inconclusive (joint bootstrap 90% [+0.066, +2.986])
+TOST vs llava15: b delta +0.881 [-0.092, +1.854] inconclusive (joint bootstrap 90% [+0.084, +2.105])
+TOST vs llava15: c delta +0.379 [-0.011, +0.770] inconclusive (joint bootstrap 90% [+0.106, +0.651])
+TOST vs bakllava: a delta +0.483 [-0.408, +1.374] inconclusive (joint bootstrap 90% [-0.435, +1.551])
+TOST vs bakllava: b delta +0.405 [-0.354, +1.163] inconclusive (joint bootstrap 90% [-0.236, +1.077])
+TOST vs bakllava: c delta +0.202 [-0.209, +0.614] inconclusive (joint bootstrap 90% [-0.087, +0.509])
+pooled LR (shared vs per-model slopes): stat 8.04 df 4 p 0.0903 | pooled shared a 0.078 b 0.164
+manipulation vs selection b: not run (stage 2)
+H2 h2_clean_only M0 vs M1: p 0.1044 (alpha 0.0167) dR2 +0.0016 maxcoef 3.775 n_coef>=0.30&CI 1 needed False | log_tau = 0 on every row; degenerate stage-1 test (brief 5)
+H2 h2_clean_only M1 vs M2: p nan (alpha 0.0167) dR2 +0.0000 maxcoef nan n_coef>=0.30&CI 0 needed False | source confounded with attribute type; reported, does not decide H2
+H2 h2_clean_only M1 vs M3: not testable (attr x log_tau not identifiable on clean rows (needs grid_all_sources, stage 2))
+H2 h2_dose_whoops M0 vs M1: not testable (no dose rows or one attribute type)
+readout [clean_rep] band blocks 20,21,22,23 = hs 21,22,23,24: n 424 | R2 on eta in-sample 0.084 cv-folds 0.064 null p95 0.008 | prior alone cv 0.059 | dose alone cv nan | partial R2 beyond prior 0.004 | held-out by source: n/a | eta affine in m_txt on clean rows: r2_prior equals r2_eta by construction; dose constant (n/a)
+ layer sweep [clean_rep]: peak cv R2 0.079 at hs index 32 (block 31); band hs [21, 22, 23, 24] mean cv R2 0.060; final hs 32 cv R2 0.079
+readout [unif] band concept_last_L20 (output of block 20 = hs 21): n 1456 | R2 on eta in-sample 0.137 cv-folds 0.126 null p95 0.003 | prior alone cv 0.112 | dose alone cv -0.004 | partial R2 beyond prior 0.017 | held-out by source: n/a | conditions blur8,clean,gray,small0.5; predictor F1_allfam
+ layer sweep [unif]: peak cv R2 0.126 at hs index 21 (block 20); band hs [21, 22, 23, 24] mean cv R2 0.126; final hs 25 cv R2 0.104
+readout [nb_J] band hs 22,24: n 1200 | R2 on eta in-sample 0.019 cv-folds 0.009 null p95 0.003 | prior alone cv 0.009 | dose alone cv nan | partial R2 beyond prior 0.000 | held-out by source: n/a | NaturalBench natural conflicts, readout sign-aligned to the image answer; prior = |m_txt| (yes/no log-odds); WHOOPS b, c transferred; folds by pair idx
+ layer sweep [nb_J]: peak cv R2 0.024 at hs index 30 (block 29); band hs [21, 22, 23, 24] mean cv R2 0.009; final hs 32 cv R2 0.015
+readout [nb_H] band hs 21: n 1200 | R2 on eta in-sample 0.018 cv-folds 0.010 null p95 0.003 | prior alone cv 0.010 | dose alone cv nan | partial R2 beyond prior 0.000 | held-out by source: n/a | NaturalBench natural conflicts, readout sign-aligned to the image answer; prior = |m_txt| (yes/no log-odds); WHOOPS b, c transferred; folds by pair idx
+quiet stratum (prior_valid False items; brief 8.5, never pooled): blur8 1.000 (n 56), clean 1.000 (n 56), gray 0.929 (n 56), sat0.5 1.000 (n 56), sat1.5 1.000 (n 56), small0.5 1.000 (n 56)
+decision rules (brief section 6, applied to primary_i_sel, provisional):
+ C1 a>0 and b>0 with 95% CI excluding zero: PASS (a [0.043, 0.212], b [0.088, 0.401])
+ C2 pseudo_r2_test exceeds null_p95 by >= 0.1: PASS (0.145 - 0.002 = +0.142)
+ C3 F4 interaction gain in pseudo_r2_test < 0.02: PASS (gain -0.0212)
+ C4 collapse (TOST a,b equivalent at 20%, |c diff| <= 0.3 with 90% CI inside, pooled LR p >= 0.05): INTERMEDIATE
+ a nextm7b vs llava15: delta +1.169 90% CI [+0.003, +2.336] inconclusive
+ b nextm7b vs llava15: delta +0.881 90% CI [-0.092, +1.854] inconclusive
+ c nextm7b vs llava15: delta +0.379 90% CI [-0.011, +0.770] inconclusive
+ a nextm7b vs bakllava: delta +0.483 90% CI [-0.408, +1.374] inconclusive
+ b nextm7b vs bakllava: delta +0.405 90% CI [-0.354, +1.163] inconclusive
+ c nextm7b vs bakllava: delta +0.202 90% CI [-0.209, +0.614] inconclusive
+ pooled LR shared vs per-model slopes: stat 8.04 df 4 p 0.0903 -> not rejected
+ C5 manipulation check (b_man vs b_sel TOST): INTERMEDIATE (stage 2 not run: not run (no prior_manip/grid_manip cache))
+ falsification checks: a or b <= 0 with CI excluding positive: no; some pair/param outside the band: no; F4 gain >= 0.02 in two or more models: no (0 models); pseudo_r2_test <= null_p95: no
+ decision: H1 undecided (provisional: stage 1, selection design, single phrasing)
+reading: a 0.128 and b 0.244 per log-precision and per nat of prior strength on 425 WHOOPS items, held-out deviance explained 0.145 against a null p95 of 0.002; H1 undecided at stage 1.

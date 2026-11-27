@@ -1,0 +1,16 @@
+===== M bakllava: prior manipulation by prompt prefix (E01 unit M) | 420 valid WHOOPS conflicts | prefixes ['neutral', 'strengthen', 'strengthen_generic', 'weaken'] =====
+neutral text-only margin vs cached outcomes_v7: Pearson 1.0000, median abs diff 0.0039 nats (prompt identity)
+strengthen n 420 median shift in prior strength +5.838 nats (intended +) frac ordered 0.921 prior still favoured 0.995 -> VALID
+strengthen_generic n 420 median shift in prior strength +0.412 nats (intended +) frac ordered 0.617 prior still favoured 0.955 -> INVALID
+weaken n 420 median shift in prior strength -1.814 nats (intended -) frac ordered 0.781 prior still favoured 0.790 -> VALID
+identity gate G0 (neutral, this scorer vs cache): clean r 1.0000 mad 0.0156 sign 1.000 on 25 | blur 8 + noise 60 r 1.0000 mad 0.0146 sign 1.000 on 75 -> PASS
+vision-win rate by prefix and level (neutral from dose_v1 on the same items):
+ blur neutral 0:0.743 1:0.731 2:0.733 3:0.729 5:0.690 8:0.671
+ blur strengthen 0:0.167 1:0.171 2:0.171 3:0.157 5:0.143 8:0.133
+ blur weaken 0:0.786 1:0.783 2:0.781 3:0.776 5:0.752 8:0.731
+ noise neutral 0:0.743 5:0.740 10:0.736 20:0.731 40:0.726 60:0.731
+ noise strengthen 5:0.171 10:0.162 20:0.176 40:0.167 60:0.160
+ noise weaken 5:0.781 10:0.779 20:0.771 40:0.769 60:0.774
+clean image, strengthen: mean shift in the image-conditioned margin -8.913 (median -8.601, n 420); toward the prior on 0.967 of items
+clean image, weaken: mean shift in the image-conditioned margin +0.912 (median +0.689, n 420); toward the prior on 0.333 of items
+runtime 101.3 min. The C notebook (C5) refits F1 with the prior term re-measured per prefix: b_man (within item) against b_sel (between item).

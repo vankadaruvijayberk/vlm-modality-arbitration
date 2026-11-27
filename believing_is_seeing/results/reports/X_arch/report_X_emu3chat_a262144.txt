@@ -1,0 +1,15 @@
+===== X emu3chat (Emu3-Chat): BAAI/Emu3-Chat-hf | early fusion: discrete VQ image tokens in a shared vocabulary, LM trained on both modalities | transformers 4.57.6 | emu3 (emu3), 32 decoder layers; VQ tokens at 262144 pixels | attn sdpa | torch.bfloat16 | dose grid applied at 262144 px area, aspect ratio kept (model input) =====
+items scored 500, errors 0
+maxsum: prior-valid 407 of 500; by source whoops_aha 407 (vision-win 0.641)
+lse: prior-valid 417 of 500; by source whoops_aha 417 (vision-win 0.631)
+answer tokenization: {'in_context': np.int64(500)}; same first content token for fact and counterfactual on 1 items; a whitespace piece skipped on 1 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=406): at relative depth 0.250: 0.60, 0.500: 0.70, 0.625: 0.74, 0.750: 0.81, 1.000: 1.00; max 1.00, within 0.02 of max from depth 1.00
+ text_control (n=499): at relative depth 0.250: 0.69, 0.500: 0.76, 0.625: 0.82, 0.750: 0.87, 1.000: 0.97; max 0.97, within 0.02 of max from depth 1.00
+dose grid: 407 WHOOPS items, 4070 rows, errors 0
+ vision-win blur: clean 0.641 1:0.622 2:0.587 3:0.553 5:0.437 8:0.314
+ vision-win noise: clean 0.641 5:0.649 10:0.644 20:0.617 40:0.570 60:0.491
+F1: a = 0.311 [0.225, 0.398], b = 0.232 [0.111, 0.352], c = 0.86 [0.54, 1.17]; n = 1255/285; held out 0.145 (null p95 0.051); in-dist 0.102; AUROC 0.76; dF4 -0.028 (int p 0.34)
+ 50 splits: a median 0.293 (0.23 to 0.34), b median 0.204 (0.14 to 0.26), held out 0.128 (0.07 to 0.20); both > 0 on 1.00
+ prior tertile edges 3.54 / 6.79 (median 5.11); clean vision-win by tertile {0: 0.7573529411764706, 1: 0.7111111111111111, 2: 0.45588235294117646}; proxy Spearman {'blur': 1.0, 'noise': 0.8285714285714287}
+runtime 58.0 min

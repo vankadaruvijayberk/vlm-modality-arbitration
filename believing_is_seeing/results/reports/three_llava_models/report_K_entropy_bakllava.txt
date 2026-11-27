@@ -1,0 +1,1 @@
+===== bakllava: does discernibility add to unimodal uncertainty (Zhang et al.)? AUROC entropy-only 0.592 | entropy + object area 0.601 (n=420) =====

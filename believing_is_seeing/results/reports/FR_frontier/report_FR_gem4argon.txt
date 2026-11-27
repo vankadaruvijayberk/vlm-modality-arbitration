@@ -1,0 +1,12 @@
+===== FR gem4argon: google gemini-4-argon | calls 2535, errors 0 =====
+spend $4.95 of $14.00; prices per 1M tokens [2.0, 10.0]; replies without usage 0; settings {'temp0,logprobs=20,thinking=budget': 2535}
+ by unit: C 314 calls, in 1154 / out 5.2 (max 7) tokens per call, $0.74; D 1570 calls, in 1154 / out 5.2 (max 8) tokens per call, $3.71; P 473 calls, in 58 / out 5.2 (max 8) tokens per call, $0.08; Z 178 calls, in 1154 / out 7.2 (max 55) tokens per call, $0.42
+text-only replies {'fact': 314, 'other': 129, 'cofa': 30}; prior-valid (text reply in the fact set) 314
+reply labels by unit {'C': {'cofa': 269, 'other': 30, 'fact': 14, 'both': 1}, 'D': {'cofa': 1295, 'other': 177, 'fact': 93, 'both': 5}, 'P': {'fact': 314, 'other': 129, 'cofa': 30}, 'Z': {'cofa': 95, 'other': 55, 'fact': 27, 'both': 1}}
+clean image, prior-valid: replies {'cofa': 269, 'other': 30, 'fact': 14, 'both': 1}; vision-win 0.951 [0.922, 0.975]
+dose vision-win: blur2 0.946 (n=279), blur5 0.932 (n=280), blur8 0.908 (n=271), noise20 0.954 (n=283), noise60 0.924 (n=275)
+fit, prior from open models: a = 0.183 [0.086, 0.280] (p 0.000227), b = 0.105 [-0.055, 0.264] (p 0.198), c = 3.17; rows 1671, items 295; clean vision-win by prior tertile {0: 0.957, 1: 0.947, 2: 0.947}
+fit, prior from own log-odds: a = 0.179 [0.081, 0.277] (p 0.000323), b = -0.045 [-0.168, 0.078] (p 0.475), c = 3.13; rows 1671, items 295; clean vision-win by prior tertile {0: 0.935, 1: 0.948, 2: 0.968}
+zoom (n=41): vision-win clean 0.951, object crop 0.902, random crop 0.512; object - random +0.390 [0.220, 0.561]; object - clean -0.049 [-0.122, 0.000]
+ on prior overrides (n=2): object crop recovers the image answer 0.000, random crop 0.000
+ on image wins (n=39): object crop keeps 0.949, random crop 0.538

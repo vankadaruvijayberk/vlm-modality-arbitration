@@ -1,0 +1,19 @@
+===== X idefics2_8b (Idefics2-8B): HuggingFaceM4/idefics2-8b | perceiver resampler: 64 latent tokens per image in the LM sequence | transformers 4.57.6 | idefics2 (idefics2), 32 decoder layers; no image splitting (64 tokens) | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1442 of 1593; by source whoops_aha 418 (vision-win 0.816), vilp 573 (vision-win 0.499), visual_counterfact 451 (vision-win 0.956)
+lse: prior-valid 1460 of 1593; by source whoops_aha 427 (vision-win 0.810), vilp 573 (vision-win 0.499), visual_counterfact 460 (vision-win 0.957)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 10 items; a whitespace piece skipped on 33 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=417): at relative depth 0.250: 0.67, 0.500: 0.76, 0.625: 0.83, 0.750: 0.90, 1.000: 0.99; max 0.99, within 0.02 of max from depth 0.94
+ vilp (n=569): at relative depth 0.250: 0.51, 0.500: 0.57, 0.625: 0.74, 0.750: 0.79, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=449): at relative depth 0.250: 0.45, 0.500: 0.73, 0.625: 0.93, 0.750: 0.97, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.91
+ text_control (n=497): at relative depth 0.250: 0.70, 0.500: 0.77, 0.625: 0.84, 0.750: 0.89, 1.000: 0.94; max 0.95, within 0.02 of max from depth 0.88
+runtime 6.4 min
+heads: 1024 heads in 32 attention layers; top 20 by DLA toward the image answer on 200 selection items; ablated on 200 held-out items
+ top heads mean relative depth 0.83 (median layer 26); language-trusting bottom 20 mean relative depth 0.86; top-20 share of positive DLA 0.52; select-vs-eval DLA correlation 0.97
+ top heads: L29H12, L24H21, L31H22, L29H2, L28H25, L29H14, L31H25, L31H18, L28H18, L24H11, L18H12, L24H22, L25H10, L27H29, L26H6, L21H2, L28H26, L19H5, L21H11, L19H9
+ mean-ablate top 20: image-wins flipped 0.041 of 169, prior-wins flipped 0.032, mean gap change -1.28
+ layer-matched random rand0: image-wins flipped 0.006, prior-wins flipped 0.065, mean gap change +0.05
+ layer-matched random rand1: image-wins flipped 0.012, prior-wins flipped 0.065, mean gap change +0.21
+ layer-matched random rand2: image-wins flipped 0.006, prior-wins flipped 0.032, mean gap change +0.19
+ errors 0; minutes 4.4

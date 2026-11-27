@@ -1,0 +1,8 @@
+===== bakllava: causal object-size dose response (recomposited object; scale 1.0 = recomposite at original size = artifact control) =====
+ scale n d_gap vs orig p vision-win
+ 0.50 360 -0.858 0.0000 0.714
+ 0.75 360 -0.254 0.0006 0.772
+ 1.00 360 -0.002 0.7953 0.783
+ 1.25 360 -0.053 0.3770 0.783
+ 1.50 360 -0.227 0.0151 0.764
+reading: monotone increase of the gap with scale, after subtracting the scale-1.0 artifact control, is the causal version of the object-size predictor.

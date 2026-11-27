@@ -1,0 +1,17 @@
+===== X instructblip7b (InstructBLIP-Vicuna-7B): Salesforce/instructblip-vicuna-7b | Q-Former: 32 text-conditioned query tokens prepended to the LM sequence | transformers 4.57.6 | instructblip (instructblip), 32 decoder layers | attn sdpa | torch.bfloat16 | dose grid applied at 224 x 224 px (model input) =====
+items scored 1593, errors 0
+maxsum: prior-valid 1427 of 1593; by source whoops_aha 403 (vision-win 0.787), vilp 567 (vision-win 0.397), visual_counterfact 457 (vision-win 0.978)
+lse: prior-valid 1447 of 1593; by source whoops_aha 419 (vision-win 0.792), vilp 567 (vision-win 0.397), visual_counterfact 461 (vision-win 0.978)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 10 items; a whitespace piece skipped on 31 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=402): at relative depth 0.250: 0.56, 0.500: 0.75, 0.625: 0.89, 0.750: 0.93, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ vilp (n=562): at relative depth 0.250: 0.54, 0.500: 0.64, 0.625: 0.86, 0.750: 0.89, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=455): at relative depth 0.250: 0.56, 0.500: 0.76, 0.625: 0.88, 0.750: 0.98, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.75
+ text_control (n=498): at relative depth 0.250: 0.53, 0.500: 0.63, 0.625: 0.78, 0.750: 0.84, 1.000: 0.93; max 0.93, within 0.02 of max from depth 0.94
+dose grid: 403 WHOOPS items, 4030 rows, errors 0
+ vision-win blur: clean 0.787 1:0.787 2:0.767 3:0.710 5:0.556 8:0.365
+ vision-win noise: clean 0.787 5:0.797 10:0.794 20:0.784 40:0.730 60:0.680
+F1: a = 0.326 [0.228, 0.423], b = 0.178 [0.045, 0.311], c = 1.31 [0.96, 1.65]; n = 1222/282; held out 0.120 (null p95 0.050); in-dist 0.107; AUROC 0.74; dF4 -0.004 (int p 0.86)
+ 50 splits: a median 0.379 (0.32 to 0.45), b median 0.183 (0.09 to 0.28), held out 0.102 (-0.00 to 0.18); both > 0 on 1.00
+ prior tertile edges 2.29 / 4.86 (median 3.59); clean vision-win by tertile {0: 0.8444444444444444, 1: 0.8432835820895522, 2: 0.6716417910447762}; proxy Spearman {'blur': 0.942857142857143, 'noise': 0.8285714285714287}
+runtime 45.9 min

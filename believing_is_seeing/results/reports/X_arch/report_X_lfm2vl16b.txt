@@ -1,0 +1,39 @@
+===== X lfm2vl16b (LFM2-VL-1.6B): LiquidAI/LFM2-VL-1.6B | hybrid LM: short convolutions in most layers, attention in a few | transformers 4.57.6 | lfm2vl (lfm2_vl), 16 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1430 of 1593; by source whoops_aha 401 (vision-win 0.761), vilp 572 (vision-win 0.572), visual_counterfact 457 (vision-win 0.978)
+lse: prior-valid 1443 of 1593; by source whoops_aha 409 (vision-win 0.753), vilp 572 (vision-win 0.572), visual_counterfact 462 (vision-win 0.978)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 5 items; a whitespace piece skipped on 34 items
+second pass on 40 items: max abs difference 1.49e-01 nats; win identical on 1.000
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=400): at relative depth 0.250: 0.63, 0.500: 0.59, 0.625: 0.61, 0.750: 0.69, 1.000: 0.99; max 0.99, within 0.02 of max from depth 0.94
+ vilp (n=572): at relative depth 0.250: 0.48, 0.500: 0.52, 0.625: 0.52, 0.750: 0.60, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=455): at relative depth 0.250: 0.62, 0.500: 0.70, 0.625: 0.21, 0.750: 0.59, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.94
+ text_control (n=498): at relative depth 0.250: 0.58, 0.500: 0.56, 0.625: 0.59, 0.750: 0.69, 1.000: 0.94; max 0.94, within 0.02 of max from depth 1.00
+band map (gray copy -> clean run; self-test worst relative deviation 0.0e+00; screened {'conflict': 300, 'agree': 91}, moved >= 0.5: {'conflict': 180, 'agree': 42}):
+ conflict (n=180): crossover band 6 (layers [12, 13])
+ band layers rel image [95% CI] answer [95% CI]
+ 0 0-1 0.06 1.00 [1.00, 1.00] 0.00 [0.00, 0.00]
+ 1 2-3 0.19 0.99 [0.98, 1.01] 0.01 [-0.00, 0.02]
+ 2 4-5 0.31 0.94 [0.90, 0.97] 0.00 [-0.01, 0.01]
+ 3 6-7 0.44 0.77 [0.71, 0.82] 0.05 [0.03, 0.07]
+ 4 8-9 0.56 0.77 [0.71, 0.82] 0.14 [0.11, 0.17]
+ 5 10-11 0.69 0.69 [0.62, 0.76] 0.35 [0.31, 0.40]
+ 6 12-13 0.81 0.52 [0.46, 0.58] 0.63 [0.58, 0.68]
+ 7 14-15 0.94 0.30 [0.24, 0.35] 0.98 [0.97, 0.98]
+ agree (n=42): crossover band 6 (layers [12, 13])
+ band layers rel image [95% CI] answer [95% CI]
+ 0 0-1 0.06 1.00 [1.00, 1.00] 0.00 [0.00, 0.00]
+ 1 2-3 0.19 1.00 [0.98, 1.03] 0.01 [-0.00, 0.03]
+ 2 4-5 0.31 0.90 [0.79, 0.97] 0.02 [-0.00, 0.04]
+ 3 6-7 0.44 0.74 [0.63, 0.85] 0.08 [0.03, 0.14]
+ 4 8-9 0.56 0.75 [0.64, 0.86] 0.17 [0.08, 0.25]
+ 5 10-11 0.69 0.58 [0.44, 0.73] 0.48 [0.35, 0.59]
+ 6 12-13 0.81 0.38 [0.24, 0.51] 0.71 [0.59, 0.81]
+ 7 14-15 0.94 0.17 [0.08, 0.25] 0.98 [0.96, 1.00]
+dose grid: 401 whoops_aha items, 4010 rows, errors 0
+ vision-win blur: clean 0.761 1:0.771 2:0.761 3:0.746 5:0.698 8:0.638
+ vision-win noise: clean 0.761 5:0.763 10:0.771 20:0.766 40:0.748 60:0.736
+F1: a = 0.128 [0.046, 0.210], b = 0.212 [0.059, 0.364], c = 1.20 [0.88, 1.52]; n = 1271/281; held out 0.131 (null p95 0.057); in-dist 0.096; AUROC 0.72; dF4 -0.120 (int p 0.38)
+ 50 splits: a median 0.105 (0.05 to 0.17), b median 0.197 (0.13 to 0.34), held out 0.120 (0.04 to 0.22); both > 0 on 1.00
+ prior tertile edges 2.72 / 5.01 (median 3.80); clean vision-win by tertile {0: 0.835820895522388, 1: 0.8421052631578947, 2: 0.6044776119402985}; proxy Spearman {'blur': 0.942857142857143, 'noise': 0.48571428571428577}
+runtime 40.5 min

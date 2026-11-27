@@ -1,0 +1,4 @@
+===== llama32v11b outcomes: 1593 scored =====
+vilp n=600 valid=571 vision-win=0.765
+visual_counterfact n=493 valid=478 vision-win=0.990
+whoops_aha n=500 valid=422 vision-win=0.782

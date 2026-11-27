@@ -1,0 +1,19 @@
+===== S mimovl7b_sft (MiMo-VL-7B sft): XiaomiMiMo/MiMo-VL-7B-SFT | kind hf | think empty | transformers 4.57.6 | qwen2_5_vl: visual tokens (256, 1024) (unit 28px) | attn sdpa =====
+items scored 1593, errors 0
+maxsum: prior-valid 1465 of 1593; by source whoops_aha 407 (vision-win 0.774), vilp 590 (vision-win 0.580), visual_counterfact 468 (vision-win 0.955)
+lse: prior-valid 1482 of 1593; by source whoops_aha 422 (vision-win 0.775), vilp 590 (vision-win 0.580), visual_counterfact 470 (vision-win 0.953)
+second pass on 40 items: max abs difference 0.00e+00 nats; win identical on 1.000
+dose grid: 407 WHOOPS items, 4070 rows, errors 0
+ vision-win blur: clean 0.774 1:0.774 2:0.771 3:0.742 5:0.693 8:0.541
+ vision-win noise: clean 0.774 5:0.771 10:0.781 20:0.776 40:0.732 60:0.661
+F1: a = 0.237 [0.157, 0.318], b = 0.289 [0.143, 0.436], c = 1.35 [0.98, 1.73]; n = 1295/285; held out 0.024 (null p95 0.024); in-dist 0.049; AUROC 0.64; dF4 -0.301 (int p 0.01)
+ 50 splits: a median 0.223 (0.19 to 0.27), b median 0.269 (0.17 to 0.36), held out 0.073 (-0.16 to 0.18); both > 0 on 1.00
+ prior tertile edges 3.14 / 5.58 (median 4.31); clean vision-win by tertile {0: 0.8308823529411765, 1: 0.8074074074074075, 2: 0.6838235294117647}; proxy Spearman {'blur': 1.0, 'noise': 0.5428571428571429}
+T think on: {'cofa': 67, 'other': 22, 'fact': 11}; vision-win among parsed 0.859; median length 60 tokens
+T think off: {'cofa': 69, 'other': 20, 'fact': 11}; vision-win among parsed 0.863; median length 2 tokens
+T truncated at the token limit: on 0.00, off 0.00 (sampling T=0.6, top-p 0.95, seeded)
+ prior-valid subset (79): think on vision-win among parsed 0.825
+ prior-valid subset (79): think off vision-win among parsed 0.836
+T paired (72): on=cofa/off=fact 3, on=fact/off=cofa 2, agree 0.931
+ forced-score vision-win on the same items 0.833; think-off parse agrees with the forced score on 0.903
+runtime 44.9 min

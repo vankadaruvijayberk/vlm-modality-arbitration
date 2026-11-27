@@ -1,0 +1,3 @@
+===== nextm7b single-scale ablation (base + one 336 tile): n=424, image tokens [np.float64(926.0), np.float64(976.0), np.float64(984.0), np.float64(1176.0)], vision-win 0.729 =====
+ spread (eff_tokens) vs vision-win, head-controlled, single-scale: r_par=+0.128 p=0.0083 (multi-tile AnyRes: +0.143 (p=0.003))
+ total image attention mass, single-scale: r_par=+0.143 p=0.0032

@@ -1,0 +1,8 @@
+===== bakllava =====
+heads identified on n=419 | cfact mean layer 24.9 | fact mean layer 23.9
+rows 2016 | vision-win 0.686 | sinks/image median 72 | IoU raw-sink 0.502 raw-contrast 0.298
+head signal vs vision-win r=+0.648 p=0.0000
+region_raw_k40 head-controlled within-source: vilp -0.205 (p=0.000) | visual_counterfact +0.104 (p=0.025) | visual_counterfact_size +nan (p=nan) | whoops_aha +0.017 (p=0.735)
+region_contrast_k80 head-controlled within-source: vilp -0.205 (p=0.000) | visual_counterfact +0.082 (p=0.076) | visual_counterfact_size +nan (p=nan) | whoops_aha -0.004 (p=0.943)
+mass_cofa head-controlled within-source: vilp +0.105 (p=0.011) | visual_counterfact +0.021 (p=0.647) | visual_counterfact_size +0.135 (p=0.002) | whoops_aha +0.090 (p=0.066)
+attn_concentration_k40 head-controlled within-source: vilp -0.059 (p=0.154) | visual_counterfact -0.046 (p=0.326) | visual_counterfact_size -0.132 (p=0.002) | whoops_aha +0.003 (p=0.957)

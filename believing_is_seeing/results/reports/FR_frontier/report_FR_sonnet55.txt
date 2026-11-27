@@ -1,0 +1,12 @@
+===== FR sonnet55: anthropic claude-sonnet-5-5 | calls 2431, errors 0 =====
+spend $5.67 of $15.00; prices per 1M tokens [2.0, 10.0]; replies without usage 0; settings {'thinking=effort_low': 2431}
+ by unit: C 297 calls, in 1379 / out 9.5 (max 274) tokens per call, $0.85; D 1485 calls, in 1379 / out 7.8 (max 412) tokens per call, $4.21; P 473 calls, in 48 / out 10.4 (max 391) tokens per call, $0.10; Z 176 calls, in 1394 / out 12.5 (max 241) tokens per call, $0.51
+text-only replies {'fact': 297, 'other': 141, 'cofa': 35}; prior-valid (text reply in the fact set) 297
+reply labels by unit {'C': {'cofa': 241, 'other': 34, 'fact': 21, 'both': 1}, 'D': {'cofa': 1144, 'other': 192, 'fact': 144, 'both': 5}, 'P': {'fact': 297, 'other': 141, 'cofa': 35}, 'Z': {'cofa': 88, 'fact': 51, 'other': 36, 'both': 1}}
+clean image, prior-valid: replies {'cofa': 241, 'other': 34, 'fact': 21, 'both': 1}; vision-win 0.920 [0.885, 0.950]
+dose vision-win: blur2 0.909 (n=265), blur5 0.897 (n=253), blur8 0.842 (n=253), noise20 0.912 (n=260), noise60 0.879 (n=257)
+fit, prior from open models: a = 0.176 [0.084, 0.268] (p 0.00017), b = 0.067 [-0.065, 0.200] (p 0.321), c = 2.56; rows 1550, items 278; clean vision-win by prior tertile {0: 0.917, 1: 0.922, 2: 0.92}
+fit (own): too few rows (0)
+zoom (n=53): vision-win clean 0.943, object crop 0.906, random crop 0.302; object - random +0.604 [0.472, 0.736]; object - clean -0.038 [-0.094, 0.000]
+ on prior overrides (n=3): object crop recovers the image answer 0.000, random crop 0.000
+ on image wins (n=50): object crop keeps 0.960, random crop 0.320

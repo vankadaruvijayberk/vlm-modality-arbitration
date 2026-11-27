@@ -1,0 +1,5 @@
+===== selective prediction of modality reliance (within source): confidence = |untrained margin L20| vs trained last-position probe; AURC and error at 80% coverage =====
+nextm7b vilp n= 592 | untrained: err 0.314 AURC 0.228 err@80% 0.279 | trained probe: err 0.221 AURC 0.090 err@80% 0.154
+nextm7b whoops_aha n= 424 | untrained: err 0.278 AURC 0.190 err@80% 0.239 | trained probe: err 0.274 AURC 0.139 err@80% 0.209
+llava15: last-token capture unreadable (EOFError); rerun 03b for this model
+reading: this is calibration of WHICH MODALITY the model will follow, a quantity no standard benchmark measures; the untrained scalar needs no labels.

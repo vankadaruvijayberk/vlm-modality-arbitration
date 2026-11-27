@@ -1,0 +1,119 @@
+===== B priorsub bakllava: a language-prior subspace at the answer position (blocks [16, 20, 24]); bases fit on 1055 cross-source items; 419 WHOOPS conflicts, 69 prior-agreeing items =====
+ priorsub self-check: own-residual patch (full, subspace) and own-mean arm against the clean gap, worst relative deviation 0.00e+00 -> PASS
+bases (variance shares of the answer-position residual; principal angles):
+ L16 k=256: text-run variance held: prior 0.933, prior_next 0.053, ansimg 0.653, ans_random_in_span 0.213, prior_dir 0.006, image_decision 0.109, random 0.063
+ image-run variance held: prior 0.615, prior_next 0.062, ansimg 0.926, ans_random_in_span 0.282, prior_dir 0.003, image_decision 0.108, random 0.065
+ mean cos^2 of principal angles (chance 0.062): prior|image_decision 0.093 (cos > 0.9: 0, > 0.5: 23), prior|ansimg 0.380 (cos > 0.9: 11, > 0.5: 161), prior|random 0.063 (cos > 0.9: 0, > 0.5: 0), ansimg|image_decision 0.091 (cos > 0.9: 0, > 0.5: 24), prior_next|image_decision 0.075 (cos > 0.9: 0, > 0.5: 5)
+ prior direction: R^2 for the text-only gap 0.73 (5-fold 0.60); its squared cosine inside: prior 1.000, prior_next 0.000, ansimg 0.423, ans_random_in_span 0.164, image_decision 0.089, random 0.076
+ L20 k=256: text-run variance held: prior 0.899, prior_next 0.079, ansimg 0.616, ans_random_in_span 0.206, prior_dir 0.007, image_decision 0.153, random 0.061
+ image-run variance held: prior 0.622, prior_next 0.064, ansimg 0.911, ans_random_in_span 0.263, prior_dir 0.003, image_decision 0.153, random 0.062
+ mean cos^2 of principal angles (chance 0.062): prior|image_decision 0.157 (cos > 0.9: 0, > 0.5: 66), prior|ansimg 0.419 (cos > 0.9: 15, > 0.5: 172), prior|random 0.063 (cos > 0.9: 0, > 0.5: 0), ansimg|image_decision 0.153 (cos > 0.9: 0, > 0.5: 64), prior_next|image_decision 0.086 (cos > 0.9: 0, > 0.5: 15)
+ prior direction: R^2 for the text-only gap 0.73 (5-fold 0.60); its squared cosine inside: prior 1.000, prior_next 0.000, ansimg 0.443, ans_random_in_span 0.155, image_decision 0.126, random 0.072
+ L24 k=256: text-run variance held: prior 0.862, prior_next 0.106, ansimg 0.561, ans_random_in_span 0.186, prior_dir 0.007, image_decision 0.176, random 0.061
+ image-run variance held: prior 0.571, prior_next 0.070, ansimg 0.882, ans_random_in_span 0.257, prior_dir 0.003, image_decision 0.192, random 0.062
+ mean cos^2 of principal angles (chance 0.062): prior|image_decision 0.168 (cos > 0.9: 0, > 0.5: 73), prior|ansimg 0.397 (cos > 0.9: 10, > 0.5: 168), prior|random 0.062 (cos > 0.9: 0, > 0.5: 0), ansimg|image_decision 0.176 (cos > 0.9: 0, > 0.5: 76), prior_next|image_decision 0.083 (cos > 0.9: 0, > 0.5: 12)
+ prior direction: R^2 for the text-only gap 0.73 (5-fold 0.59); its squared cosine inside: prior 1.000, prior_next 0.000, ansimg 0.401, ans_random_in_span 0.154, image_decision 0.133, random 0.052
+sufficiency: text-only answer-position residual patched into the image run (n = 419; image-wins 315, prior-wins 104; mean text minus image gap -8.10)
+ arm k recovered patch energy rec/energy image-wins reversed prior-wins reversed
+ ans_random_in_span 256 +0.146 [+0.132, +0.161] 0.095 1.53 +0.105 [+0.073, +0.140] +0.010 [+0.000, +0.033]
+ ansimg 256 +0.281 [+0.259, +0.305] 0.162 1.73 +0.194 [+0.151, +0.239] +0.029 [+0.000, +0.065]
+ full 0 +0.793 [+0.772, +0.812] 1.000 0.79 +0.702 [+0.651, +0.752] +0.067 [+0.026, +0.121]
+ image_decision 256 +0.278 [+0.257, +0.303] 0.152 1.83 +0.184 [+0.142, +0.233] +0.058 [+0.019, +0.106]
+ prior 1 +0.001 [-0.001, +0.003] 0.001 0.74 +0.003 [+0.000, +0.010] +0.010 [+0.000, +0.032]
+ prior 2 +0.003 [+0.001, +0.006] 0.003 1.21 +0.010 [+0.000, +0.022] +0.000 [+0.000, +0.000]
+ prior 4 +0.008 [+0.004, +0.012] 0.006 1.36 +0.013 [+0.003, +0.026] +0.010 [+0.000, +0.033]
+ prior 8 +0.017 [+0.012, +0.022] 0.011 1.53 +0.016 [+0.003, +0.030] +0.010 [+0.000, +0.031]
+ prior 16 +0.033 [+0.026, +0.040] 0.019 1.73 +0.022 [+0.007, +0.040] +0.029 [+0.000, +0.064]
+ prior 32 +0.063 [+0.053, +0.073] 0.034 1.85 +0.060 [+0.035, +0.088] +0.010 [+0.000, +0.032]
+ prior 64 +0.110 [+0.096, +0.123] 0.058 1.88 +0.086 [+0.054, +0.120] +0.038 [+0.009, +0.082]
+ prior 128 +0.176 [+0.160, +0.195] 0.097 1.82 +0.117 [+0.082, +0.158] +0.048 [+0.010, +0.090]
+ prior 256 +0.266 [+0.246, +0.287] 0.153 1.74 +0.181 [+0.140, +0.226] +0.029 [+0.000, +0.065]
+ prior_dir 1 +0.000 [-0.001, +0.002] 0.001 0.76 +0.010 [+0.000, +0.022] +0.000 [+0.000, +0.000]
+ prior_next 256 +0.123 [+0.110, +0.136] 0.085 1.43 +0.079 [+0.051, +0.109] +0.038 [+0.009, +0.081]
+ random 1 -0.000 [-0.001, +0.000] 0.000 -0.77 +0.003 [+0.000, +0.010] +0.000 [+0.000, +0.000]
+ random 2 +0.000 [-0.000, +0.001] 0.000 0.72 +0.003 [+0.000, +0.010] +0.000 [+0.000, +0.000]
+ random 4 +0.001 [+0.000, +0.002] 0.001 1.30 +0.006 [+0.000, +0.016] +0.000 [+0.000, +0.000]
+ random 8 +0.001 [-0.001, +0.002] 0.002 0.47 +0.000 [+0.000, +0.000] +0.010 [+0.000, +0.033]
+ random 16 +0.004 [+0.002, +0.006] 0.004 1.04 +0.010 [+0.000, +0.022] +0.000 [+0.000, +0.000]
+ random 32 +0.009 [+0.005, +0.013] 0.008 1.15 +0.006 [+0.000, +0.016] +0.000 [+0.000, +0.000]
+ random 64 +0.016 [+0.011, +0.021] 0.015 1.02 +0.025 [+0.009, +0.043] +0.010 [+0.000, +0.032]
+ random 128 +0.029 [+0.022, +0.037] 0.031 0.96 +0.022 [+0.006, +0.038] +0.029 [+0.000, +0.063]
+ random 256 +0.061 [+0.051, +0.072] 0.062 0.98 +0.041 [+0.020, +0.066] +0.029 [+0.000, +0.064]
+necessity, conflict items, basis component set to its mean over image runs at the answer position (n = 419; image-wins 315, prior-wins 104):
+ arm k prior-wins reversed image-wins reversed gap change, prior-wins gap change, image-wins
+ ans_random_in_span 256 +0.163 [+0.098, +0.236] +0.041 [+0.020, +0.065] +0.489 [+0.125, +0.817] -0.278 [-0.443, -0.120]
+ ansimg 256 +0.192 [+0.124, +0.267] +0.063 [+0.038, +0.093] +1.004 [+0.470, +1.494] -0.799 [-1.047, -0.539]
+ image_decision 256 +0.144 [+0.076, +0.212] +0.070 [+0.043, +0.099] +0.188 [-0.294, +0.685] -0.538 [-0.783, -0.291]
+ prior 1 +0.038 [+0.008, +0.082] +0.022 [+0.006, +0.041] -0.052 [-0.133, +0.039] +0.129 [+0.082, +0.177]
+ prior 2 +0.038 [+0.009, +0.077] +0.032 [+0.013, +0.052] -0.009 [-0.137, +0.127] -0.050 [-0.126, +0.031]
+ prior 4 +0.067 [+0.021, +0.119] +0.041 [+0.020, +0.064] +0.075 [-0.069, +0.227] -0.216 [-0.294, -0.132]
+ prior 8 +0.125 [+0.069, +0.190] +0.038 [+0.019, +0.061] +0.579 [+0.362, +0.801] -0.228 [-0.347, -0.108]
+ prior 16 +0.135 [+0.070, +0.198] +0.048 [+0.026, +0.072] +0.638 [+0.368, +0.913] -0.472 [-0.621, -0.327]
+ prior 32 +0.163 [+0.097, +0.232] +0.044 [+0.023, +0.068] +0.674 [+0.377, +0.979] -0.296 [-0.454, -0.146]
+ prior 64 +0.163 [+0.100, +0.231] +0.054 [+0.031, +0.078] +0.815 [+0.461, +1.171] -0.506 [-0.720, -0.315]
+ prior 128 +0.212 [+0.135, +0.283] +0.057 [+0.034, +0.083] +1.089 [+0.705, +1.477] -0.492 [-0.722, -0.274]
+ prior 256 +0.212 [+0.139, +0.295] +0.057 [+0.033, +0.085] +1.198 [+0.736, +1.667] -0.524 [-0.800, -0.280]
+ prior_dir 1 +0.000 [+0.000, +0.000] +0.006 [+0.000, +0.016] -0.023 [-0.059, +0.012] +0.027 [+0.010, +0.044]
+ prior_next 256 +0.125 [+0.067, +0.193] +0.060 [+0.037, +0.088] +0.139 [-0.169, +0.426] -0.147 [-0.297, -0.008]
+ random 1 +0.000 [+0.000, +0.000] +0.006 [+0.000, +0.016] +0.015 [+0.003, +0.026] +0.007 [-0.000, +0.014]
+ random 2 +0.010 [+0.000, +0.029] +0.006 [+0.000, +0.016] +0.004 [-0.011, +0.018] +0.009 [-0.000, +0.019]
+ random 4 +0.010 [+0.000, +0.029] +0.006 [+0.000, +0.016] +0.006 [-0.018, +0.030] -0.003 [-0.016, +0.011]
+ random 8 +0.010 [+0.000, +0.029] +0.013 [+0.003, +0.026] +0.012 [-0.021, +0.043] +0.003 [-0.017, +0.022]
+ random 16 +0.029 [+0.000, +0.062] +0.013 [+0.003, +0.026] +0.023 [-0.029, +0.082] +0.027 [-0.000, +0.053]
+ random 32 +0.010 [+0.000, +0.033] +0.013 [+0.003, +0.025] +0.012 [-0.068, +0.086] +0.021 [-0.020, +0.064]
+ random 64 +0.019 [+0.000, +0.051] +0.019 [+0.006, +0.034] -0.021 [-0.125, +0.074] +0.053 [-0.008, +0.110]
+ random 128 +0.038 [+0.009, +0.082] +0.010 [+0.000, +0.022] +0.028 [-0.118, +0.175] +0.106 [+0.016, +0.184]
+ random 256 +0.048 [+0.010, +0.093] +0.029 [+0.013, +0.049] +0.177 [-0.026, +0.370] +0.061 [-0.064, +0.182]
+ maxsum scoring, prior k=256: prior-wins reversed +0.187 [+0.115, +0.261], image-wins reversed +0.071 [+0.041, +0.103]
+ maxsum scoring, random k=256: prior-wins reversed +0.056 [+0.018, +0.104], image-wins reversed +0.035 [+0.016, +0.058]
+necessity, conflict items, basis component set to zero at the answer position (n = 419; image-wins 315, prior-wins 104):
+ arm k prior-wins reversed image-wins reversed gap change, prior-wins gap change, image-wins
+ ans_random_in_span 256 +0.077 [+0.030, +0.128] +0.044 [+0.023, +0.068] -0.063 [-0.418, +0.286] -0.236 [-0.381, -0.087]
+ ansimg 256 +0.087 [+0.035, +0.136] +0.111 [+0.077, +0.148] -0.237 [-0.710, +0.254] -1.048 [-1.294, -0.792]
+ image_decision 256 +0.087 [+0.031, +0.148] +0.076 [+0.049, +0.108] -0.244 [-0.780, +0.297] -0.757 [-1.006, -0.495]
+ prior 1 +0.000 [+0.000, +0.000] +0.013 [+0.003, +0.027] -0.019 [-0.073, +0.045] +0.090 [+0.054, +0.126]
+ prior 2 +0.000 [+0.000, +0.000] +0.019 [+0.006, +0.035] -0.005 [-0.068, +0.062] +0.044 [+0.004, +0.088]
+ prior 4 +0.019 [+0.000, +0.048] +0.016 [+0.003, +0.031] +0.039 [-0.041, +0.111] +0.090 [+0.043, +0.140]
+ prior 8 +0.019 [+0.000, +0.048] +0.013 [+0.003, +0.026] -0.006 [-0.113, +0.095] +0.091 [+0.031, +0.153]
+ prior 16 +0.067 [+0.022, +0.116] +0.025 [+0.009, +0.045] +0.025 [-0.140, +0.188] +0.096 [+0.015, +0.180]
+ prior 32 +0.058 [+0.019, +0.105] +0.032 [+0.013, +0.054] -0.046 [-0.272, +0.181] +0.099 [-0.021, +0.221]
+ prior 64 +0.096 [+0.046, +0.153] +0.051 [+0.029, +0.075] -0.020 [-0.325, +0.284] -0.109 [-0.265, +0.053]
+ prior 128 +0.135 [+0.074, +0.208] +0.076 [+0.048, +0.105] +0.188 [-0.184, +0.572] -0.269 [-0.473, -0.058]
+ prior 256 +0.144 [+0.081, +0.219] +0.076 [+0.049, +0.107] +0.293 [-0.173, +0.772] -0.525 [-0.768, -0.277]
+ prior_dir 1 +0.000 [+0.000, +0.000] +0.006 [+0.000, +0.016] -0.013 [-0.039, +0.012] +0.014 [+0.002, +0.027]
+ prior_next 256 +0.077 [+0.029, +0.129] +0.073 [+0.047, +0.103] -0.083 [-0.315, +0.144] -0.308 [-0.438, -0.185]
+ random 1 +0.000 [+0.000, +0.000] +0.003 [+0.000, +0.012] +0.003 [-0.007, +0.013] -0.001 [-0.007, +0.005]
+ random 2 +0.010 [+0.000, +0.029] +0.013 [+0.003, +0.026] -0.012 [-0.028, +0.002] +0.005 [-0.004, +0.014]
+ random 4 +0.010 [+0.000, +0.029] +0.010 [+0.000, +0.022] +0.001 [-0.026, +0.026] -0.006 [-0.018, +0.008]
+ random 8 +0.010 [+0.000, +0.029] +0.010 [+0.000, +0.020] +0.010 [-0.020, +0.039] -0.001 [-0.020, +0.016]
+ random 16 +0.010 [+0.000, +0.031] +0.013 [+0.003, +0.026] +0.033 [-0.019, +0.085] +0.007 [-0.019, +0.033]
+ random 32 +0.000 [+0.000, +0.000] +0.013 [+0.003, +0.025] +0.019 [-0.053, +0.091] -0.018 [-0.058, +0.023]
+ random 64 +0.029 [+0.000, +0.063] +0.019 [+0.006, +0.034] -0.020 [-0.125, +0.077] -0.035 [-0.095, +0.022]
+ random 128 +0.029 [+0.000, +0.067] +0.010 [+0.000, +0.022] -0.090 [-0.232, +0.050] -0.018 [-0.105, +0.062]
+ random 256 +0.048 [+0.010, +0.094] +0.022 [+0.006, +0.041] +0.043 [-0.151, +0.249] -0.078 [-0.197, +0.034]
+ maxsum scoring, prior k=256: prior-wins reversed +0.150 [+0.085, +0.218], image-wins reversed +0.071 [+0.044, +0.100]
+ maxsum scoring, random k=256: prior-wins reversed +0.037 [+0.008, +0.076], image-wins reversed +0.022 [+0.007, +0.039]
+necessity, agree items, basis component set to its mean over image runs at the answer position (n = 69; image-wins 69, prior-wins 0):
+ arm k prior-wins reversed image-wins reversed gap change, prior-wins gap change, image-wins
+ ansimg 256 nan +0.043 [+0.000, +0.101] nan -0.931 [-1.548, -0.380]
+ image_decision 256 nan +0.029 [+0.000, +0.072] nan -0.475 [-0.977, -0.004]
+ prior 1 nan +0.000 [+0.000, +0.000] nan +0.204 [+0.058, +0.409]
+ prior 256 nan +0.000 [+0.000, +0.000] nan -0.884 [-1.406, -0.373]
+ random 1 nan +0.000 [+0.000, +0.000] nan +0.008 [-0.005, +0.022]
+ random 256 nan +0.000 [+0.000, +0.000] nan -0.006 [-0.273, +0.251]
+ maxsum scoring, prior k=256: prior-wins reversed nan, image-wins reversed +0.000 [+0.000, +0.000]
+ maxsum scoring, random k=256: prior-wins reversed nan, image-wins reversed +0.000 [+0.000, +0.000]
+rule with internal readouts (block 20; 4609 rows of 419 items; readouts z-scored; intervals are item bootstraps; held out = median deviance explained over item splits):
+ rule held out +0.066: logtau +0.29 [+0.24, +0.34], negpi +0.13 [+0.08, +0.18], noise +0.43 [+0.34, +0.52]
+ rule+mP+mR held out +0.252: logtau +0.25 [+0.19, +0.30], negpi +0.08 [+0.02, +0.13], noise +0.36 [+0.26, +0.46], z_mP +0.59 [+0.35, +0.91], z_mR +1.03 [+0.76, +1.40]
+ rule+mP+mR+eI held out +0.260: logtau +0.13 [+0.06, +0.20], negpi +0.08 [+0.02, +0.14], noise +0.13 [-0.01, +0.26], z_mP +0.58 [+0.33, +0.89], z_mR +1.03 [+0.76, +1.40], z_leI -0.35 [-0.51, -0.19]
+ rule+eI held out +0.079: logtau +0.16 [+0.10, +0.23], negpi +0.14 [+0.08, +0.19], noise +0.17 [+0.06, +0.29], z_leI -0.39 [-0.53, -0.24]
+ rule+mP held out +0.183: logtau +0.27 [+0.21, +0.32], negpi +0.09 [+0.03, +0.15], noise +0.39 [+0.30, +0.49], z_mP +1.07 [+0.85, +1.39]
+ mP+mR held out +0.231: noise +0.32 [+0.24, +0.42], z_mP +0.62 [+0.38, +0.91], z_mR +1.07 [+0.81, +1.42]
+ lens held out +0.233: noise +0.32 [+0.24, +0.42], z_lens +1.50 [+1.27, +1.82]
+ rule+mRand held out +0.154: logtau +0.28 [+0.23, +0.34], negpi +0.12 [+0.07, +0.19], noise +0.41 [+0.32, +0.51], z_mRand +0.75 [+0.55, +0.99]
+ clean images, Spearman with the text-only prior: mP -0.18, mR -0.17, mA -0.17, mRand -0.08, lens -0.20, leI -0.03
+ clean images, Spearman with the gap: mP +0.46, mR +0.57, mA +0.47, mRand +0.38, lens +0.60, leI -0.13
+ change from clean to blur8: mP -0.842 [-0.964, -0.734], mR -2.077 [-2.347, -1.803], leI +0.289 [+0.279, +0.299], lens -2.919 [-3.268, -2.557]
+ change from clean to noise60: mP -0.304 [-0.378, -0.233], mR -0.664 [-0.814, -0.520], leI +0.059 [+0.046, +0.071], lens -0.969 [-1.168, -0.772]
+ prior-subspace readout, image run against text-only run of the same item (n = 419): Spearman +0.59; with the text-only gap: text run +0.42, image run +0.18

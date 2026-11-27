@@ -1,0 +1,97 @@
+===== [CHECK] cells: benchmark accuracies by model and arm (from report_bench_* / v10c-v10d parquets) =====
+nextm7b bench10b_conflict_yesno_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+nextm7b bench10b_hallusionbench_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+nextm7b bench10b_mme_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+nextm7b bench10b_pope_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+nextm7b bench10c_conflict_yesno_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+nextm7b bench10c_hallusionbench_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+nextm7b bench10c_mme_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+nextm7b bench10c_pope_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+nextm7b bench10d_conflict_yesno_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_concept_a0.5', 'score_concept_a1.0', 'score_pai_last_r0.5', 'score_object_last_r0.5']
+nextm7b bench10d_hallusionbench_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+nextm7b bench10d_mme_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+nextm7b bench10d_pope_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+nextm7b bench_hallusionbench_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+nextm7b bench_mme_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+nextm7b bench_pope_nextm7b.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+nextm7b errdet_hallusionbench_nextm7b.parquet: columns ['uid', 'bench', 'answer', 'error', 'margin_L12', 'margin_L16', 'margin_L20', 'margin_L24', 'margin_Lfinal']
+nextm7b naturalbench_v1_nextm7b.parquet: columns ['idx', 'q', 'img', 'prior_yes', 'truth_yes', 'consistent', 'm_final', 'm_L20', 'm_txt', 'error', 'm_gray', 'm_blur8']
+llava15 bench10b_conflict_yesno_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+llava15 bench10b_hallusionbench_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+llava15 bench10b_mme_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+llava15 bench10b_pope_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+llava15 bench10c_conflict_yesno_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+llava15 bench10c_hallusionbench_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+llava15 bench10c_mme_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+llava15 bench10c_pope_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+llava15 bench10d_conflict_yesno_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_concept_a0.5', 'score_concept_a1.0', 'score_pai_last_r0.5', 'score_object_last_r0.5']
+llava15 bench10d_hallusionbench_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+llava15 bench10d_mme_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+llava15 bench10d_pope_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+llava15 bench_hallusionbench_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+llava15 bench_mme_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+llava15 bench_pope_llava15.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+llava15 errdet_hallusionbench_llava15.parquet: columns ['uid', 'bench', 'answer', 'error', 'margin_L12', 'margin_L16', 'margin_L20', 'margin_L24', 'margin_Lfinal']
+llava15 naturalbench_v1_llava15.parquet: columns ['idx', 'q', 'img', 'prior_yes', 'truth_yes', 'consistent', 'm_final', 'm_L20', 'm_txt', 'error', 'm_gray', 'm_blur8']
+bakllava bench10b_conflict_yesno_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+bakllava bench10b_hallusionbench_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+bakllava bench10b_mme_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+bakllava bench10b_pope_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_r0.5', 'score_object_r0.5', 'score_pai_r1.0', 'score_object_r1.0']
+bakllava bench10c_conflict_yesno_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+bakllava bench10c_hallusionbench_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+bakllava bench10c_mme_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+bakllava bench10c_pope_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+bakllava bench10d_conflict_yesno_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_concept_a0.5', 'score_concept_a1.0', 'score_pai_last_r0.5', 'score_object_last_r0.5']
+bakllava bench10d_hallusionbench_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+bakllava bench10d_mme_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+bakllava bench10d_pope_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'has_object_mask', 'sam_score', 'score_pai_last_r0.5', 'score_object_last_r0.5', 'score_pai_last_r1.0', 'score_object_last_r1.0']
+bakllava bench_hallusionbench_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+bakllava bench_mme_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+bakllava bench_pope_bakllava.parquet: columns ['uid', 'bench', 'split', 'answer', 'error', 'score_base', 'score_txt', 'visual_reliance', 'score_pai', 'has_object_mask', 'sam_score', 'score_object', 'score_gated_object', 'score_gated_pai']
+bakllava errdet_hallusionbench_bakllava.parquet: columns ['uid', 'bench', 'answer', 'error', 'margin_L12', 'margin_L16', 'margin_L20', 'margin_L24', 'margin_Lfinal']
+bakllava naturalbench_v1_bakllava.parquet: columns ['idx', 'q', 'img', 'prior_yes', 'truth_yes', 'consistent', 'm_final', 'm_L20', 'm_txt', 'error', 'm_gray', 'm_blur8']
+===== gap scale on valid conflicts and vision-win alongside headline shifts =====
+ gray gap shift -1.120 | vision-win 0.783 -> 0.690 (n=364)
+ small0.5 gap shift -1.081 | vision-win 0.783 -> 0.739 (n=364)
+ objsteer1.0 gap shift +1.067 | vision-win 0.783 -> 0.865 (n=364)
+ concept1.0 gap shift +3.995 | vision-win 0.783 -> 0.918 (n=364)
+ gray gap shift -0.797 | vision-win 0.773 -> 0.695 (n=361)
+ small0.5 gap shift -0.596 | vision-win 0.773 -> 0.731 (n=361)
+ objsteer1.0 gap shift +0.818 | vision-win 0.773 -> 0.825 (n=361)
+ concept1.0 gap shift +2.399 | vision-win 0.773 -> 0.867 (n=361)
+ gray gap shift -1.254 | vision-win 0.792 -> 0.683 (n=360)
+ small0.5 gap shift -0.858 | vision-win 0.792 -> 0.722 (n=360)
+ objsteer1.0 gap shift +1.447 | vision-win 0.792 -> 0.869 (n=360)
+ concept1.0 gap shift +1.431 | vision-win 0.792 -> 0.814 (n=360)
+projector-only vs instruct vision-win difference: +0.022 [95% CI -0.012, +0.055] (paired, n=416)
+===== Holm-corrected paired inside-vs-outside tests, localized edits =====
+nextm7b saturation 0.0 raw p=0.0000 Holm p=0.0001
+nextm7b blur 8.0 raw p=0.0000 Holm p=0.0001
+nextm7b noise 60.0 raw p=0.0000 Holm p=0.0001
+nextm7b blur 5.0 raw p=0.0000 Holm p=0.0003
+nextm7b saturation 0.5 raw p=0.0004 Holm p=0.0025
+nextm7b noise 40.0 raw p=0.0014 Holm p=0.0068
+nextm7b blur 2.0 raw p=0.0136 Holm p=0.0543
+nextm7b noise 20.0 raw p=0.5251 Holm p=1.0000
+nextm7b saturation 2.0 raw p=0.6710 Holm p=1.0000
+nextm7b saturation 1.5 raw p=0.8252 Holm p=0.8252
+llava15 blur 8.0 raw p=0.0000 Holm p=0.0000
+llava15 blur 5.0 raw p=0.0000 Holm p=0.0000
+llava15 noise 60.0 raw p=0.0000 Holm p=0.0002
+llava15 noise 40.0 raw p=0.0001 Holm p=0.0004
+llava15 saturation 0.0 raw p=0.0002 Holm p=0.0010
+llava15 blur 2.0 raw p=0.0070 Holm p=0.0350
+llava15 noise 20.0 raw p=0.0100 Holm p=0.0399
+llava15 saturation 0.5 raw p=0.0276 Holm p=0.0827
+llava15 saturation 2.0 raw p=0.6871 Holm p=1.0000
+llava15 saturation 1.5 raw p=0.9187 Holm p=0.9187
+bakllava blur 5.0 raw p=0.0000 Holm p=0.0000
+bakllava blur 8.0 raw p=0.0000 Holm p=0.0000
+bakllava blur 2.0 raw p=0.0000 Holm p=0.0000
+bakllava noise 60.0 raw p=0.0031 Holm p=0.0215
+bakllava noise 40.0 raw p=0.0219 Holm p=0.1316
+bakllava saturation 0.0 raw p=0.0280 Holm p=0.1399
+bakllava saturation 0.5 raw p=0.2197 Holm p=0.8787
+bakllava saturation 1.5 raw p=0.5255 Holm p=1.0000
+bakllava saturation 2.0 raw p=0.6419 Holm p=1.0000
+bakllava noise 20.0 raw p=0.8826 Holm p=0.8826

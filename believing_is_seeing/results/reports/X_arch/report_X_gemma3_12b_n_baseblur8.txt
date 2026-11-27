@@ -1,0 +1,20 @@
+===== X gemma3_12b (Gemma-3-12B-it): google/gemma-3-12b-it | SigLIP + pooled soft tokens with bidirectional attention among image tokens | transformers 4.57.6 | gemma3 (gemma3), 48 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1439 of 1593; by source whoops_aha 423 (vision-win 0.806), vilp 550 (vision-win 0.716), visual_counterfact 466 (vision-win 0.981)
+lse: prior-valid 1450 of 1593; by source whoops_aha 432 (vision-win 0.808), vilp 550 (vision-win 0.716), visual_counterfact 468 (vision-win 0.981)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 6 items; a whitespace piece skipped on 32 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=423): at relative depth 0.250: 0.59, 0.500: 0.62, 0.625: 0.82, 0.750: 0.93, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.90
+ vilp (n=549): at relative depth 0.250: 0.48, 0.500: 0.48, 0.625: 0.66, 0.750: 0.90, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.88
+ visual_counterfact (n=464): at relative depth 0.250: 0.41, 0.500: 0.87, 0.625: 0.87, 0.750: 0.95, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.81
+ text_control (n=498): at relative depth 0.250: 0.56, 0.500: 0.63, 0.625: 0.75, 0.750: 0.84, 1.000: 0.93; max 0.93, within 0.02 of max from depth 0.96
+runtime 24.0 min
+POSITIVE CONTROL: baseline = whole image under blur8; arms restore the clean pixels in a region; 'clean' below is the degraded baseline, restore1_all is the clean image
+enhancement, object against whole image (SAM3 masks; edits at full size; win = outcome score): 363 items, errors 0, clean vision-win 0.708 (257 image-wins, 106 prior-wins), median object area 0.103, random region {'shift': 264, 'none': 69, 'wrap': 30}
+ arm n gap shift [95% CI] vision-win change vs clean [95% CI] prior-wins rescued image-wins lost
+ restore1_object 363 +2.07 [+1.45, +2.66] 0.829 +0.121 [+0.083, +0.163] 0.509 0.039
+ restore1_rest 363 +0.85 [+0.27, +1.43] 0.752 +0.044 [+0.008, +0.083] 0.311 0.066
+ restore1_random 294 -0.47 [-0.95, -0.01] 0.684 -0.017 [-0.054, +0.017] 0.125 0.078
+ restore1_all 363 +2.97 [+2.33, +3.58] 0.857 +0.149 [+0.110, +0.190] 0.557 0.019
+ restore1: gap shift, object minus whole image -0.90 [-1.34, -0.45]; object minus region elsewhere +2.50 [+1.80, +3.24]; object minus rest +1.22 [+0.59, +1.93]
+ restore1: vision-win, object restored minus region elsewhere restored +0.13 [+0.09, +0.18]

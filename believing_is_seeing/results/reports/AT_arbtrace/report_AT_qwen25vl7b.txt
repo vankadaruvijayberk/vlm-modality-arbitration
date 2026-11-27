@@ -1,0 +1,20 @@
+===== AT qwen25vl7b: arbitration trace on 500 COCO val2014 captions (Qwen/Qwen2.5-VL-7B-Instruct, transformers 4.57.6, greedy, max 160 new tokens, prompt "Please describe this image in detail.") =====
+CHAIR (reimplemented): CHAIR_s 0.198, CHAIR_i 0.067 (155 of 2319 object mentions); mean 133 tokens
+hallucinated vs grounded mentions, AUROC [95% image-clustered CI] (n):
+ low image support (final) 0.427 [0.375, 0.477] (2319)
+ low token log-prob 0.637 [0.591, 0.686] (2319)
+ high entropy 0.637 [0.592, 0.685] (2319)
+ high prior (gray image) 0.396 [0.348, 0.442] (2319)
+ high prior (no image) 0.382 [0.337, 0.425] (2319)
+ low attention share (all heads) 0.524 [0.473, 0.572] (2319)
+ low attention share (visual heads) 0.511 [0.459, 0.564] (2319)
+ low image support (hidden state 16) 0.547 [0.499, 0.597] (2319)
+ low image support (hidden state 20) 0.546 [0.500, 0.591] (2319)
+ low image support (hidden state 24) 0.524 [0.474, 0.572] (2319)
+ mean image support: grounded +1.38, hallucinated +1.65 nats; hallucinated mentions with negative support 0.26
+pointing game on grounded mentions (2049): vis 0.628, grad 0.635, center 0.607 | box energy: vis 0.441, grad 0.449, uniform 0.319
+image support by caption position (content tokens): 0-20: mean +1.95, frac>0.5 0.55; 20-40: mean +0.75, frac>0.5 0.36; 40-60: mean +0.67, frac>0.5 0.33; 60-80: mean +0.58, frac>0.5 0.30; 80-100: mean +0.59, frac>0.5 0.30; 100-120: mean +0.54, frac>0.5 0.28; 120-140: mean +0.40, frac>0.5 0.24; 140-1000000: mean +0.35, frac>0.5 0.22
+ image half-life on the 423 captions with 100+ tokens (fraction of image-supported tokens halves every): 100 tokens
+ hallucination rate of mentions by position: 0-20 0.01, 20-40 0.06, 40-60 0.09, 60-80 0.09, 80-100 0.09, 100-120 0.10, 120-140 0.08, 140-1000000 0.09
+WHOOPS conflicts (400, vision-win 0.79): AUROC for vision-win of first-token margin 0.973 (consistency check), image-support contrast 0.878; prior-win from prior (gray) 0.651, (no image) 0.637; image support of the image answer on vision-wins +5.64, of the expected answer on prior-wins -0.52
+runtime 37.3 min

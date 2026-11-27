@@ -1,0 +1,12 @@
+===== nextm7b: injected concept direction at NATURAL component norms (in-subspace norm fraction 0.29; random-256 0.25) =====
+ full_a0.5 n=424 gap shift +2.600 [+2.463, +2.740]
+ full_a1.0 n=424 gap shift +3.962 [+3.730, +4.194]
+ in_natural_a0.5 n=424 gap shift +0.929 [+0.869, +0.990]
+ in_natural_a1.0 n=424 gap shift +1.703 [+1.596, +1.812]
+ out_natural_a0.5 n=424 gap shift +1.879 [+1.771, +1.988]
+ out_natural_a1.0 n=424 gap shift +3.148 [+2.954, +3.342]
+ rand_in_natural_a0.5 n=424 gap shift +0.192 [+0.177, +0.206]
+ rand_in_natural_a1.0 n=424 gap shift +0.377 [+0.349, +0.406]
+ rand_out_natural_a0.5 n=424 gap shift +2.470 [+2.336, +2.604]
+ rand_out_natural_a1.0 n=424 gap shift +3.871 [+3.644, +4.095]
+reading: if in_natural carries most of full and out_natural little, the effect lives in the subspace; if out_natural at its natural norm still carries a large share, the encoding is redundant. rand_* is the same split against a random subspace.

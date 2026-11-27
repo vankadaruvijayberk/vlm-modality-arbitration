@@ -1,0 +1,26 @@
+===== nextm7b: object-localized legibility edits (n=986 with masks; paper gap metric; paired vs clean) =====
+family level region n d_gap p vision-win (clean vision-win 0.743)
+blur 2.0 inside 986 -0.031 0.0702 0.735
+blur 2.0 outside 986 +0.008 0.5797 0.737
+blur 5.0 inside 986 -0.172 0.0000 0.723
+blur 5.0 outside 986 -0.099 0.0010 0.729
+blur 8.0 inside 986 -0.321 0.0000 0.713
+blur 8.0 outside 986 -0.199 0.0000 0.726
+noise 20.0 inside 986 -0.045 0.0005 0.743
+noise 20.0 outside 986 +0.010 0.4451 0.743
+noise 40.0 inside 986 -0.125 0.0000 0.742
+noise 40.0 outside 986 -0.043 0.0135 0.742
+noise 60.0 inside 986 -0.263 0.0000 0.738
+noise 60.0 outside 986 -0.075 0.0013 0.743
+saturation 0.0 inside 986 -2.943 0.0000 0.490
+saturation 0.0 outside 986 -0.162 0.0000 0.723
+saturation 0.5 inside 986 -0.546 0.0000 0.722
+saturation 0.5 outside 986 -0.026 0.0321 0.741
+saturation 1.5 inside 986 +0.093 0.0000 0.727
+saturation 1.5 outside 986 +0.001 0.9331 0.742
+saturation 2.0 inside 986 +0.110 0.0007 0.730
+saturation 2.0 outside 986 -0.001 0.9124 0.742
+prediction: inside-only edits move the gap in the direction of the global dose result; outside-only edits do not (or much less).
+ saturation 0.0: inside effect -2.943 vs outside effect -0.162 (paired p=0.0000, n=986); object area fraction median 0.213
+ blur 8.0: inside effect -0.321 vs outside effect -0.199 (paired p=0.0346, n=986); object area fraction median 0.213
+ noise 60.0: inside effect -0.263 vs outside effect -0.075 (paired p=0.0000, n=986); object area fraction median 0.213

@@ -1,0 +1,10 @@
+===== llava15: NaturalBench instrument test | items 2400 | natural conflicts 1200 =====
+accuracy consistent 0.690 | conflicting 0.473 | override rate 0.217
+depth curve (AUROC of layer-L margin for image-following on natural conflicts): L0:0.51 L2:0.47 L4:0.50 L6:0.50 L8:0.49 L10:0.55 L12:0.53 L14:0.63 L16:0.67 L18:0.73 L20:0.93 L22:0.75 L24:0.80 L26:0.77 L28:0.79 L30:0.95 L32:0.79
+readout L20 AUROC 0.931 | within yes-items 0.985 | within no-items 0.968
+baselines: text-only margin 0.587 | post-hoc final P(yes) 0.997 (this one sees the answer) | text-only L20 0.559
+trained probe on L20 residual (5-fold within NaturalBench) AUROC 0.664 vs untrained margin 0.931
+calibration: ECE 0.155 | selective accuracy on conflicts at coverage 90/80/70/50%: 0.469 0.465 0.462 0.470 (full 0.473)
+mechanism on real photos: object area of the question noun vs image-following on conflicts: r=-0.004 p=0.8813 (n=479)
+real-photo dose size0.5: trust shift toward truth, conflicting -0.065 | consistent -0.089
+real-photo dose size1.5: trust shift toward truth, conflicting -0.080 | consistent -0.053

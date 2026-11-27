@@ -1,0 +1,8 @@
+===== nextm7b: Makelov decomposition (next-layer row space vs nullspace) + non-unembedding quantity + unrelated-concept control (split B, n=216) =====
+row-space fraction of the concept direction: 0.254
+ inject concept : gap shift +2.686 [+2.482, +2.899]
+ inject concept_rowspace : gap shift +0.349 [+0.268, +0.434]
+ inject concept_nullspace : gap shift +2.707 [+2.498, +2.915]
+ inject unrelated_concept : gap shift -0.053 [-0.107, +0.001]
+ inject lda_direction : gap shift -0.010 [-0.079, +0.060]
+ (LDA-direction convergence requires the projection under each lever; see K_convergence cell)

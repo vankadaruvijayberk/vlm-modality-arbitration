@@ -1,0 +1,7 @@
+===== nextm7b: VARIANCE-MATCHED subspace controls, full-rank bases fit on other sources, evaluated on WHOOPS (image tokens L16-24, gray edit->clean) =====
+ full n=424 recovered +0.761 [+0.627, +0.904]
+ pca_256 n=424 recovered +0.684 [+0.555, +0.813]
+ pca_next_256 n=424 recovered +0.084 [+0.067, +0.102]
+ varmatched_rand_256 n=424 recovered +0.264 [+0.224, +0.309]
+ rot_256 n=424 recovered +0.068 [+0.053, +0.084]
+reading: pca_256 above pca_next_256 AND above varmatched_rand_256 = the decision subspace is more than the high-variance subspace; rot_256 ~0 is the dimension control. Values outside [0, 1.2] indicate an off-distribution patch and are flagged, not interpreted.

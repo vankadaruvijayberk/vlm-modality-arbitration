@@ -1,0 +1,6 @@
+===== nextm7b: NaturalBench v2 (spaCy nouns; mask coverage 0.63) =====
+ object area vs image-following on conflicts: r=+0.069 p=0.0527 (n=797)
+ conflicting objsteer base 0.427 | always-on 0.432 | gated 0.421 (n=1200, SE~0.014)
+ conflicting plusprior base 0.427 | always-on 0.432 | gated 0.429 (n=1200, SE~0.014)
+ consistent objsteer base 0.717 | always-on 0.720 | gated 0.723 (n=1200, SE~0.014)
+ consistent plusprior base 0.717 | always-on 0.718 | gated 0.713 (n=1200, SE~0.014)

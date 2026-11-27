@@ -1,0 +1,5 @@
+===== stage-1 (pre-instruction-tuning) LLaVA-1.5 vs instruct, WHOOPS n=416 =====
+vision-win: stage-1 0.755 | instruct 0.733
+untrained L20 margin AUROC for the stage-1 model's own outcome: 0.821 (instruct model: 0.83)
+gray shift -0.886 | blur8 shift -0.686 (instruct model gray -1.16 / blur -1.19 on the same protocol)
+reading: if the stage-1 model shows a flat or reversed legibility response and a weak margin, the salience-driven arbitration coordinate is a product of instruction tuning.

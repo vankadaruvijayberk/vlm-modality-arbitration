@@ -1,0 +1,17 @@
+===== T llava15: E04 text-conflict identity test (WHOOPS, lead position), 408 items =====
+text-win (gap > 0): conflict premise 0.983, no premise 0.064, image 0.740; text_conflict_weak: no
+image heads: cached pkl (n 416); recomputed here, Jaccard with pkl 1.00
+cofa heads image [(14, 18), (16, 5), (16, 24), (17, 11), (19, 4), (19, 6), (20, 0), (20, 10), (20, 28), (21, 9), (22, 16), (22, 30), (24, 15), (26, 14), (26, 25), (28, 7), (29, 9), (29, 10), (30, 12), (31, 16)]
+cofa heads text [(8, 26), (11, 2), (11, 15), (14, 18), (16, 19), (16, 24), (17, 11), (17, 18), (17, 22), (18, 10), (18, 30), (19, 4), (19, 12), (20, 0), (20, 10), (20, 28), (21, 9), (21, 30), (26, 25), (31, 16)]
+ overlap cofa jaccard observed 0.333 null mean 0.030 p99 0.111 rank p 0.0010
+ overlap fact jaccard observed 0.333 null mean 0.024 p99 0.111 rank p 0.0010
+ overlap all spearman_all observed 0.602 null mean 0.035 p99 0.106 rank p 0.0010
+ overlap image_recomputed_vs_pkl jaccard observed 1.000 null mean nan p99 nan rank p nan
+cross-ablation, text items: base evidence-wins 401; flip evidence->prior same 0.062 cross 0.007 shared 0.012 cross_only 0.000 random mean 0.002 [0.000, 0.005] | ratio 0.12 [0.00, 0.26] rank p 0.091; d_gap same -2.59 cross -0.50 [-0.57, -0.43] random mean -0.01 (most negative -0.14) d_gap ratio 0.19 rank p 0.091; fact same 0.286 cross 0.286 (prior->evidence)
+cross-ablation, image items: base evidence-wins 302; flip evidence->prior same 0.086 cross 0.033 shared 0.026 cross_only 0.020 random mean 0.011 [0.000, 0.020] | ratio 0.38 [0.19, 0.59] rank p 0.091; d_gap same -0.83 cross -0.41 [-0.46, -0.35] random mean -0.05 (most negative -0.20) d_gap ratio 0.49 rank p 0.091; fact same 0.038 cross 0.057 (prior->evidence)
+ direction hs16: cosine +0.277 (null p99 +0.177); classes image 302/106 text 401/7; stable False
+ direction hs20: cosine +0.301 (null p99 +0.186); classes image 302/106 text 401/7; stable False
+ direction hs24: cosine +0.329 (null p99 +0.214); classes image 302/106 text 401/7; stable False
+logit-lens emergence (first hidden state at half the final margin): text 18, image 20, none -1
+VERDICT llava15: partial | J=0.33 (null p99 0.11) | cross_ratio img->txt 0.12 txt->img 0.38 | cos band 0.30 | emergence text 18 image 20 | C1 False C2 False C3 False (testable False) C4 True
+runtime 20.3 min

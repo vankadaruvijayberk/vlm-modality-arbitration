@@ -1,0 +1,9 @@
+===== llava15: HEAD-LEVEL necessity (mean ablation at the answer position), both directions =====
+arm image-wins flip% gap (CI) prior-wins flip% gap (CI)
+ablate_random_layermatched10 0.3% -0.016 [-0.037, +0.006] 0.9% +0.015 [-0.010, +0.043]
+ablate_random_layermatched20 0.7% -0.015 [-0.046, +0.015] 1.8% +0.014 [-0.037, +0.062]
+ablate_random_layermatched5 0.3% -0.014 [-0.025, -0.003] 2.7% +0.018 [-0.003, +0.041]
+ablate_top10 0.7% -0.309 [-0.357, -0.260] 0.9% -0.158 [-0.240, -0.078]
+ablate_top20 1.3% -0.947 [-1.066, -0.834] 1.8% -0.388 [-0.578, -0.223]
+ablate_top5 0.3% -0.163 [-0.188, -0.138] 0.9% -0.072 [-0.119, -0.026]
+reading: compare with Lietzow et al. (68-96% of prior-grounded vs 0.8-7.5% of visually grounded under a prompt contrast) and with the 9-12% subspace removal; the layer-matched random-head row is the control.

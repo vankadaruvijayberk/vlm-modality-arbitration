@@ -1,0 +1,4 @@
+===== nextm7b: gray-blank arbiter on NaturalBench =====
+answers that change when the photo is replaced by gray: 0.320 of all items, 0.332 of natural conflicts
+ centered readout AUROC on image-dependent : 0.963 (n=398, follows-image rate 0.588)
+ centered readout AUROC on image-independent (prior default) : 0.816 (n=802, follows-image rate 0.347)

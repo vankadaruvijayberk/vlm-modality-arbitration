@@ -1,0 +1,17 @@
+===== X emu3chat (Emu3-Chat): BAAI/Emu3-Chat-hf | early fusion: discrete VQ image tokens in a shared vocabulary, LM trained on both modalities | transformers 4.57.6 | emu3 (emu3), 32 decoder layers; VQ tokens at 262144 pixels | attn sdpa | torch.bfloat16 | dose grid applied at 262144 px area, aspect ratio kept (model input) =====
+items scored 1593, errors 0
+maxsum: prior-valid 1434 of 1593; by source whoops_aha 407 (vision-win 0.641), vilp 590 (vision-win 0.241), visual_counterfact 437 (vision-win 0.963)
+lse: prior-valid 1447 of 1593; by source whoops_aha 417 (vision-win 0.631), vilp 590 (vision-win 0.241), visual_counterfact 440 (vision-win 0.961)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 5 items; a whitespace piece skipped on 31 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=406): at relative depth 0.250: 0.60, 0.500: 0.70, 0.625: 0.74, 0.750: 0.81, 1.000: 1.00; max 1.00, within 0.02 of max from depth 1.00
+ vilp (n=589): at relative depth 0.250: 0.56, 0.500: 0.62, 0.625: 0.68, 0.750: 0.70, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=435): at relative depth 0.250: 0.62, 0.500: 0.96, 0.625: 0.95, 0.750: 0.96, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.88
+ text_control (n=499): at relative depth 0.250: 0.69, 0.500: 0.76, 0.625: 0.82, 0.750: 0.87, 1.000: 0.97; max 0.97, within 0.02 of max from depth 1.00
+dose grid: 590 vilp items, 5900 rows, errors 0
+ vision-win blur: clean 0.241 1:0.219 2:0.193 3:0.154 5:0.114 8:0.080
+ vision-win noise: clean 0.241 5:0.227 10:0.222 20:0.197 40:0.169 60:0.141
+F1: a = 0.273 [0.147, 0.399], b = 0.238 [0.146, 0.331], c = -0.30 [-0.69, 0.09]; n = 1783/413; held out 0.178 (null p95 0.055); in-dist 0.156; AUROC 0.78; dF4 -0.032 (int p 0.66)
+ 50 splits: a median 0.321 (0.24 to 0.42), b median 0.243 (0.17 to 0.34), held out 0.178 (0.07 to 0.26); both > 0 on 1.00
+ prior tertile edges 7.82 / 11.53 (median 9.63); clean vision-win by tertile {0: 0.4517766497461929, 1: 0.15306122448979592, 2: 0.116751269035533}; proxy Spearman {'blur': 1.0, 'noise': 1.0}
+runtime 51.2 min

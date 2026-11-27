@@ -1,0 +1,116 @@
+===== bakllava: D POPE / yes-no benchmark image reliance (item bootstrap B=2000; prior-answerable = same yes/no answer with and without the image) =====
+--- pope (source bench10d_pope_bakllava.parquet; mid-depth margin from errdet margin_L20 = hidden_states[21]) ---
+ all n= 1500 prior-answerable 0.449 [0.425, 0.473] | text-only correct 0.435 [0.409, 0.459] | prior-answerable and text-correct 0.314 | image acc 0.743 | yes-rate 0.396 | AUROC |centered margin| for image-dependent 0.536 [0.506, 0.566] p=0.0090 (n=1500)
+ adversarial n= 475 prior-answerable 0.453 [0.408, 0.497] | text-only correct 0.415 [0.373, 0.459] | prior-answerable and text-correct 0.309 | image acc 0.752 | yes-rate 0.400 | AUROC |centered margin| for image-dependent 0.562 [0.512, 0.614] p=0.0135 (n=475)
+ popular n= 511 prior-answerable 0.419 [0.378, 0.462] | text-only correct 0.413 [0.370, 0.456] | prior-answerable and text-correct 0.274 | image acc 0.716 | yes-rate 0.429 | AUROC |centered margin| for image-dependent 0.512 [0.460, 0.564] p=0.3128 (n=511)
+ random n= 514 prior-answerable 0.477 [0.432, 0.521] | text-only correct 0.477 [0.430, 0.520] | prior-answerable and text-correct 0.358 | image acc 0.763 | yes-rate 0.360 | AUROC |centered margin| for image-dependent 0.541 [0.492, 0.589] p=0.0520 (n=514)
+--- hallusionbench (source bench10d_hallusionbench_bakllava.parquet; mid-depth margin from errdet margin_L20 = hidden_states[21]) ---
+ all n= 951 prior-answerable 0.796 [0.770, 0.822] | text-only correct 0.437 [0.405, 0.468] | prior-answerable and text-correct 0.348 | image acc 0.463 | yes-rate 0.690 | AUROC |centered margin| for image-dependent 0.551 [0.506, 0.597] p=0.0185 (n=951)
+ VD n= 591 prior-answerable 0.777 [0.744, 0.810] | text-only correct 0.443 [0.403, 0.482] | prior-answerable and text-correct 0.349 | image acc 0.477 | yes-rate 0.680 | AUROC |centered margin| for image-dependent 0.540 [0.485, 0.592] p=0.0850 (n=591)
+ VS n= 360 prior-answerable 0.828 [0.789, 0.867] | text-only correct 0.428 [0.378, 0.478] | prior-answerable and text-correct 0.347 | image acc 0.439 | yes-rate 0.706 | AUROC |centered margin| for image-dependent 0.543 [0.462, 0.622] p=0.1509 (n=360)
+--- mme (source bench10d_mme_bakllava.parquet; mid-depth margin from errdet margin_L20 = hidden_states[21]) ---
+ all n= 1500 prior-answerable 0.551 [0.527, 0.577] | text-only correct 0.467 [0.442, 0.493] | prior-answerable and text-correct 0.348 | image acc 0.677 | yes-rate 0.474 | AUROC |centered margin| for image-dependent 0.549 [0.519, 0.577] p=0.0015 (n=1500)
+ OCR n= 23 prior-answerable 0.870 [0.739, 1.000] | text-only correct 0.565 [0.348, 0.783] | prior-answerable and text-correct 0.565 | image acc 0.696 | yes-rate 0.870
+ artwork n= 258 prior-answerable 0.636 [0.578, 0.694] | text-only correct 0.453 [0.391, 0.516] | prior-answerable and text-correct 0.329 | image acc 0.570 | yes-rate 0.512 | AUROC |centered margin| for image-dependent 0.492 [0.416, 0.569] p=0.5897 (n=258)
+ celebrity n= 212 prior-answerable 0.443 [0.382, 0.510] | text-only correct 0.354 [0.292, 0.420] | prior-answerable and text-correct 0.311 | image acc 0.825 | yes-rate 0.420 | AUROC |centered margin| for image-dependent 0.549 [0.472, 0.625] p=0.1039 (n=212)
+ code_reasoning n= 25 prior-answerable 0.600 [0.400, 0.800] | text-only correct 0.480 [0.280, 0.680] | prior-answerable and text-correct 0.280 | image acc 0.480 | yes-rate 0.320
+ color n= 39 prior-answerable 0.487 [0.333, 0.641] | text-only correct 0.487 [0.333, 0.641] | prior-answerable and text-correct 0.385 | image acc 0.795 | yes-rate 0.667
+ commonsense_reasoning n= 90 prior-answerable 0.722 [0.633, 0.811] | text-only correct 0.600 [0.500, 0.711] | prior-answerable and text-correct 0.489 | image acc 0.656 | yes-rate 0.489 | AUROC |centered margin| for image-dependent 0.447 [0.306, 0.577] p=0.7646 (n=90)
+ count n= 37 prior-answerable 0.459 [0.297, 0.622] | text-only correct 0.541 [0.378, 0.703] | prior-answerable and text-correct 0.324 | image acc 0.649 | yes-rate 0.514
+ existence n= 42 prior-answerable 0.571 [0.429, 0.714] | text-only correct 0.548 [0.405, 0.690] | prior-answerable and text-correct 0.500 | image acc 0.881 | yes-rate 0.524 | AUROC |centered margin| for image-dependent 0.424 [0.257, 0.605] p=0.8076 (n=42)
+ landmark n= 252 prior-answerable 0.373 [0.313, 0.433] | text-only correct 0.516 [0.452, 0.571] | prior-answerable and text-correct 0.274 | image acc 0.659 | yes-rate 0.302 | AUROC |centered margin| for image-dependent 0.565 [0.494, 0.637] p=0.0485 (n=252)
+ numerical_calculation n= 27 prior-answerable 0.630 [0.444, 0.815] | text-only correct 0.481 [0.296, 0.667] | prior-answerable and text-correct 0.259 | image acc 0.407 | yes-rate 0.593
+ position n= 33 prior-answerable 0.818 [0.667, 0.939] | text-only correct 0.545 [0.364, 0.697] | prior-answerable and text-correct 0.515 | image acc 0.667 | yes-rate 0.848
+ posters n= 190 prior-answerable 0.558 [0.484, 0.632] | text-only correct 0.411 [0.342, 0.479] | prior-answerable and text-correct 0.295 | image acc 0.621 | yes-rate 0.479 | AUROC |centered margin| for image-dependent 0.559 [0.473, 0.640] p=0.0780 (n=190)
+ scene n= 248 prior-answerable 0.585 [0.520, 0.645] | text-only correct 0.484 [0.419, 0.544] | prior-answerable and text-correct 0.415 | image acc 0.762 | yes-rate 0.560 | AUROC |centered margin| for image-dependent 0.770 [0.707, 0.834] p=0.0005 (n=248)
+ text_translation n= 24 prior-answerable 0.833 [0.667, 0.958] | text-only correct 0.375 [0.208, 0.583] | prior-answerable and text-correct 0.292 | image acc 0.375 | yes-rate 0.042
+--- overlap of prior-answerable items across models (Jaccard on common uids) ---
+ pope all bakllava|llava15 Jaccard 0.359 both 380 of common 1500
+ pope all bakllava|nextm7b Jaccard 0.410 both 531 of common 1500
+ pope all llava15|nextm7b Jaccard 0.492 both 632 of common 1500
+ pope all bakllava|llava15|nextm7b Jaccard 0.227 both 307 of common 1500
+ pope adversarial bakllava|llava15 Jaccard 0.350 both 122 of common 475
+ pope adversarial bakllava|nextm7b Jaccard 0.409 both 166 of common 475
+ pope adversarial llava15|nextm7b Jaccard 0.517 both 209 of common 475
+ pope adversarial bakllava|llava15|nextm7b Jaccard 0.227 both 97 of common 475
+ pope popular bakllava|llava15 Jaccard 0.287 both 105 of common 511
+ pope popular bakllava|nextm7b Jaccard 0.365 both 160 of common 511
+ pope popular llava15|nextm7b Jaccard 0.474 both 206 of common 511
+ pope popular bakllava|llava15|nextm7b Jaccard 0.169 both 78 of common 511
+ pope random bakllava|llava15 Jaccard 0.446 both 153 of common 514
+ pope random bakllava|nextm7b Jaccard 0.455 both 205 of common 514
+ pope random llava15|nextm7b Jaccard 0.488 both 217 of common 514
+ pope random bakllava|llava15|nextm7b Jaccard 0.284 both 132 of common 514
+ hallusionbench all bakllava|llava15 Jaccard 0.678 both 603 of common 951
+ hallusionbench all bakllava|nextm7b Jaccard 0.619 both 555 of common 951
+ hallusionbench all llava15|nextm7b Jaccard 0.630 both 553 of common 951
+ hallusionbench all bakllava|llava15|nextm7b Jaccard 0.486 both 451 of common 951
+ hallusionbench VD bakllava|llava15 Jaccard 0.671 both 361 of common 591
+ hallusionbench VD bakllava|nextm7b Jaccard 0.648 both 357 of common 591
+ hallusionbench VD llava15|nextm7b Jaccard 0.628 both 343 of common 591
+ hallusionbench VD bakllava|llava15|nextm7b Jaccard 0.497 both 284 of common 591
+ hallusionbench VS bakllava|llava15 Jaccard 0.688 both 242 of common 360
+ hallusionbench VS bakllava|nextm7b Jaccard 0.572 both 198 of common 360
+ hallusionbench VS llava15|nextm7b Jaccard 0.633 both 210 of common 360
+ hallusionbench VS bakllava|llava15|nextm7b Jaccard 0.468 both 167 of common 360
+ mme all bakllava|llava15 Jaccard 0.440 both 448 of common 1500
+ mme all bakllava|nextm7b Jaccard 0.409 both 517 of common 1500
+ mme all llava15|nextm7b Jaccard 0.363 both 424 of common 1500
+ mme all bakllava|llava15|nextm7b Jaccard 0.222 both 295 of common 1500
+ mme OCR bakllava|llava15 Jaccard 0.478 both 11 of common 23
+ mme OCR bakllava|nextm7b Jaccard 0.522 both 12 of common 23
+ mme OCR llava15|nextm7b Jaccard 0.526 both 10 of common 23
+ mme OCR bakllava|llava15|nextm7b Jaccard 0.304 both 7 of common 23
+ mme artwork bakllava|llava15 Jaccard 0.423 both 80 of common 258
+ mme artwork bakllava|nextm7b Jaccard 0.534 both 134 of common 258
+ mme artwork llava15|nextm7b Jaccard 0.347 both 84 of common 258
+ mme artwork bakllava|llava15|nextm7b Jaccard 0.244 both 62 of common 258
+ mme celebrity bakllava|llava15 Jaccard 0.031 both 3 of common 212
+ mme celebrity bakllava|nextm7b Jaccard 0.254 both 46 of common 212
+ mme celebrity llava15|nextm7b Jaccard 0.037 both 5 of common 212
+ mme celebrity bakllava|llava15|nextm7b Jaccard 0.011 both 2 of common 212
+ mme code_reasoning bakllava|llava15 Jaccard 0.667 both 10 of common 25
+ mme code_reasoning bakllava|nextm7b Jaccard 0.524 both 11 of common 25
+ mme code_reasoning llava15|nextm7b Jaccard 0.421 both 8 of common 25
+ mme code_reasoning bakllava|llava15|nextm7b Jaccard 0.381 both 8 of common 25
+ mme color bakllava|llava15 Jaccard 0.419 both 13 of common 39
+ mme color bakllava|nextm7b Jaccard 0.500 both 15 of common 39
+ mme color llava15|nextm7b Jaccard 0.417 both 15 of common 39
+ mme color bakllava|llava15|nextm7b Jaccard 0.250 both 9 of common 39
+ mme commonsense_reasoning bakllava|llava15 Jaccard 0.605 both 46 of common 90
+ mme commonsense_reasoning bakllava|nextm7b Jaccard 0.545 both 42 of common 90
+ mme commonsense_reasoning llava15|nextm7b Jaccard 0.586 both 41 of common 90
+ mme commonsense_reasoning bakllava|llava15|nextm7b Jaccard 0.412 both 33 of common 90
+ mme count bakllava|llava15 Jaccard 0.480 both 12 of common 37
+ mme count bakllava|nextm7b Jaccard 0.519 both 14 of common 37
+ mme count llava15|nextm7b Jaccard 0.517 both 15 of common 37
+ mme count bakllava|llava15|nextm7b Jaccard 0.355 both 11 of common 37
+ mme existence bakllava|llava15 Jaccard 0.562 both 18 of common 42
+ mme existence bakllava|nextm7b Jaccard 0.514 both 18 of common 42
+ mme existence llava15|nextm7b Jaccard 0.410 both 16 of common 42
+ mme existence bakllava|llava15|nextm7b Jaccard 0.308 both 12 of common 42
+ mme landmark bakllava|llava15 Jaccard 0.415 both 66 of common 252
+ mme landmark bakllava|nextm7b Jaccard 0.286 both 54 of common 252
+ mme landmark llava15|nextm7b Jaccard 0.414 both 82 of common 252
+ mme landmark bakllava|llava15|nextm7b Jaccard 0.177 both 37 of common 252
+ mme numerical_calculation bakllava|llava15 Jaccard 0.364 both 8 of common 27
+ mme numerical_calculation bakllava|nextm7b Jaccard 0.286 both 6 of common 27
+ mme numerical_calculation llava15|nextm7b Jaccard 0.533 both 8 of common 27
+ mme numerical_calculation bakllava|llava15|nextm7b Jaccard 0.217 both 5 of common 27
+ mme position bakllava|llava15 Jaccard 0.742 both 23 of common 33
+ mme position bakllava|nextm7b Jaccard 0.786 both 22 of common 33
+ mme position llava15|nextm7b Jaccard 0.613 both 19 of common 33
+ mme position bakllava|llava15|nextm7b Jaccard 0.594 both 19 of common 33
+ mme posters bakllava|llava15 Jaccard 0.448 both 60 of common 190
+ mme posters bakllava|nextm7b Jaccard 0.367 both 58 of common 190
+ mme posters llava15|nextm7b Jaccard 0.385 both 55 of common 190
+ mme posters bakllava|llava15|nextm7b Jaccard 0.206 both 34 of common 190
+ mme scene bakllava|llava15 Jaccard 0.562 both 90 of common 248
+ mme scene bakllava|nextm7b Jaccard 0.389 both 79 of common 248
+ mme scene llava15|nextm7b Jaccard 0.360 both 64 of common 248
+ mme scene bakllava|llava15|nextm7b Jaccard 0.260 both 54 of common 248
+ mme text_translation bakllava|llava15 Jaccard 0.333 both 8 of common 24
+ mme text_translation bakllava|nextm7b Jaccard 0.300 both 6 of common 24
+ mme text_translation llava15|nextm7b Jaccard 0.125 both 2 of common 24
+ mme text_translation bakllava|llava15|nextm7b Jaccard 0.083 both 2 of common 24
+reading: the prior-answerable share is the part of the benchmark that cannot measure visual grounding for this model; a high Jaccard says the three models agree on which items those are; the AUROC says whether the mid-depth margin separates image-dependent from prior-answerable items before generation.

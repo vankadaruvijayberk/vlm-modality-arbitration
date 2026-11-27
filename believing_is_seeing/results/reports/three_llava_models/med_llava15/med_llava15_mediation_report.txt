@@ -1,0 +1,25 @@
+mediation (dose -> mediator -> vision-win; T oriented so higher = more legibility; logit-scale product-of-coefficients; 200 cluster bootstraps by image)
+ blur eff_tokens a=-0.247 b=-0.088 c'=+0.280 total=+0.302 | indirect=+0.022 [-0.030,+0.063] | prop.med=0.072
+ blur mass_cofa a=+0.099 b=+0.245 c'=+0.281 total=+0.302 | indirect=+0.024 [+0.001,+0.042] * | prop.med=0.08
+ blur attn_concentration_k40 a=+0.185 b=+0.100 c'=+0.284 total=+0.302 | indirect=+0.019 [-0.020,+0.050] | prop.med=0.061
+ blur overlap_diff a=+0.046 b=+1.248 c'=+0.319 total=+0.304 | indirect=+0.057 [+0.005,+0.134] * | prop.med=0.153
+ blur overlap_c_orth a=+0.039 b=+0.986 c'=+0.301 total=+0.304 | indirect=+0.038 [-0.005,+0.101] | prop.med=0.112
+ blur decodability_frozen a=+0.075 b=+2.662 c'=+0.845 total=+0.302 | indirect=+0.199 [+0.055,+0.381] * | prop.med=0.191
+ blur mean_cosine a=-0.166 b=+0.375 c'=+0.371 total=+0.302 | indirect=-0.062 [-0.098,-0.024] * | prop.med=-0.202
+ blur token_variance a=-0.041 b=-0.142 c'=+0.296 total=+0.302 | indirect=+0.006 [-0.009,+0.025] | prop.med=0.019
+ noise eff_tokens a=-0.166 b=-0.121 c'=+0.064 total=+0.084 | indirect=+0.020 [-0.017,+0.052] | prop.med=0.24
+ noise mass_cofa a=+0.034 b=+0.280 c'=+0.076 total=+0.084 | indirect=+0.009 [+0.001,+0.018] * | prop.med=0.11
+ noise attn_concentration_k40 a=+0.134 b=+0.136 c'=+0.066 total=+0.084 | indirect=+0.018 [-0.012,+0.044] | prop.med=0.216
+ noise overlap_diff a=-0.002 b=+1.256 c'=+0.106 total=+0.085 | indirect=-0.003 [-0.037,+0.031] | prop.med=-0.027
+ noise overlap_c_orth a=-0.006 b=+0.952 c'=+0.096 total=+0.085 | indirect=-0.006 [-0.034,+0.024] | prop.med=-0.065
+ noise decodability_frozen a=-0.013 b=+2.965 c'=+0.811 total=+0.084 | indirect=-0.038 [-0.119,+0.057] | prop.med=-0.049
+ noise mean_cosine a=-0.083 b=+0.352 c'=+0.111 total=+0.084 | indirect=-0.029 [-0.055,-0.008] * | prop.med=-0.355
+ noise token_variance a=-0.013 b=-0.135 c'=+0.082 total=+0.084 | indirect=+0.002 [-0.009,+0.015] | prop.med=0.021
+ saturation eff_tokens a=-0.076 b=-0.097 c'=+0.434 total=+0.441 | indirect=+0.007 [-0.009,+0.021] | prop.med=0.017
+ saturation mass_cofa a=+0.058 b=+0.286 c'=+0.431 total=+0.441 | indirect=+0.017 [+0.003,+0.032] * | prop.med=0.037
+ saturation attn_concentration_k40 a=+0.060 b=+0.113 c'=+0.435 total=+0.441 | indirect=+0.007 [-0.006,+0.018] | prop.med=0.015
+ saturation overlap_diff a=+0.095 b=+1.295 c'=+0.435 total=+0.443 | indirect=+0.123 [+0.071,+0.190] * | prop.med=0.221
+ saturation overlap_c_orth a=+0.095 b=+1.037 c'=+0.405 total=+0.443 | indirect=+0.099 [+0.053,+0.161] * | prop.med=0.196
+ saturation decodability_frozen a=+0.039 b=+2.824 c'=+1.673 total=+0.441 | indirect=+0.111 [-0.005,+0.211] | prop.med=0.062
+ saturation mean_cosine a=+0.003 b=+0.375 c'=+0.453 total=+0.441 | indirect=+0.001 [-0.017,+0.019] | prop.med=0.003
+ saturation token_variance a=-0.008 b=-0.207 c'=+0.443 total=+0.441 | indirect=+0.002 [-0.011,+0.018] | prop.med=0.003

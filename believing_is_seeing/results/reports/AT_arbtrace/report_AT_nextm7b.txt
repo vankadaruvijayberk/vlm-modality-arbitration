@@ -1,0 +1,21 @@
+===== AT nextm7b: arbitration trace on 500 COCO val2014 captions (llava-hf/llava-v1.6-mistral-7b-hf, transformers 4.57.6, greedy, max 160 new tokens, prompt "Please describe this image in detail.") =====
+CHAIR (reimplemented): CHAIR_s 0.244, CHAIR_i 0.081 (213 of 2645 object mentions); mean 158 tokens
+hallucinated vs grounded mentions, AUROC [95% image-clustered CI] (n):
+ low image support (final) 0.509 [0.470, 0.550] (2645)
+ low token log-prob 0.637 [0.597, 0.680] (2645)
+ high entropy 0.634 [0.594, 0.675] (2645)
+ high prior (gray image) 0.457 [0.416, 0.496] (2645)
+ high prior (no image) 0.456 [0.414, 0.495] (2645)
+ low attention share (all heads) 0.584 [0.548, 0.626] (2645)
+ low attention share (visual heads) 0.532 [0.492, 0.577] (2645)
+ low image support (hidden state 16) 0.504 [0.466, 0.541] (2645)
+ low image support (hidden state 20) 0.552 [0.517, 0.589] (2645)
+ low image support (hidden state 24) 0.547 [0.511, 0.585] (2645)
+ mean image support: grounded +1.27, hallucinated +1.26 nats; hallucinated mentions with negative support 0.21
+pointing game on grounded mentions (2290): vis 0.652, arb 0.542, center 0.552 | box energy: vis 0.505, arb 0.472, uniform 0.303
+image support by caption position (content tokens): 0-20: mean +1.63, frac>0.5 0.46; 20-40: mean +0.57, frac>0.5 0.27; 40-60: mean +0.39, frac>0.5 0.20; 60-80: mean +0.38, frac>0.5 0.19; 80-100: mean +0.35, frac>0.5 0.18; 100-120: mean +0.29, frac>0.5 0.16; 120-140: mean +0.28, frac>0.5 0.14; 140-1000000: mean +0.24, frac>0.5 0.12
+ image half-life on the 499 captions with 100+ tokens (fraction of image-supported tokens halves every): 61 tokens
+ hallucination rate of mentions by position: 0-20 0.03, 20-40 0.05, 40-60 0.07, 60-80 0.11, 80-100 0.12, 100-120 0.10, 120-140 0.11, 140-1000000 0.10
+WHOOPS conflicts (400, vision-win 0.74): AUROC for vision-win of first-token margin 0.979 (consistency check), image-support contrast 0.872; prior-win from prior (gray) 0.637, (no image) 0.628; image support of the image answer on vision-wins +5.42, of the expected answer on prior-wins +0.02
+note: LLaVA-NeXT heatmaps use the 24x24 base view only (the high-resolution tiles are not mapped); attention shares use every image token
+runtime 37.0 min

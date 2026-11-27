@@ -1,0 +1,31 @@
+===== X internvl35_8b_x (InternVL3.5-8B (HF-format weights)): OpenGVLab/InternVL3_5-8B-HF | | transformers 4.57.6 | internvl (internvl), 36 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 500, errors 0
+maxsum: prior-valid 413 of 500; by source whoops_aha 413 (vision-win 0.760)
+lse: prior-valid 423 of 500; by source whoops_aha 423 (vision-win 0.768)
+answer tokenization: {'in_context': np.int64(500)}; same first content token for fact and counterfactual on 1 items; a whitespace piece skipped on 1 items
+second pass on 40 items: max abs difference 0.00e+00 nats; win identical on 1.000
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=413): at relative depth 0.250: 0.57, 0.500: 0.60, 0.625: 0.63, 0.750: 0.82, 1.000: 0.98; max 0.98, within 0.02 of max from depth 0.94
+ text_control (n=499): at relative depth 0.250: 0.66, 0.500: 0.73, 0.625: 0.72, 0.750: 0.84, 1.000: 0.95; max 0.95, within 0.02 of max from depth 0.92
+band map (gray copy -> clean run; self-test worst relative deviation 0.0e+00; screened {'conflict': 300, 'agree': 77}, moved >= 0.5: {'conflict': 222, 'agree': 44}):
+ conflict (n=222): crossover band 6 (layers [27, 31])
+ band layers rel image [95% CI] answer [95% CI]
+ 0 0-3 0.06 1.00 [1.00, 1.00] 0.00 [-0.00, 0.01]
+ 1 4-8 0.18 0.98 [0.95, 1.02] 0.01 [-0.00, 0.01]
+ 2 9-13 0.32 0.98 [0.94, 1.01] 0.01 [-0.01, 0.02]
+ 3 14-17 0.44 0.92 [0.87, 0.96] 0.02 [-0.00, 0.04]
+ 4 18-21 0.56 0.85 [0.80, 0.90] 0.11 [0.06, 0.15]
+ 5 22-26 0.68 0.65 [0.58, 0.72] 0.44 [0.38, 0.51]
+ 6 27-31 0.82 0.33 [0.27, 0.39] 0.75 [0.69, 0.80]
+ 7 32-35 0.94 0.15 [0.10, 0.20] 0.94 [0.92, 0.97]
+ agree (n=44): crossover band 6 (layers [27, 31])
+ band layers rel image [95% CI] answer [95% CI]
+ 0 0-3 0.06 1.00 [1.00, 1.00] -0.01 [-0.02, 0.00]
+ 1 4-8 0.18 0.99 [0.91, 1.07] 0.00 [-0.01, 0.02]
+ 2 9-13 0.32 1.00 [0.92, 1.09] -0.01 [-0.04, 0.03]
+ 3 14-17 0.44 0.96 [0.86, 1.08] 0.02 [-0.04, 0.09]
+ 4 18-21 0.56 0.87 [0.77, 0.99] 0.14 [0.03, 0.25]
+ 5 22-26 0.68 0.60 [0.46, 0.76] 0.46 [0.32, 0.58]
+ 6 27-31 0.82 0.28 [0.17, 0.40] 0.73 [0.63, 0.83]
+ 7 32-35 0.94 0.11 [0.03, 0.18] 0.92 [0.87, 0.96]
+runtime 37.6 min

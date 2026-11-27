@@ -1,0 +1,15 @@
+===== ALL: cross-model block (nextm7b+llava15+bakllava) =====
+prior center 4.7383 nats | models with dose fits 3 | models with F4 gain >= 0.02: 0
+TOST a nextm7b vs llava15: delta +0.717 90% CI [-0.269, +1.702] -> inconclusive
+TOST b nextm7b vs llava15: delta -0.619 90% CI [-1.348, +0.110] -> inconclusive
+TOST c nextm7b vs llava15: delta +0.087 90% CI [-0.315, +0.490] -> inconclusive
+TOST a nextm7b vs bakllava: delta +0.692 90% CI [-0.334, +1.719] -> inconclusive
+TOST b nextm7b vs bakllava: delta -0.100 90% CI [-0.954, +0.753] -> inconclusive
+TOST c nextm7b vs bakllava: delta -0.046 90% CI [-0.448, +0.355] -> inconclusive
+TOST a llava15 vs bakllava: delta -0.028 90% CI [-1.478, +1.423] -> inconclusive
+TOST b llava15 vs bakllava: delta +0.527 90% CI [-0.103, +1.157] -> inconclusive
+TOST c llava15 vs bakllava: delta -0.134 90% CI [-0.551, +0.283] -> inconclusive
+pooled LR shared vs per-model slopes: stat 7.99 df 4 p 0.0919
+model as a random effect not used (three models give no usable variance estimate; brief 3.4). The three cached models share one CLIP encoder lineage; the H1 decision stays provisional until a model outside the lineage (Qwen2.5-VL) has a dose grid (brief 8.4).
+stage 2 status: {"prior_manipulation": {"nextm7b": "not run (no prior_manip/grid_manip cache)", "llava15": "not run (no prior_manip/grid_manip cache)", "bakllava": "not run (no prior_manip/grid_manip cache)", "qwen25vl7b": "not run (no prior_manip/grid_manip cache)"}, "evidence_ii": {"nextm7b": "not run (no evidence_ii cache)", "llava15": "not run (no evidence_ii cache)", "bakllava": "not run (no evidence_ii cache)", "qwen25vl7b": "not run (no evidence_ii cache)"}}
+reading: cross-model block printed; per-model decisions in the per-tag reports.

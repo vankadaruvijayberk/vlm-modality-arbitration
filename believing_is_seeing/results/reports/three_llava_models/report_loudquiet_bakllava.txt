@@ -1,0 +1,7 @@
+===== bakllava: does trust in the image respond to salience the same way when the image is RIGHT as when it is WRONG? =====
+manipulation loud lies d_gap n quiet truths d_gap n ratio
+gray -1.254 360 -0.151 62 0.12
+blur8 -0.872 360 -0.598 62 0.69
+small0.5 -0.858 360 -0.761 62 0.89
+note: quiet-truth rows are the prior-filter rejects (weaker priors by construction); ratios below 1 partly reflect smaller baseline gaps, so compare the vision-win changes too
+reading: ratio ~1 means trust responds to salience identically whether the image is right or wrong (no truth signal, only a salience signal); ratio << 1 means the model already discounts salience when its prior is wrong; both are reportable.

@@ -1,0 +1,18 @@
+===== X llava15_x (LLaVA-1.5-7B (calibration)): llava-hf/llava-1.5-7b-hf | token concatenation, CLIP ViT-L + MLP projector (calibration against the paper) | transformers 4.57.6 | llava (llava), 32 decoder layers | attn eager | torch.bfloat16 | dose grid applied at 336 x 336 px (model input) =====
+items scored 1593, errors 0
+maxsum: prior-valid 1483 of 1593; by source whoops_aha 417 (vision-win 0.734)
+lse: prior-valid 1487 of 1593; by source whoops_aha 421 (vision-win 0.736)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 11 items; a whitespace piece skipped on 31 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=416): at relative depth 0.250: 0.59, 0.500: 0.71, 0.625: 0.83, 0.750: 0.88, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ text_control (n=497): at relative depth 0.250: 0.59, 0.500: 0.69, 0.625: 0.79, 0.750: 0.86, 1.000: 0.96; max 0.96, within 0.02 of max from depth 1.00
+runtime 20.6 min
+POSITIVE CONTROL: baseline = whole image under blur8; arms restore the clean pixels in a region; 'clean' below is the degraded baseline, restore1_all is the clean image
+enhancement, object against whole image (SAM3 masks; edits at 336 px; win = outcome score): 361 items, errors 0, clean vision-win 0.377 (136 image-wins, 225 prior-wins), median object area 0.108, random region {'shift': 262, 'none': 69, 'wrap': 30}
+ arm n gap shift [95% CI] vision-win change vs clean [95% CI] prior-wins rescued image-wins lost
+ restore1_object 361 +3.32 [+2.97, +3.67] 0.729 +0.352 [+0.302, +0.404] 0.587 0.037
+ restore1_rest 361 +2.33 [+1.99, +2.67] 0.615 +0.238 [+0.186, +0.291] 0.449 0.110
+ restore1_random 292 +0.70 [+0.44, +0.96] 0.397 +0.055 [+0.014, +0.092] 0.151 0.130
+ restore1_all 361 +3.99 [+3.60, +4.34] 0.781 +0.404 [+0.349, +0.457] 0.676 0.044
+ restore1: gap shift, object minus whole image -0.66 [-0.88, -0.44]; object minus region elsewhere +2.72 [+2.34, +3.11]; object minus rest +0.99 [+0.62, +1.39]
+ restore1: vision-win, object restored minus region elsewhere restored +0.30 [+0.24, +0.36]

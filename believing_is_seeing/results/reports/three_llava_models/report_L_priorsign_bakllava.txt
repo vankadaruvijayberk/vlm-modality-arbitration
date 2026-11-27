@@ -1,0 +1,1 @@
+===== bakllava: prior-direction sign test on 400 conflicting items: base 0.385 | minus prior (as in J) 0.347 | PLUS prior 0.425 (if plus > base, the yes/no direction acts through image tokens with inverted sign) =====

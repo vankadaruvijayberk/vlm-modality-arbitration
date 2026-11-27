@@ -1,0 +1,14 @@
+===== portable steering: A unembedding-difference direction rotated into B (alpha 0.5, layer 16, image tokens) vs B own unembedding direction vs norm-matched random =====
+nextm7b->llava15: paired captures 404 | mean cos(ported, own) +0.013 (random ~0.016)
+ ported_from_A n=402 d_gap +0.429 vision-win 0.766
+ own_direction n=402 d_gap +1.974 vision-win 0.833
+ random n=402 d_gap -0.081 vision-win 0.719
+llava15->bakllava: paired captures 386 | mean cos(ported, own) +0.013 (random ~0.016)
+ ported_from_A n=384 d_gap +0.210 vision-win 0.742
+ own_direction n=384 d_gap +2.298 vision-win 0.831
+ random n=384 d_gap -0.052 vision-win 0.724
+bakllava->nextm7b: paired captures 396 | mean cos(ported, own) +0.038 (random ~0.016)
+ ported_from_A n=395 d_gap +0.520 vision-win 0.759
+ own_direction n=395 d_gap +2.632 vision-win 0.856
+ random n=395 d_gap +0.005 vision-win 0.732
+reading: the coordinate transfers if the ported direction moves B a large fraction of what B's own direction does and far more than random.

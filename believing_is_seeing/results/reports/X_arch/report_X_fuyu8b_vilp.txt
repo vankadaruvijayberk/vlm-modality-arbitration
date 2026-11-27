@@ -1,0 +1,17 @@
+===== X fuyu8b (Fuyu-8B): adept/fuyu-8b | no vision encoder: linear patch embeddings placed directly in the decoder sequence | transformers 4.57.6 | fuyu (fuyu), 36 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1426 of 1593; by source whoops_aha 391 (vision-win 0.675), vilp 582 (vision-win 0.473), visual_counterfact 453 (vision-win 0.960)
+lse: prior-valid 1440 of 1593; by source whoops_aha 400 (vision-win 0.665), vilp 582 (vision-win 0.473), visual_counterfact 458 (vision-win 0.959)
+answer tokenization: {'common_prefix_back': np.int64(1593)}; same first content token for fact and counterfactual on 7 items; a whitespace piece skipped on 330 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=391): at relative depth 0.250: 0.49, 0.500: 0.50, 0.625: 0.54, 0.750: 0.72, 1.000: 0.82; max 0.86, within 0.02 of max from depth 0.83
+ vilp (n=578): at relative depth 0.250: 0.50, 0.500: 0.52, 0.625: 0.55, 0.750: 0.69, 1.000: 0.84; max 0.86, within 0.02 of max from depth 0.89
+ visual_counterfact (n=451): at relative depth 0.250: 0.41, 0.500: 0.47, 0.625: 0.65, 0.750: 0.87, 1.000: 0.82; max 0.92, within 0.02 of max from depth 0.78
+ text_control (n=500): at relative depth 0.250: 0.62, 0.500: 0.66, 0.625: 0.68, 0.750: 0.75, 1.000: 0.77; max 0.81, within 0.02 of max from depth 0.83
+dose grid: 582 vilp items, 5820 rows, errors 0
+ vision-win blur: clean 0.473 1:0.471 2:0.450 3:0.423 5:0.352 8:0.232
+ vision-win noise: clean 0.473 5:0.471 10:0.486 20:0.481 40:0.464 60:0.423
+F1: a = 0.145 [0.092, 0.198], b = 0.113 [0.042, 0.183], c = 0.29 [-0.07, 0.65]; n = 1917/407; held out 0.052 (null p95 0.029); in-dist 0.045; AUROC 0.66; dF4 -0.003 (int p 0.85)
+ 50 splits: a median 0.156 (0.13 to 0.19), b median 0.104 (0.06 to 0.18), held out 0.066 (-0.08 to 0.11); both > 0 on 1.00
+ prior tertile edges 6.94 / 11.13 (median 9.11); clean vision-win by tertile {0: 0.6082474226804123, 1: 0.4484536082474227, 2: 0.36082474226804123}; proxy Spearman {'blur': 1.0, 'noise': 0.5428571428571429}
+runtime 69.9 min

@@ -1,0 +1,1 @@
+===== llava15: arbitration heads write into the decision subspace: mean norm fraction inside PCA-256 0.303 vs random-256 0.249 (n_heads=20; random expectation ~0.250) =====

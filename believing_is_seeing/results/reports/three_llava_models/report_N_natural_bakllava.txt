@@ -1,0 +1,6 @@
+===== bakllava: NaturalBench v2 (spaCy nouns; mask coverage 0.63) =====
+ object area vs image-following on conflicts: r=-0.070 p=0.0638 (n=706)
+ conflicting objsteer base 0.395 | always-on 0.401 | gated 0.402 (n=1200, SE~0.014)
+ conflicting plusprior base 0.395 | always-on 0.435 | gated 0.406 (n=1200, SE~0.014)
+ consistent objsteer base 0.768 | always-on 0.769 | gated 0.762 (n=1200, SE~0.014)
+ consistent plusprior base 0.768 | always-on 0.733 | gated 0.755 (n=1200, SE~0.014)

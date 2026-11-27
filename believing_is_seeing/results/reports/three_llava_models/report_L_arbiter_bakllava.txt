@@ -1,0 +1,4 @@
+===== bakllava: gray-blank arbiter on NaturalBench =====
+answers that change when the photo is replaced by gray: 0.530 of all items, 0.517 of natural conflicts
+ centered readout AUROC on image-dependent : 0.812 (n=621, follows-image rate 0.343)
+ centered readout AUROC on image-independent (prior default) : 0.980 (n=579, follows-image rate 0.451)

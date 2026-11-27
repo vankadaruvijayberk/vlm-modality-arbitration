@@ -1,0 +1,49 @@
+===== B imgablate bakllava: subspace removal against removing the image at the image tokens; blocks [16, 20, 24], k = 256; means over 36864 image tokens of 64 clean forwards =====
+ imgablate self-check: identity keep deviation 0.00e+00, mean + keep identity 2.4e-07 -> PASS
+ items: 419 WHOOPS conflicts, 69 prior-agreeing WHOOPS items; intervals are cluster bootstraps over images
+ conflict, gap scoring (n = 419; image-wins 315, prior-wins 104; vision-win before 0.752):
+ arm image-wins reversed prior-wins reversed vision-win after score change, image-wins
+ decision_project +0.340 [+0.288, +0.392] +0.029 [+0.000, +0.060] +0.504 [+0.455, +0.551] -4.241 [-4.657, -3.808]
+ decision_mean +0.362 [+0.307, +0.416] +0.029 [+0.000, +0.060] +0.487 [+0.440, +0.535] -4.641 [-5.050, -4.200]
+ varmatched_mean +0.013 [+0.003, +0.025] +0.019 [+0.000, +0.049] +0.747 [+0.704, +0.788] -0.007 [-0.028, +0.014]
+ random_mean +0.013 [+0.003, +0.025] +0.019 [+0.000, +0.048] +0.747 [+0.705, +0.788] -0.049 [-0.099, +0.001]
+ all_mean +0.403 [+0.347, +0.458] +0.038 [+0.009, +0.076] +0.458 [+0.409, +0.508] -5.239 [-5.677, -4.781]
+ keep_decision +0.067 [+0.041, +0.096] +0.038 [+0.008, +0.079] +0.711 [+0.669, +0.754] -0.568 [-0.713, -0.418]
+ keep_varmatched +0.410 [+0.354, +0.467] +0.038 [+0.009, +0.076] +0.453 [+0.402, +0.502] -5.235 [-5.665, -4.782]
+ keep_random +0.390 [+0.337, +0.445] +0.029 [+0.000, +0.060] +0.465 [+0.417, +0.514] -5.073 [-5.506, -4.620]
+ conflict, maxsum scoring (n = 419; image-wins 312, prior-wins 107; vision-win before 0.745):
+ arm image-wins reversed prior-wins reversed vision-win after score change, image-wins
+ decision_project +0.359 [+0.306, +0.415] +0.065 [+0.022, +0.115] +0.494 [+0.444, +0.541] -4.613 [-5.031, -4.181]
+ decision_mean +0.375 [+0.318, +0.430] +0.047 [+0.010, +0.088] +0.477 [+0.430, +0.524] -5.001 [-5.428, -4.548]
+ varmatched_mean +0.016 [+0.003, +0.030] +0.019 [+0.000, +0.047] +0.737 [+0.696, +0.778] -0.011 [-0.031, +0.009]
+ random_mean +0.013 [+0.003, +0.026] +0.019 [+0.000, +0.047] +0.740 [+0.699, +0.780] -0.060 [-0.110, -0.014]
+ all_mean +0.423 [+0.364, +0.482] +0.047 [+0.011, +0.092] +0.442 [+0.392, +0.490] -5.671 [-6.115, -5.226]
+ keep_decision +0.071 [+0.044, +0.100] +0.047 [+0.010, +0.092] +0.704 [+0.663, +0.745] -0.642 [-0.794, -0.491]
+ keep_varmatched +0.423 [+0.367, +0.482] +0.047 [+0.011, +0.092] +0.442 [+0.392, +0.490] -5.666 [-6.112, -5.222]
+ keep_random +0.417 [+0.360, +0.477] +0.047 [+0.010, +0.088] +0.446 [+0.399, +0.495] -5.501 [-5.941, -5.068]
+ conflict: gap change of decision_mean as a share of the gap change of all_mean: +0.893 [+0.865, +0.919] (n = 419)
+ conflict: gap change of decision_project as a share of the gap change of all_mean: +0.826 [+0.786, +0.864] (n = 419)
+ conflict: gap change of keep_decision as a share of the gap change of all_mean: +0.113 [+0.086, +0.141] (n = 419)
+ agree, gap scoring (n = 69; image-wins 69, prior-wins 0; vision-win before 1.000):
+ arm image-wins reversed prior-wins reversed vision-win after score change, image-wins
+ decision_project +0.087 [+0.029, +0.159] nan +0.913 [+0.841, +0.971] -1.677 [-2.277, -1.082]
+ decision_mean +0.072 [+0.014, +0.145] nan +0.928 [+0.855, +0.986] -2.051 [-2.627, -1.493]
+ varmatched_mean +0.014 [+0.000, +0.043] nan +0.986 [+0.957, +1.000] +0.016 [-0.022, +0.052]
+ random_mean +0.000 [+0.000, +0.000] nan +1.000 [+1.000, +1.000] -0.049 [-0.134, +0.026]
+ all_mean +0.087 [+0.029, +0.159] nan +0.913 [+0.841, +0.971] -2.237 [-2.802, -1.711]
+ keep_decision +0.014 [+0.000, +0.043] nan +0.986 [+0.957, +1.000] -0.360 [-0.642, -0.103]
+ keep_varmatched +0.087 [+0.029, +0.159] nan +0.913 [+0.841, +0.971] -2.251 [-2.807, -1.717]
+ keep_random +0.087 [+0.029, +0.159] nan +0.913 [+0.841, +0.971] -2.139 [-2.721, -1.607]
+ agree, maxsum scoring (n = 69; image-wins 69, prior-wins 0; vision-win before 1.000):
+ arm image-wins reversed prior-wins reversed vision-win after score change, image-wins
+ decision_project +0.072 [+0.014, +0.145] nan +0.928 [+0.855, +0.986] -1.902 [-2.429, -1.323]
+ decision_mean +0.043 [+0.000, +0.101] nan +0.957 [+0.899, +1.000] -2.195 [-2.711, -1.681]
+ varmatched_mean +0.014 [+0.000, +0.043] nan +0.986 [+0.957, +1.000] +0.010 [-0.029, +0.049]
+ random_mean +0.000 [+0.000, +0.000] nan +1.000 [+1.000, +1.000] -0.067 [-0.155, +0.008]
+ all_mean +0.072 [+0.014, +0.145] nan +0.928 [+0.855, +0.986] -2.447 [-2.988, -1.925]
+ keep_decision +0.014 [+0.000, +0.043] nan +0.986 [+0.957, +1.000] -0.411 [-0.712, -0.135]
+ keep_varmatched +0.072 [+0.014, +0.145] nan +0.928 [+0.855, +0.986] -2.464 [-3.009, -1.919]
+ keep_random +0.072 [+0.014, +0.145] nan +0.928 [+0.855, +0.986] -2.370 [-2.906, -1.846]
+ agree: gap change of decision_mean as a share of the gap change of all_mean: +0.917 [+0.812, +1.024] (n = 69)
+ agree: gap change of decision_project as a share of the gap change of all_mean: +0.749 [+0.588, +0.899] (n = 69)
+ agree: gap change of keep_decision as a share of the gap change of all_mean: +0.161 [+0.050, +0.278] (n = 69)

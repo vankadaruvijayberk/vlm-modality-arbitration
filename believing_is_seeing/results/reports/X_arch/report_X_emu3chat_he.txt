@@ -1,0 +1,30 @@
+===== X emu3chat (Emu3-Chat): BAAI/Emu3-Chat-hf | early fusion: discrete VQ image tokens in a shared vocabulary, LM trained on both modalities | transformers 4.57.6 | emu3 (emu3), 32 decoder layers; VQ tokens at 262144 pixels | attn sdpa | torch.bfloat16 =====
+items scored 500, errors 0
+maxsum: prior-valid 407 of 500; by source whoops_aha 407 (vision-win 0.641)
+lse: prior-valid 417 of 500; by source whoops_aha 417 (vision-win 0.631)
+answer tokenization: {'in_context': np.int64(500)}; same first content token for fact and counterfactual on 1 items; a whitespace piece skipped on 1 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=406): at relative depth 0.250: 0.60, 0.500: 0.70, 0.625: 0.74, 0.750: 0.81, 1.000: 1.00; max 1.00, within 0.02 of max from depth 1.00
+ text_control (n=499): at relative depth 0.250: 0.69, 0.500: 0.76, 0.625: 0.82, 0.750: 0.87, 1.000: 0.97; max 0.97, within 0.02 of max from depth 1.00
+runtime 43.9 min
+heads: 1024 heads in 32 attention layers; top 20 by DLA toward the image answer on 200 selection items; ablated on 200 held-out items
+ top heads mean relative depth 0.95 (median layer 31); language-trusting bottom 20 mean relative depth 0.81; top-20 share of positive DLA 0.67; select-vs-eval DLA correlation 0.95
+ top heads: L30H15, L31H20, L31H8, L29H10, L31H19, L31H14, L29H12, L30H16, L30H7, L31H24, L15H22, L31H13, L31H25, L22H11, L30H28, L31H22, L31H5, L29H20, L31H2, L31H31
+ mean-ablate top 20: image-wins flipped 0.270 of 137, prior-wins flipped 0.048, mean gap change -2.01
+ layer-matched random rand0: image-wins flipped 0.051, prior-wins flipped 0.063, mean gap change -0.14
+ layer-matched random rand1: image-wins flipped 0.022, prior-wins flipped 0.079, mean gap change +0.05
+ layer-matched random rand2: image-wins flipped 0.022, prior-wins flipped 0.111, mean gap change +0.10
+ errors 0; minutes 11.1
+object vs rest (SAM3 masks; gap shift against the clean image, logits; blur 8, noise 60; edits at full size): 349 items, errors 0, median object area 0.103, random region {'shift': 254, 'none': 64, 'wrap': 31}
+ all masked items (n=349): gray object -0.67 [-0.90, -0.45], rest -0.33 [-0.51, -0.15], random region -0.06 [-0.13, +0.01] (n=285), whole image -1.22 [-1.53, -0.91]
+ blur object -1.18 [-1.46, -0.92], rest -0.38 [-0.62, -0.13]; noise object -0.74 [-0.93, -0.56], rest -0.36 [-0.55, -0.17]
+ object minus rest: gray diff -0.34 [-0.63, -0.05], ratio 2.02 [1.12, 4.58]; blur diff -0.80 [-1.13, -0.46], ratio 3.11 [1.83, 8.29]; noise diff -0.38 [-0.63, -0.14], ratio 2.06 [1.26, 4.19]
+ gray object minus random region: diff -0.61 [-0.87, -0.36], ratio 11.87 [-50.86, 105.24]; image-wins with the gap reversed: object 0.104, rest 0.058, random 0.016
+ matched subset (random region exists) (n=285): gray object -0.67 [-0.94, -0.41], rest -0.34 [-0.55, -0.11], random region -0.06 [-0.13, +0.01] (n=285), whole image -1.29 [-1.66, -0.90]
+ blur object -1.13 [-1.43, -0.87], rest -0.37 [-0.65, -0.09]; noise object -0.59 [-0.80, -0.38], rest -0.34 [-0.55, -0.12]
+ object minus rest: gray diff -0.33 [-0.67, -0.02], ratio 1.99 [1.02, 5.71]; blur diff -0.76 [-1.13, -0.37], ratio 3.04 [1.59, 10.47]; noise diff -0.25 [-0.54, +0.05], ratio 1.74 [0.89, 4.77]
+ gray object minus random region: diff -0.61 [-0.87, -0.36], ratio 11.87 [-50.86, 105.24]; image-wins with the gap reversed: object 0.116, rest 0.068, random 0.016
+ near-square images (n=331): gray object -0.67 [-0.94, -0.42], rest -0.34 [-0.51, -0.15], random region -0.07 [-0.14, -0.00] (n=278), whole image -1.23 [-1.56, -0.92]
+ blur object -1.22 [-1.48, -0.97], rest -0.39 [-0.64, -0.14]; noise object -0.77 [-0.98, -0.56], rest -0.37 [-0.56, -0.18]
+ object minus rest: gray diff -0.33 [-0.67, -0.03], ratio 1.98 [1.05, 4.76]; blur diff -0.83 [-1.18, -0.48], ratio 3.13 [1.79, 8.69]; noise diff -0.39 [-0.64, -0.13], ratio 2.05 [1.27, 4.14]
+ gray object minus random region: diff -0.61 [-0.88, -0.36], ratio 9.90 [3.78, 77.58]; image-wins with the gap reversed: object 0.100, rest 0.061, random 0.016

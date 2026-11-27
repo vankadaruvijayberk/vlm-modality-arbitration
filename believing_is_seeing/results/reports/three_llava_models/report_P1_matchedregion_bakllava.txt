@@ -1,0 +1,4 @@
+===== bakllava: object vs rest vs RANDOM REGION of matched area (gray edit) =====
+ gray_object n=360 gap shift -0.639 [-0.874, -0.402]
+ gray_rest n=360 gap shift -0.337 [-0.519, -0.160]
+ gray_random_matched_area n=360 gap shift -0.178 [-0.283, -0.074]

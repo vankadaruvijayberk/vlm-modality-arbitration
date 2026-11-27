@@ -1,0 +1,98 @@
+===== X fuyu8b (Fuyu-8B): adept/fuyu-8b | no vision encoder: linear patch embeddings placed directly in the decoder sequence | transformers 4.57.6 | fuyu (fuyu), 36 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1426 of 1593; by source whoops_aha 391 (vision-win 0.675), vilp 582 (vision-win 0.473), visual_counterfact 453 (vision-win 0.960)
+lse: prior-valid 1440 of 1593; by source whoops_aha 400 (vision-win 0.665), vilp 582 (vision-win 0.473), visual_counterfact 458 (vision-win 0.959)
+answer tokenization: {'common_prefix_back': np.int64(1593)}; same first content token for fact and counterfactual on 7 items; a whitespace piece skipped on 330 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=391): at relative depth 0.250: 0.49, 0.500: 0.50, 0.625: 0.54, 0.750: 0.72, 1.000: 0.82; max 0.86, within 0.02 of max from depth 0.83
+ vilp (n=578): at relative depth 0.250: 0.50, 0.500: 0.52, 0.625: 0.55, 0.750: 0.69, 1.000: 0.84; max 0.86, within 0.02 of max from depth 0.89
+ visual_counterfact (n=451): at relative depth 0.250: 0.41, 0.500: 0.47, 0.625: 0.65, 0.750: 0.87, 1.000: 0.82; max 0.92, within 0.02 of max from depth 0.78
+ text_control (n=500): at relative depth 0.250: 0.62, 0.500: 0.66, 0.625: 0.68, 0.750: 0.75, 1.000: 0.77; max 0.81, within 0.02 of max from depth 0.83
+runtime 114.0 min
+image-token subspace (unit S): blocks [18, 23, 27] of 36, 256 of 4096 dimensions, fit on 1029 cross-source items; 391 WHOOPS conflicts, 95 prior-agreeing items; self-check worst deviation 7.6e-06
+ block 18: per-token variance held: fitted 0.864, next 0.022, random-in-span 0.255, variance-matched 0.0083 (0.010 of the fitted subspace's; the spectrum allows at most 0.008), random 0.066; covariance from 64 forwards, 82227 positions
+ block 23: per-token variance held: fitted 0.775, next 0.033, random-in-span 0.226, variance-matched 0.0138 (0.018 of the fitted subspace's; the spectrum allows at most 0.014), random 0.066; covariance from 64 forwards, 82227 positions
+ block 27: per-token variance held: fitted 0.696, next 0.045, random-in-span 0.185, variance-matched 0.0181 (0.026 of the fitted subspace's; the spectrum allows at most 0.020), random 0.062; covariance from 64 forwards, 82227 positions
+ sufficiency: the gray copy's component written into the clean run at the image positions (n = 391; mean gray shift -0.94 logits); share of the shift recovered:
+ whole residual +0.970 [+0.934, +1.001]
+ fitted 256-D subspace +0.766 [+0.685, +0.829]
+ random-in-span control +0.199 [+0.139, +0.252]
+ next 256 components +0.109 [+0.065, +0.149]
+ variance-matched control +0.025 [+0.002, +0.044]
+ 20 variance-matched draws: mean +0.025, range +0.019 to +0.033
+ necessity, conflict items (n = 391; image-wins 247, prior-wins 144): arm | site | k | image-wins reversed | prior-wins reversed | gap change, image-wins | gap change, prior-wins | share of the all-mean gap change
+ all_mean image 0 61.9% [56.0, 68.0] 7.6% [3.6, 11.9] -6.664 [-7.192, -6.141] -1.205 [-1.976, -0.411] | outcome score: image-wins 80.8% [76.1, 85.3], prior-wins 9.5% [4.5, 14.9]
+ decision_increment image 256 4.9% [2.4, 7.9] 4.9% [1.5, 8.4] -0.142 [-0.227, -0.049] +0.021 [-0.110, +0.148] +0.018 [+0.001, +0.033]
+ decision_mean image 256 53.4% [47.1, 59.8] 6.2% [2.7, 10.4] -5.750 [-6.240, -5.286] -1.742 [-2.462, -1.008] +0.918 [+0.858, +0.983] | outcome score: image-wins 70.9% [65.6, 76.2], prior-wins 6.3% [2.4, 10.7]
+ decision_project image 1 21.5% [16.5, 26.9] 9.0% [4.4, 14.0] -2.276 [-2.610, -1.933] -0.874 [-1.438, -0.298] +0.378 [+0.318, +0.443]
+ decision_project image 2 25.1% [19.7, 30.7] 9.0% [4.4, 13.9] -2.741 [-3.105, -2.371] -1.043 [-1.617, -0.438] +0.455 [+0.394, +0.519]
+ decision_project image 4 25.9% [20.6, 31.6] 11.1% [6.2, 16.3] -2.962 [-3.329, -2.583] -0.928 [-1.504, -0.324] +0.476 [+0.416, +0.542]
+ decision_project image 8 29.6% [24.3, 35.1] 9.0% [4.7, 14.3] -3.097 [-3.481, -2.709] -0.932 [-1.496, -0.324] +0.494 [+0.433, +0.559]
+ decision_project image 16 36.4% [30.6, 42.5] 11.1% [6.4, 16.4] -3.787 [-4.190, -3.380] -0.972 [-1.607, -0.300] +0.591 [+0.527, +0.657]
+ decision_project image 32 39.7% [33.3, 45.9] 11.1% [6.4, 16.5] -4.511 [-4.939, -4.068] -0.993 [-1.656, -0.244] +0.691 [+0.629, +0.756]
+ decision_project image 64 51.0% [44.8, 57.2] 8.3% [4.3, 13.4] -5.313 [-5.752, -4.860] -1.260 [-1.987, -0.460] +0.821 [+0.757, +0.887]
+ decision_project image 128 57.9% [51.4, 64.2] 10.4% [5.8, 15.5] -5.997 [-6.457, -5.535] -1.106 [-1.816, -0.372] +0.902 [+0.840, +0.960]
+ decision_project image 256 61.9% [55.7, 67.9] 12.5% [7.4, 17.7] -6.303 [-6.780, -5.831] -1.013 [-1.746, -0.239] +0.936 [+0.876, +0.992] | outcome score: image-wins 79.6% [74.7, 84.2], prior-wins 9.5% [4.9, 14.7]
+ keep_decision image 256 28.3% [23.1, 33.7] 4.2% [1.3, 7.8] -2.837 [-3.280, -2.408] -1.402 [-1.818, -1.019] +0.496 [+0.434, +0.566] | outcome score: image-wins 37.4% [31.8, 42.9], prior-wins 7.9% [3.6, 12.9]
+ keep_random image 256 61.9% [55.6, 68.0] 7.6% [3.4, 12.0] -6.971 [-7.527, -6.466] -1.770 [-2.523, -1.002] +1.086 [+1.051, +1.128]
+ keep_varmatched image 256 58.7% [52.5, 64.9] 8.3% [4.1, 12.7] -6.516 [-7.070, -5.981] -1.299 [-2.054, -0.519] +0.987 [+0.967, +1.010]
+ random_increment image 256 0.4% [0.0, 1.3] 1.4% [0.0, 3.4] -0.005 [-0.029, +0.021] -0.001 [-0.041, +0.038] +0.001 [-0.004, +0.005]
+ random_mean image 256 8.5% [5.4, 12.1] 5.6% [2.1, 9.5] -0.667 [-0.879, -0.460] -0.622 [-0.941, -0.292] +0.140 [+0.101, +0.180]
+ random_project image 1 0.0% [0.0, 0.0] 0.7% [0.0, 2.3] +0.008 [+0.002, +0.015] +0.009 [+0.000, +0.018] -0.002 [-0.003, -0.001]
+ random_project image 2 0.0% [0.0, 0.0] 0.7% [0.0, 2.4] +0.028 [+0.010, +0.048] +0.047 [+0.018, +0.077] -0.008 [-0.011, -0.004]
+ random_project image 4 0.8% [0.0, 2.1] 2.1% [0.0, 4.6] +0.013 [-0.016, +0.042] +0.044 [-0.005, +0.094] -0.005 [-0.011, +0.000]
+ random_project image 8 1.6% [0.4, 3.4] 0.0% [0.0, 0.0] -0.054 [-0.112, +0.003] -0.035 [-0.120, +0.052] +0.010 [-0.000, +0.021]
+ random_project image 16 3.6% [1.6, 6.3] 0.7% [0.0, 2.2] -0.028 [-0.115, +0.058] -0.152 [-0.264, -0.038] +0.016 [+0.002, +0.031]
+ random_project image 32 2.8% [0.8, 5.1] 5.6% [2.2, 9.9] +0.059 [-0.055, +0.168] -0.133 [-0.295, +0.017] +0.003 [-0.018, +0.022]
+ random_project image 64 3.2% [1.2, 5.7] 7.6% [3.7, 12.2] -0.086 [-0.232, +0.061] -0.168 [-0.378, +0.048] +0.025 [-0.001, +0.051]
+ random_project image 128 5.3% [2.8, 8.5] 7.6% [3.6, 12.0] -0.285 [-0.461, -0.127] -0.377 [-0.632, -0.121] +0.068 [+0.039, +0.100]
+ random_project image 256 8.5% [5.5, 12.1] 5.6% [2.1, 9.3] -0.769 [-0.994, -0.558] -0.456 [-0.794, -0.097] +0.141 [+0.101, +0.183] | outcome score: image-wins 13.2% [9.5, 17.2], prior-wins 11.1% [6.1, 16.7]
+ varmatched_mean image 256 1.2% [0.0, 2.8] 0.0% [0.0, 0.0] -0.096 [-0.143, -0.047] -0.077 [-0.130, -0.023] +0.019 [+0.011, +0.027]
+ varmatched_project image 1 0.4% [0.0, 1.3] 0.7% [0.0, 2.2] +0.003 [-0.002, +0.008] +0.003 [-0.004, +0.010] -0.001 [-0.002, +0.000]
+ varmatched_project image 2 0.0% [0.0, 0.0] 0.7% [0.0, 2.2] +0.006 [+0.000, +0.012] +0.002 [-0.007, +0.011] -0.001 [-0.002, +0.000]
+ varmatched_project image 4 0.0% [0.0, 0.0] 1.4% [0.0, 3.6] +0.000 [-0.008, +0.008] +0.011 [-0.001, +0.023] -0.001 [-0.002, +0.001]
+ varmatched_project image 8 0.0% [0.0, 0.0] 1.4% [0.0, 3.6] -0.014 [-0.025, -0.003] -0.001 [-0.016, +0.015] +0.002 [+0.000, +0.004]
+ varmatched_project image 16 0.0% [0.0, 0.0] 2.1% [0.0, 4.9] -0.012 [-0.027, +0.002] +0.006 [-0.015, +0.028] +0.001 [-0.001, +0.004]
+ varmatched_project image 32 0.0% [0.0, 0.0] 1.4% [0.0, 3.6] -0.018 [-0.038, +0.001] -0.010 [-0.041, +0.020] +0.003 [-0.000, +0.007]
+ varmatched_project image 64 0.4% [0.0, 1.3] 1.4% [0.0, 3.6] -0.031 [-0.057, -0.004] -0.039 [-0.078, -0.002] +0.007 [+0.002, +0.012]
+ varmatched_project image 128 2.0% [0.4, 3.9] 1.4% [0.0, 3.6] -0.073 [-0.111, -0.034] -0.086 [-0.137, -0.037] +0.017 [+0.010, +0.024]
+ varmatched_project image 256 2.4% [0.8, 4.4] 0.7% [0.0, 2.3] -0.147 [-0.201, -0.088] -0.162 [-0.227, -0.094] +0.033 [+0.023, +0.043] | outcome score: image-wins 3.4% [1.5, 5.8], prior-wins 3.2% [0.7, 6.4]
+ decision_increment last 256 2.4% [0.8, 4.5] 1.4% [0.0, 3.6] -0.083 [-0.132, -0.032] -0.054 [-0.128, +0.020] +0.016 [+0.006, +0.024]
+ decision_project last 1 2.8% [0.9, 5.0] 4.9% [1.4, 8.7] -0.071 [-0.154, +0.014] +0.114 [-0.004, +0.238] +0.001 [-0.014, +0.015]
+ decision_project last 2 2.4% [0.8, 4.5] 6.9% [3.0, 11.0] -0.010 [-0.101, +0.078] +0.171 [+0.046, +0.295] -0.012 [-0.027, +0.003]
+ decision_project last 4 2.0% [0.4, 4.0] 4.2% [1.3, 7.6] +0.028 [-0.056, +0.113] +0.136 [+0.013, +0.256] -0.015 [-0.030, +0.001]
+ decision_project last 8 1.6% [0.4, 3.4] 5.6% [2.0, 9.5] +0.077 [-0.021, +0.170] +0.179 [+0.044, +0.308] -0.025 [-0.041, -0.008]
+ decision_project last 16 3.6% [1.6, 6.0] 4.9% [1.5, 9.0] +0.029 [-0.077, +0.129] +0.162 [+0.011, +0.308] -0.017 [-0.035, +0.001]
+ decision_project last 32 4.0% [1.7, 6.6] 5.6% [2.0, 9.8] +0.022 [-0.091, +0.135] +0.170 [-0.016, +0.345] -0.017 [-0.037, +0.003]
+ decision_project last 64 5.3% [2.4, 8.3] 4.9% [1.5, 9.0] +0.012 [-0.123, +0.147] +0.131 [-0.104, +0.336] -0.012 [-0.037, +0.013]
+ decision_project last 128 6.9% [3.9, 10.1] 6.2% [2.6, 10.6] -0.166 [-0.353, +0.005] +0.142 [-0.106, +0.383] +0.011 [-0.019, +0.043]
+ decision_project last 256 8.1% [4.9, 11.4] 6.2% [2.7, 10.5] -0.346 [-0.560, -0.134] +0.188 [-0.115, +0.486] +0.032 [-0.006, +0.070]
+ random_increment last 256 0.8% [0.0, 2.1] 0.7% [0.0, 2.2] -0.024 [-0.047, -0.002] +0.044 [+0.011, +0.075] -0.000 [-0.004, +0.004]
+ random_project last 1 0.0% [0.0, 0.0] 0.0% [0.0, 0.0] +0.000 [-0.006, +0.006] +0.004 [-0.004, +0.013] -0.000 [-0.001, +0.001]
+ random_project last 2 0.0% [0.0, 0.0] 0.7% [0.0, 2.3] -0.001 [-0.009, +0.007] -0.002 [-0.014, +0.008] +0.000 [-0.001, +0.002]
+ random_project last 4 0.0% [0.0, 0.0] 0.7% [0.0, 2.3] -0.005 [-0.016, +0.006] +0.004 [-0.017, +0.023] +0.000 [-0.002, +0.002]
+ random_project last 8 0.0% [0.0, 0.0] 2.1% [0.0, 4.8] +0.002 [-0.012, +0.019] -0.005 [-0.033, +0.021] +0.000 [-0.003, +0.003]
+ random_project last 16 0.4% [0.0, 1.3] 2.8% [0.6, 6.0] -0.005 [-0.029, +0.022] -0.017 [-0.073, +0.029] +0.002 [-0.003, +0.007]
+ random_project last 32 0.0% [0.0, 0.0] 4.2% [1.3, 7.6] +0.022 [-0.008, +0.057] +0.033 [-0.032, +0.091] -0.006 [-0.012, +0.001]
+ random_project last 64 1.6% [0.0, 3.2] 3.5% [0.7, 6.8] -0.007 [-0.051, +0.039] +0.074 [-0.034, +0.166] -0.005 [-0.015, +0.005]
+ random_project last 128 1.6% [0.4, 3.2] 3.5% [0.7, 6.9] -0.160 [-0.226, -0.099] +0.112 [-0.051, +0.244] +0.013 [-0.002, +0.029]
+ random_project last 256 2.8% [0.8, 5.0] 4.2% [1.3, 8.0] -0.250 [-0.343, -0.155] +0.247 [+0.094, +0.402] +0.014 [-0.005, +0.033]
+ varmatched_project last 1 0.4% [0.0, 1.3] 0.0% [0.0, 0.0] +0.002 [-0.004, +0.008] -0.001 [-0.011, +0.009] -0.000 [-0.001, +0.001]
+ varmatched_project last 2 0.8% [0.0, 2.1] 0.0% [0.0, 0.0] -0.004 [-0.012, +0.004] +0.009 [-0.003, +0.021] -0.000 [-0.002, +0.001]
+ varmatched_project last 4 0.4% [0.0, 1.3] 0.7% [0.0, 2.4] -0.006 [-0.015, +0.004] +0.009 [-0.003, +0.022] +0.000 [-0.002, +0.002]
+ varmatched_project last 8 0.4% [0.0, 1.3] 1.4% [0.0, 3.6] -0.001 [-0.014, +0.013] +0.018 [-0.000, +0.037] -0.001 [-0.004, +0.001]
+ varmatched_project last 16 0.4% [0.0, 1.3] 2.1% [0.0, 4.8] -0.012 [-0.029, +0.006] +0.003 [-0.022, +0.028] +0.001 [-0.002, +0.005]
+ varmatched_project last 32 1.2% [0.0, 2.8] 1.4% [0.0, 3.8] -0.012 [-0.038, +0.015] +0.020 [-0.020, +0.057] +0.000 [-0.005, +0.005]
+ varmatched_project last 64 2.0% [0.4, 4.0] 2.8% [0.7, 5.8] -0.039 [-0.075, -0.004] -0.001 [-0.056, +0.052] +0.005 [-0.001, +0.012]
+ varmatched_project last 128 2.4% [0.8, 4.6] 2.1% [0.0, 4.7] -0.097 [-0.146, -0.049] +0.018 [-0.052, +0.081] +0.012 [+0.004, +0.020]
+ varmatched_project last 256 2.8% [0.8, 5.0] 1.4% [0.0, 3.7] -0.106 [-0.166, -0.045] +0.059 [-0.035, +0.148] +0.010 [-0.001, +0.022]
+ necessity, agree items (n = 95; image-wins 77, prior-wins 18): arm | site | k | image-wins reversed | prior-wins reversed | gap change, image-wins | gap change, prior-wins | share of the all-mean gap change
+ all_mean image 0 22.1% [12.8, 31.2] 5.6% [0.0, 17.6] -4.821 [-5.672, -3.965] -2.133 [-3.983, -0.463]
+ decision_mean image 256 15.6% [7.8, 24.0] 5.6% [0.0, 17.6] -3.226 [-3.963, -2.487] -1.150 [-2.715, +0.271] +0.657 [+0.544, +0.779]
+ decision_project image 256 19.5% [10.8, 28.6] 11.1% [0.0, 27.8] -4.087 [-4.860, -3.294] -1.296 [-2.859, +0.209] +0.825 [+0.719, +0.943]
+ keep_decision image 256 10.4% [3.7, 17.3] 5.6% [0.0, 17.6] -2.375 [-2.919, -1.882] -0.968 [-2.022, -0.067] +0.489 [+0.401, +0.577]
+ keep_random image 256 19.5% [10.8, 28.4] 5.6% [0.0, 17.6] -4.412 [-5.200, -3.605] -2.318 [-4.312, -0.590] +0.931 [+0.867, +0.997]
+ keep_varmatched image 256 22.1% [13.4, 30.7] 5.6% [0.0, 17.6] -4.799 [-5.652, -3.983] -2.317 [-4.238, -0.571] +1.004 [+0.958, +1.052]
+ random_mean image 256 1.3% [0.0, 4.8] 5.6% [0.0, 17.6] -0.421 [-0.863, -0.054] -0.678 [-1.363, +0.022] +0.109 [+0.036, +0.197]
+ varmatched_mean image 256 0.0% [0.0, 0.0] 5.6% [0.0, 17.6] -0.034 [-0.107, +0.034] -0.010 [-0.135, +0.118] +0.007 [-0.007, +0.023]
+ reading fixed before the run: A holds; B holds; C holds; D holds. Subspace result on this design: holds (A: removal beats both controls on image-wins; B: directional; C: the subspace is at least half of what the image positions carry; D: sufficiency beats the two span controls)

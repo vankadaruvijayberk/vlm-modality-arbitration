@@ -1,0 +1,4 @@
+===== llava15: object vs rest vs RANDOM REGION of matched area (gray edit) =====
+ gray_object n=361 gap shift -0.471 [-0.641, -0.319]
+ gray_rest n=361 gap shift -0.092 [-0.216, +0.027]
+ gray_random_matched_area n=361 gap shift -0.104 [-0.176, -0.039]

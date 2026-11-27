@@ -1,0 +1,8 @@
+===== llava15: causal object-size dose response (recomposited object; scale 1.0 = recomposite at original size = artifact control) =====
+ scale n d_gap vs orig p vision-win
+ 0.50 361 -0.599 0.0000 0.742
+ 0.75 361 -0.173 0.0004 0.773
+ 1.00 361 -0.005 0.3377 0.773
+ 1.25 361 +0.006 0.8728 0.784
+ 1.50 361 -0.092 0.0920 0.787
+reading: monotone increase of the gap with scale, after subtracting the scale-1.0 artifact control, is the causal version of the object-size predictor.

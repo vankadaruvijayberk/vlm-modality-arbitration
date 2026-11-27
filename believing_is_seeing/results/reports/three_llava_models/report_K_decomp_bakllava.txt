@@ -1,0 +1,8 @@
+===== bakllava: Makelov decomposition (next-layer row space vs nullspace) + non-unembedding quantity + unrelated-concept control (split B, n=217) =====
+row-space fraction of the concept direction: 0.255
+ inject concept : gap shift +2.186 [+1.910, +2.462]
+ inject concept_rowspace : gap shift +0.483 [+0.367, +0.602]
+ inject concept_nullspace : gap shift +2.192 [+1.917, +2.464]
+ inject unrelated_concept : gap shift +0.036 [-0.034, +0.108]
+ inject lda_direction : gap shift -0.074 [-0.167, +0.020]
+ (LDA-direction convergence requires the projection under each lever; see K_convergence cell)

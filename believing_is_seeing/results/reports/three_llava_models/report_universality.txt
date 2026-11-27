@@ -1,0 +1,4 @@
+===== universality of the arbitration subspace across backbones (layer 20 captures; PCA-256 per model; Procrustes-aligned principal angles) =====
+nextm7b vs llava15: paired examples 404 | mean principal angle after Procrustes 16.7 deg | shuffled pairing 26.8 | random rotation 77.6 (smaller than both baselines = shared coordinate up to a linear map)
+nextm7b vs bakllava: paired examples 396 | mean principal angle after Procrustes 17.6 deg | shuffled pairing 25.1 | random rotation 77.5 (smaller than both baselines = shared coordinate up to a linear map)
+llava15 vs bakllava: paired examples 386 | mean principal angle after Procrustes 16.2 deg | shuffled pairing 24.3 | random rotation 77.6 (smaller than both baselines = shared coordinate up to a linear map)

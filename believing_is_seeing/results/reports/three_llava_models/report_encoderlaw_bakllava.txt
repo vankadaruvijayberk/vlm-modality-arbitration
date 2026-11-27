@@ -1,0 +1,11 @@
+===== bakllava: encoder-level object change vs trust shift (dose sweep) =====
+ edit enc_object enc_surround trust_shift n
+ blur5 0.2572 0.2609 -0.0524 360
+ blur8 0.3622 0.3478 -0.0714 360
+ gray 0.2300 0.2237 -0.1024 360
+noise40 0.2013 0.2686 -0.0167 360
+noise60 0.2481 0.3086 -0.0119 360
+ sat05 0.0662 0.0929 -0.0238 360
+ sat2 0.0816 0.1077 -0.0095 360
+Spearman(enc_object, |trust_shift|) across edits: rho=+0.46 p=0.294
+reading: if trust shifts track encoder change on the object across edits AND across backbones (pooled figure), legibility enters at the encoder and the LM mechanism is constant; a backbone whose encoder barely changes under grayscale predicts its saturation null.

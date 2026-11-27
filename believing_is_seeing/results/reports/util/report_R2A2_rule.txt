@@ -1,0 +1,101 @@
+===== R2A2 (CPU, cached files only): the rule against the prior alone on LLaVA-NeXT and Qwen2.5-VL (rows missing from main Table 2) =====
+--- LLaVA-NeXT: dose levels blur [np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(5.0), np.float64(8.0)], noise [np.float64(5.0), np.float64(10.0), np.float64(20.0), np.float64(40.0), np.float64(60.0)]; dose rows 4250
+===== LLaVA-NeXT: 425 items, 4675 rows, clean vision-win 0.736 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.000, +0.001] rule minus this: +0.064, rule better on 0.96 of splits
+ dose only +0.002 [+0.000, +0.004] rule minus this: +0.061, rule better on 0.96 of splits
+ prior only +0.062 [+0.017, +0.108] rule minus this: +0.002, rule better on 0.96 of splits
+ dose + prior (the rule) +0.064 [+0.019, +0.110]
+ rule + interaction +0.064 [+0.018, +0.110] rule minus this: -0.000, rule better on 0.40 of splits
+ prior + linear level +0.064 [+0.019, +0.110] rule minus this: -0.000, rule better on 0.14 of splits
+ prior + log level +0.064 [+0.019, +0.109] rule minus this: +0.000, rule better on 0.94 of splits
+ prior + one term per level +0.065 [+0.019, +0.110] rule minus this: -0.001, rule better on 0.14 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.001, +0.001] rule minus this: +0.097, rule better on 0.96 of splits
+ dose only +0.002 [-0.001, +0.005] rule minus this: +0.094, rule better on 0.96 of splits
+ prior only +0.091 [+0.033, +0.133] rule minus this: +0.002, rule better on 0.74 of splits
+ dose + prior (the rule) +0.096 [+0.029, +0.141]
+ rule + interaction -0.030 [-0.435, +0.091] rule minus this: +0.100, rule better on 0.92 of splits
+ prior + linear level +0.096 [+0.030, +0.140] rule minus this: -0.000, rule better on 0.38 of splits
+ prior + log level +0.096 [+0.029, +0.140] rule minus this: +0.000, rule better on 0.94 of splits
+ all rows, in sample: null AIC 5583.4 BIC 5596.3 (k=2); dose AIC 5574.1 BIC 5593.5 (k=3); prior AIC 5210.1 BIC 5229.5 (k=3); both AIC 5199.8 BIC 5225.6 (k=4); int AIC 5200.5 BIC 5232.8 (k=5); lin AIC 5198.8 BIC 5224.6 (k=4); loglev AIC 5202.2 BIC 5228.0 (k=4); free AIC 5210.2 BIC 5287.6 (k=12)
+ TABLE 2 ROW LLaVA-NeXT: prior alone 0.062, rule 0.064, dose adds (median of rule minus prior) +0.002, rule better on 0.96 of splits; interaction: rule minus (rule + interaction) -0.0002
+ all rows, item-level fit (intervals not clustered): a 0.084 [0.037, 0.131], b 0.207 [0.184, 0.230]
+ interaction (logtau x negpi), all rows: 0.009 [-0.007, 0.026] (not clustered)
+ vision-win by blur level: 1: 0.736, 2: 0.729, 3: 0.722, 5: 0.673, 8: 0.645
+ vision-win by noise level: 5: 0.736, 10: 0.729, 20: 0.734, 40: 0.725, 60: 0.706
+--- Qwen2.5-VL (pinned run): dose levels blur [np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(5.0), np.float64(8.0)], noise [np.float64(5.0), np.float64(10.0), np.float64(20.0), np.float64(40.0), np.float64(60.0)]; dose rows 4070
+===== Qwen2.5-VL (pinned run): 407 items, 4477 rows, clean vision-win 0.789 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.000, +0.000] rule minus this: +0.062, rule better on 1.00 of splits
+ dose only +0.008 [+0.001, +0.011] rule minus this: +0.053, rule better on 0.98 of splits
+ prior only +0.052 [+0.016, +0.081] rule minus this: +0.008, rule better on 0.96 of splits
+ dose + prior (the rule) +0.062 [+0.023, +0.089]
+ rule + interaction +0.062 [+0.022, +0.089] rule minus this: -0.000, rule better on 0.40 of splits
+ prior + linear level +0.063 [+0.024, +0.089] rule minus this: -0.001, rule better on 0.04 of splits
+ prior + log level +0.060 [+0.022, +0.088] rule minus this: +0.001, rule better on 0.96 of splits
+ prior + one term per level +0.064 [+0.024, +0.090] rule minus this: -0.001, rule better on 0.12 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.000 [-0.002, +0.001] rule minus this: +0.090, rule better on 1.00 of splits
+ dose only +0.010 [+0.002, +0.015] rule minus this: +0.078, rule better on 1.00 of splits
+ prior only +0.076 [+0.025, +0.118] rule minus this: +0.009, rule better on 0.84 of splits
+ dose + prior (the rule) +0.090 [+0.021, +0.131]
+ rule + interaction +0.055 [-0.042, +0.127] rule minus this: +0.013, rule better on 0.78 of splits
+ prior + linear level +0.091 [+0.023, +0.133] rule minus this: -0.001, rule better on 0.26 of splits
+ prior + log level +0.089 [+0.019, +0.130] rule minus this: +0.001, rule better on 0.90 of splits
+ all rows, in sample: null AIC 5033.9 BIC 5046.7 (k=2); dose AIC 4995.9 BIC 5015.1 (k=3); prior AIC 4780.3 BIC 4799.5 (k=3); both AIC 4739.6 BIC 4765.3 (k=4); int AIC 4740.9 BIC 4772.9 (k=5); lin AIC 4734.6 BIC 4760.2 (k=4); loglev AIC 4745.4 BIC 4771.0 (k=4); free AIC 4745.8 BIC 4822.7 (k=12)
+ TABLE 2 ROW Qwen2.5-VL (pinned run): prior alone 0.052, rule 0.062, dose adds (median of rule minus prior) +0.008, rule better on 0.96 of splits; interaction: rule minus (rule + interaction) -0.0001
+ all rows, item-level fit (intervals not clustered): a 0.165 [0.116, 0.215], b 0.176 [0.152, 0.200]
+ interaction (logtau x negpi), all rows: 0.007 [-0.009, 0.024] (not clustered)
+ vision-win by blur level: 1: 0.789, 2: 0.776, 3: 0.771, 5: 0.725, 8: 0.634
+ vision-win by noise level: 5: 0.784, 10: 0.784, 20: 0.771, 40: 0.732, 60: 0.700
+--- LLaVA-1.5 (check against the paper: full-size grid): dose levels blur [np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(5.0), np.float64(8.0)], noise [np.float64(5.0), np.float64(10.0), np.float64(20.0), np.float64(40.0), np.float64(60.0)]; dose rows 4170
+===== LLaVA-1.5 (check against the paper: full-size grid): 417 items, 4587 rows, clean vision-win 0.731 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.000, +0.000] rule minus this: +0.071, rule better on 0.96 of splits
+ dose only +0.001 [-0.001, +0.001] rule minus this: +0.071, rule better on 0.94 of splits
+ prior only +0.071 [+0.001, +0.108] rule minus this: +0.001, rule better on 0.68 of splits
+ dose + prior (the rule) +0.072 [+0.002, +0.107]
+ rule + interaction +0.072 [+0.002, +0.107] rule minus this: +0.000, rule better on 0.80 of splits
+ prior + linear level +0.072 [+0.003, +0.107] rule minus this: -0.000, rule better on 0.16 of splits
+ prior + log level +0.071 [+0.002, +0.107] rule minus this: +0.000, rule better on 0.84 of splits
+ prior + one term per level +0.072 [+0.002, +0.107] rule minus this: -0.000, rule better on 0.20 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.001 [-0.004, +0.001] rule minus this: +0.095, rule better on 0.88 of splits
+ dose only -0.000 [-0.003, +0.002] rule minus this: +0.095, rule better on 0.88 of splits
+ prior only +0.094 [-0.031, +0.182] rule minus this: -0.001, rule better on 0.42 of splits
+ dose + prior (the rule) +0.094 [-0.036, +0.188]
+ rule + interaction +0.032 [-0.424, +0.170] rule minus this: +0.038, rule better on 0.78 of splits
+ prior + linear level +0.094 [-0.036, +0.188] rule minus this: -0.000, rule better on 0.44 of splits
+ prior + log level +0.094 [-0.035, +0.188] rule minus this: +0.000, rule better on 0.54 of splits
+ all rows, in sample: null AIC 5392.6 BIC 5405.5 (k=2); dose AIC 5390.7 BIC 5409.9 (k=3); prior AIC 5057.6 BIC 5076.9 (k=3); both AIC 5055.3 BIC 5081.1 (k=4); int AIC 5057.3 BIC 5089.5 (k=5); lin AIC 5054.8 BIC 5080.5 (k=4); loglev AIC 5056.2 BIC 5082.0 (k=4); free AIC 5068.5 BIC 5145.7 (k=12)
+ TABLE 2 ROW LLaVA-1.5 (check against the paper: full-size grid): prior alone 0.071, rule 0.072, dose adds (median of rule minus prior) +0.001, rule better on 0.68 of splits; interaction: rule minus (rule + interaction) +0.0000
+ all rows, item-level fit (intervals not clustered): a 0.050 [0.003, 0.098], b 0.195 [0.173, 0.218]
+ interaction (logtau x negpi), all rows: 0.001 [-0.015, 0.017] (not clustered)
+ vision-win by blur level: 1: 0.739, 2: 0.741, 3: 0.729, 5: 0.710, 8: 0.676
+ vision-win by noise level: 5: 0.741, 10: 0.734, 20: 0.734, 40: 0.724, 60: 0.724
+--- BakLLaVA (check against the paper: full-size grid): dose levels blur [np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(5.0), np.float64(8.0)], noise [np.float64(5.0), np.float64(10.0), np.float64(20.0), np.float64(40.0), np.float64(60.0)]; dose rows 4200
+===== BakLLaVA (check against the paper: full-size grid): 420 items, 4620 rows, clean vision-win 0.743 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.000, +0.001] rule minus this: +0.029, rule better on 0.78 of splits
+ dose only +0.001 [-0.001, +0.002] rule minus this: +0.029, rule better on 0.78 of splits
+ prior only +0.029 [-0.027, +0.070] rule minus this: +0.001, rule better on 0.76 of splits
+ dose + prior (the rule) +0.029 [-0.026, +0.071]
+ rule + interaction +0.029 [-0.026, +0.071] rule minus this: +0.000, rule better on 0.76 of splits
+ prior + linear level +0.029 [-0.026, +0.071] rule minus this: -0.000, rule better on 0.36 of splits
+ prior + log level +0.029 [-0.027, +0.071] rule minus this: +0.000, rule better on 0.90 of splits
+ prior + one term per level +0.030 [-0.026, +0.072] rule minus this: -0.000, rule better on 0.22 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.000 [-0.002, +0.002] rule minus this: +0.045, rule better on 0.76 of splits
+ dose only +0.001 [-0.001, +0.004] rule minus this: +0.042, rule better on 0.76 of splits
+ prior only +0.043 [-0.066, +0.113] rule minus this: +0.000, rule better on 0.54 of splits
+ dose + prior (the rule) +0.044 [-0.081, +0.115]
+ rule + interaction -0.001 [-0.334, +0.114] rule minus this: +0.059, rule better on 0.84 of splits
+ prior + linear level +0.044 [-0.079, +0.115] rule minus this: -0.000, rule better on 0.44 of splits
+ prior + log level +0.044 [-0.081, +0.115] rule minus this: +0.000, rule better on 0.50 of splits
+ all rows, in sample: null AIC 5447.7 BIC 5460.6 (k=2); dose AIC 5444.5 BIC 5463.8 (k=3); prior AIC 5228.0 BIC 5247.3 (k=3); both AIC 5224.5 BIC 5250.2 (k=4); int AIC 5226.4 BIC 5258.6 (k=5); lin AIC 5224.4 BIC 5250.2 (k=4); loglev AIC 5225.4 BIC 5251.2 (k=4); free AIC 5237.0 BIC 5314.3 (k=12)
+ TABLE 2 ROW BakLLaVA (check against the paper: full-size grid): prior alone 0.029, rule 0.029, dose adds (median of rule minus prior) +0.001, rule better on 0.76 of splits; interaction: rule minus (rule + interaction) +0.0001
+ all rows, item-level fit (intervals not clustered): a 0.056 [0.009, 0.103], b 0.129 [0.111, 0.147]
+ interaction (logtau x negpi), all rows: -0.001 [-0.014, 0.012] (not clustered)
+ vision-win by blur level: 1: 0.731, 2: 0.733, 3: 0.729, 5: 0.690, 8: 0.671
+ vision-win by noise level: 5: 0.740, 10: 0.736, 20: 0.731, 40: 0.726, 60: 0.731

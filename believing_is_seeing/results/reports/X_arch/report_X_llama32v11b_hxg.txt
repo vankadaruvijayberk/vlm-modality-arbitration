@@ -1,0 +1,30 @@
+===== X llama32v11b (Llama-3.2-11B-Vision-Instruct): meta-llama/Llama-3.2-11B-Vision-Instruct | gated cross-attention layers interleaved in the LM; no image tokens in the self-attention stream | transformers 4.57.6 | mllama (mllama), 40 decoder layers; cross-attention layers [3, 8, 13, 18, 23, 28, 33, 38] | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1471 of 1593; by source whoops_aha 423 (vision-win 0.745), vilp 570 (vision-win 0.756), visual_counterfact 478 (vision-win 0.983)
+lse: prior-valid 1482 of 1593; by source whoops_aha 431 (vision-win 0.756), vilp 570 (vision-win 0.756), visual_counterfact 481 (vision-win 0.981)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 3 items; a whitespace piece skipped on 32 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=423): at relative depth 0.250: 0.55, 0.500: 0.68, 0.625: 0.82, 0.750: 0.90, 1.000: 0.99; max 0.99, within 0.02 of max from depth 1.00
+ vilp (n=570): at relative depth 0.250: 0.43, 0.500: 0.46, 0.625: 0.60, 0.750: 0.82, 1.000: 0.99; max 0.99, within 0.02 of max from depth 0.95
+ visual_counterfact (n=476): at relative depth 0.250: 0.61, 0.500: 0.59, 0.625: 0.88, 0.750: 0.98, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.82
+ text_control (n=500): at relative depth 0.250: 0.60, 0.500: 0.70, 0.625: 0.81, 0.750: 0.91, 1.000: 0.96; max 0.96, within 0.02 of max from depth 1.00
+runtime 57.5 min
+heads: 1280 heads in 40 attention layers; top 20 by estimated ablation effect (gradient x (mean - activation) at the answer position, through the whole forward) on 200 selection items; ablated on 200 held-out items
+ top heads mean relative depth 0.70 (median layer 23); language-trusting bottom 20 mean relative depth 0.82; top-20 share of positive DLA 0.15; select-vs-eval DLA correlation 0.92
+ top heads: L26H10, L23H23, L16H0, L17H6, L38H3, L23H20, L38H25, L39H7, L39H14, L23H30, L27H9, L28H28, L19H11, L38H27, L23H12, L17H14, L23H21, L21H12, L37H24, L23H15
+ gradient selection: 5 of 20 heads shared with the DLA top set (whose median layer is 33); Spearman of DLA against the estimate over all heads 0.31; predicted gap change of the top set -1.18; graph forward against pass 1, max |gap difference| 0.000
+ estimate against exact single-head ablation (600 head-item pairs on 30 selection items): Pearson 0.98, same sign on 0.90, mean exact -0.066 against mean estimate -0.059
+ mean-ablate top 20: image-wins flipped 0.077 of 156, prior-wins flipped 0.045, mean gap change -0.99
+ 95% intervals over items: image-wins flipped [0.038, 0.122], prior-wins flipped [0.000, 0.114], mean gap change [-1.152, -0.844]
+ 20 layer-matched random sets, image-wins flipped: mean +0.024, range +0.006 to +0.038; top set +0.077; share of sets at least as extreme, with the top set counted, p = 0.048
+ 20 layer-matched random sets, prior-wins flipped: mean +0.034, range +0.000 to +0.068; top set +0.045; share of sets at least as extreme, with the top set counted, p = 0.524
+ 20 layer-matched random sets, mean gap change: mean +0.003, range -0.172 to +0.293; top set -0.988; share of sets at least as extreme, with the top set counted, p = 0.048
+ prior-agreeing items (n = 74, image and text-only answer agree): mean-ablate top 20: decisions flipped 0.000 [0.000, 0.000], mean gap change -0.72 [-0.929, -0.522]
+ random sets, decisions flipped: mean +0.011, range +0.000 to +0.028; p = 1.000
+ random sets, mean gap change: mean -0.026, range -0.157 to +0.213; p = 0.048
+ attention layers by kind {'cross': 8, 'self': 32}; cross-attention gates tanh(g) {3: 0.0005, 8: 0.0012, 13: 0.0014, 18: -0.0016, 23: -0.0022, 28: -0.0044, 33: 0.0067, 38: -0.0085}; cross-attention heads among the top 20: 10; cross-attention share of positive DLA 0.65
+ top 20 cross-attention heads (L23H23, L38H3, L23H20, L38H25, L23H30, L28H28, L38H27, L23H12, L23H21, L23H15, L18H19, L38H24, L38H11, L38H15, L23H25, L38H13, L28H31, L23H2, L23H10, L28H13): image-wins flipped 0.077 of 156, prior-wins flipped 0.000, mean gap change -0.88
+ layer-matched random cross-attention sets: image-wins flipped 0.032, 0.013, 0.026, 0.019, 0.013, 0.013, 0.026, 0.013, 0.019, 0.032, 0.026, 0.032, 0.006, 0.019, 0.026, 0.019, 0.019, 0.026, 0.032, 0.013; mean gap change -0.23, -0.05, -0.08, +0.06, -0.07, +0.16, -0.08, -0.11, -0.12, -0.19, +0.07, -0.14, +0.06, +0.06, -0.01, +0.06, -0.04, +0.02, -0.18, -0.18
+ top 20 self-attention heads (L26H10, L16H0, L17H6, L39H7, L39H14, L27H9, L19H11, L17H14, L21H12, L37H24, L20H28, L7H21, L27H19, L21H27, L17H21, L15H8, L11H0, L17H27, L9H8, L11H17): image-wins flipped 0.090 of 156, prior-wins flipped 0.045, mean gap change -0.80
+ layer-matched random self-attention sets: image-wins flipped 0.019, 0.013, 0.013, 0.006, 0.006, 0.026, 0.006, 0.019, 0.006, 0.026, 0.013, 0.000, 0.019, 0.013, 0.013, 0.019, 0.026, 0.013, 0.019, 0.026; mean gap change +0.13, +0.06, +0.05, +0.13, +0.11, +0.07, +0.13, +0.18, +0.08, +0.10, +0.07, +0.20, +0.07, +0.05, +0.07, +0.08, +0.03, +0.09, +0.10, +0.01
+ errors 0; minutes 56.2

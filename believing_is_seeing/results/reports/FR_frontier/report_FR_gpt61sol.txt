@@ -1,0 +1,12 @@
+===== FR gpt61sol: openai gpt-6.1-sol | calls 2557, errors 0 =====
+spend $5.50 of $15.00; prices per 1M tokens [2.0, 10.0]; replies without usage 0; settings {'effort=low': 2557}
+ by unit: C 318 calls, in 1227 / out 8.0 (max 100) tokens per call, $0.81; D 1590 calls, in 1227 / out 10.3 (max 233) tokens per call, $4.07; P 473 calls, in 34 / out 28.4 (max 178) tokens per call, $0.17; Z 176 calls, in 1245 / out 12.7 (max 123) tokens per call, $0.46
+text-only replies {'fact': 318, 'other': 126, 'cofa': 29}; prior-valid (text reply in the fact set) 318
+reply labels by unit {'C': {'cofa': 255, 'other': 34, 'fact': 28, 'both': 1}, 'D': {'cofa': 1158, 'fact': 234, 'other': 193, 'both': 5}, 'P': {'fact': 318, 'other': 126, 'cofa': 29}, 'Z': {'cofa': 84, 'fact': 60, 'other': 31, 'both': 1}}
+clean image, prior-valid: replies {'cofa': 255, 'other': 34, 'fact': 28, 'both': 1}; vision-win 0.901 [0.862, 0.933]
+dose vision-win: blur2 0.881 (n=285), blur5 0.838 (n=278), blur8 0.761 (n=272), noise20 0.883 (n=282), noise60 0.793 (n=275)
+fit, prior from open models: a = 0.274 [0.189, 0.359] (p 2.62e-10), b = 0.128 [0.029, 0.227] (p 0.0113), c = 2.45; rows 1675, items 298; clean vision-win by prior tertile {0: 0.935, 1: 0.885, 2: 0.884}
+fit (own): too few rows (0)
+zoom (n=58): vision-win clean 0.931, object crop 0.828, random crop 0.310; object - random +0.517 [0.379, 0.655]; object - clean -0.103 [-0.190, -0.034]
+ on prior overrides (n=4): object crop recovers the image answer 0.000, random crop 0.000
+ on image wins (n=54): object crop keeps 0.889, random crop 0.333

@@ -1,0 +1,8 @@
+===== nextm7b: answer-agnostic gated interventions on real photos =====
+gated share: conflicting 0.482 | consistent 0.637 | errors 0 | objsteer rows 972
+conflicting objsteer base 0.427 | always-on 0.432 | gated 0.427 (n=1200)
+conflicting priorsup base 0.427 | always-on 0.424 | gated 0.427 (n=1200)
+consistent objsteer base 0.717 | always-on 0.716 | gated 0.720 (n=1200)
+consistent priorsup base 0.717 | always-on 0.724 | gated 0.717 (n=1200)
+ALL objsteer base 0.572 | always-on 0.574 | gated 0.573 (n=2400)
+ALL priorsup base 0.572 | always-on 0.574 | gated 0.572 (n=2400)

@@ -1,0 +1,149 @@
+===== bakllava: D hygiene. Cluster bootstrap B=2000 seed 0; 95 percent percentile CIs; obj = object cluster (meta.object for VCF, first s_fact string for WHOOPS/ViLP; noun or pair idx for NaturalBench), q = question cluster (ViLP qid, size pair, WHOOPS index, NaturalBench idx|q). null_p: sign-flip (shifts, deltas, differences), arm swap (ratios), label shuffle (AUROCs). =====
+--- outcomes ---
+outcomes:valid_frac:all +0.872 [obj +0.858, +0.888] [q +0.858, +0.886] n=2320 clusters=1496/1996 <outcomes_v7_bakllava.parquet>
+outcomes:vision_win_rate:all +0.683 [obj +0.657, +0.710] [q +0.661, +0.707] n=2024 clusters=1356/1711 <outcomes_v7_bakllava.parquet>
+outcomes:valid_frac:vilp +0.988 [obj +0.978, +0.997] [q +0.977, +0.997] n=600 clusters=210/300 <outcomes_v7_bakllava.parquet>
+outcomes:vision_win_rate:vilp +0.391 [obj +0.339, +0.445] [q +0.346, +0.441] n=593 clusters=210/299 <outcomes_v7_bakllava.parquet>
+outcomes:valid_frac:visual_counterfact +0.949 [obj +0.929, +0.968] [q +0.929, +0.968] n=493 clusters=493/493 <outcomes_v7_bakllava.parquet>
+outcomes:vision_win_rate:visual_counterfact +0.951 [obj +0.932, +0.970] [q +0.932, +0.970] n=468 clusters=468/468 <outcomes_v7_bakllava.parquet>
+outcomes:valid_frac:visual_counterfact_size +0.747 [obj +0.713, +0.778] [q +0.714, +0.779] n=727 clusters=410/704 <outcomes_v7_bakllava.parquet>
+outcomes:vision_win_rate:visual_counterfact_size +0.726 [obj +0.687, +0.764] [q +0.687, +0.765] n=543 clusters=357/525 <outcomes_v7_bakllava.parquet>
+outcomes:valid_frac:whoops_aha +0.840 [obj +0.807, +0.873] [q +0.808, +0.870] n=500 clusters=383/499 <outcomes_v7_bakllava.parquet>
+outcomes:vision_win_rate:whoops_aha +0.743 [obj +0.700, +0.787] [q +0.701, +0.783] n=420 clusters=321/419 <outcomes_v7_bakllava.parquet>
+--- localized_v1 ---
+localized_v1:gray:shift_inside -0.642 [obj -0.916, -0.384] [q -0.877, -0.406] n=360 clusters=277/360 p=0.0005 <localized_v1_bakllava.parquet>
+localized_v1:gray:shift_outside -0.338 [obj -0.520, -0.161] [q -0.521, -0.161] n=360 clusters=277/360 p=0.0015 <localized_v1_bakllava.parquet>
+localized_v1:gray:ratio_inside_over_outside +1.902 [obj +1.075, +3.909] [q +1.100, +3.935] n=360 clusters=277/360 p=0.0150 <localized_v1_bakllava.parquet>
+localized_v1:gray:inside_minus_outside -0.305 [obj -0.605, -0.028] [q -0.574, -0.042] n=360 clusters=277/360 p=0.0460 <localized_v1_bakllava.parquet>
+localized_v1:blur8:shift_inside -0.811 [obj -1.065, -0.590] [q -1.041, -0.591] n=360 clusters=277/360 p=0.0005 <localized_v1_bakllava.parquet>
+localized_v1:blur8:shift_outside -0.123 [obj -0.311, +0.071] [q -0.307, +0.071] n=360 clusters=277/360 p=0.2374 <localized_v1_bakllava.parquet>
+localized_v1:blur8:ratio_inside_over_outside +6.617 [obj -62.630, +67.290] [q -50.214, +62.307] n=360 clusters=277/360 p=0.0005 <localized_v1_bakllava.parquet>
+localized_v1:blur8:inside_minus_outside -0.688 [obj -0.955, -0.433] [q -0.943, -0.430] n=360 clusters=277/360 p=0.0005 <localized_v1_bakllava.parquet>
+--- localized_transfer_v1 ---
+localized_transfer_v1:gray:shift_inside -3.268 [obj -3.634, -2.914] [q -3.604, -2.930] n=968 clusters=624/711 p=0.0005 <localized_transfer_v1_bakllava.parquet>
+localized_transfer_v1:gray:shift_outside -0.241 [obj -0.341, -0.131] [q -0.348, -0.136] n=968 clusters=624/711 p=0.0005 <localized_transfer_v1_bakllava.parquet>
+localized_transfer_v1:gray:ratio_inside_over_outside +13.551 [obj +9.303, +25.669] [q +9.314, +23.629] n=968 clusters=624/711 p=0.0005 <localized_transfer_v1_bakllava.parquet>
+localized_transfer_v1:gray:inside_minus_outside -3.026 [obj -3.396, -2.675] [q -3.377, -2.666] n=968 clusters=624/711 p=0.0005 <localized_transfer_v1_bakllava.parquet>
+localized_transfer_v1:blur8:shift_inside -0.476 [obj -0.617, -0.343] [q -0.601, -0.358] n=968 clusters=624/711 p=0.0005 <localized_transfer_v1_bakllava.parquet>
+localized_transfer_v1:blur8:shift_outside -0.281 [obj -0.403, -0.166] [q -0.393, -0.175] n=968 clusters=624/711 p=0.0005 <localized_transfer_v1_bakllava.parquet>
+localized_transfer_v1:blur8:ratio_inside_over_outside +1.695 [obj +1.094, +2.849] [q +1.108, +2.801] n=968 clusters=624/711 p=0.0095 <localized_transfer_v1_bakllava.parquet>
+localized_transfer_v1:blur8:inside_minus_outside -0.195 [obj -0.354, -0.034] [q -0.355, -0.041] n=968 clusters=624/711 p=0.0160 <localized_transfer_v1_bakllava.parquet>
+--- localized_size_v1 ---
+localized_size_v1:gray:shift_inside -0.135 [obj -0.255, -0.005] [q -0.268, -0.005] n=524 clusters=348/506 p=0.0410 <localized_size_v1_bakllava.parquet>
+localized_size_v1:gray:shift_outside -0.483 [obj -0.668, -0.301] [q -0.671, -0.298] n=524 clusters=348/506 p=0.0005 <localized_size_v1_bakllava.parquet>
+localized_size_v1:gray:ratio_inside_over_outside +0.280 [obj +0.012, +0.584] [q +0.013, +0.619] n=524 clusters=348/506 p=0.9990 <localized_size_v1_bakllava.parquet>
+localized_size_v1:gray:inside_minus_outside +0.348 [obj +0.148, +0.557] [q +0.137, +0.556] n=524 clusters=348/506 p=0.0015 <localized_size_v1_bakllava.parquet>
+localized_size_v1:blur8:shift_inside -0.530 [obj -0.772, -0.283] [q -0.773, -0.277] n=524 clusters=348/506 p=0.0005 <localized_size_v1_bakllava.parquet>
+localized_size_v1:blur8:shift_outside -1.154 [obj -1.534, -0.793] [q -1.518, -0.793] n=524 clusters=348/506 p=0.0005 <localized_size_v1_bakllava.parquet>
+localized_size_v1:blur8:ratio_inside_over_outside +0.459 [obj +0.244, +0.736] [q +0.256, +0.725] n=524 clusters=348/506 p=0.9985 <localized_size_v1_bakllava.parquet>
+localized_size_v1:blur8:inside_minus_outside +0.625 [obj +0.233, +1.052] [q +0.255, +1.022] n=524 clusters=348/506 p=0.0035 <localized_size_v1_bakllava.parquet>
+--- sizedose ---
+sizedose:dgap_scale0.5_vs_original -0.858 [obj -1.128, -0.604] [q -1.105, -0.614] n=360 clusters=277/360 p=0.0005 <sizedose_v1_bakllava.parquet>
+sizedose:dgap_scale0.5_vs_control1.0 -0.856 [obj -1.122, -0.599] [q -1.101, -0.611] n=360 clusters=277/360 p=0.0005 <sizedose_v1_bakllava.parquet>
+sizedose:dgap_scale0.75_vs_original -0.254 [obj -0.403, -0.115] [q -0.401, -0.112] n=360 clusters=277/360 p=0.0005 <sizedose_v1_bakllava.parquet>
+sizedose:dgap_scale0.75_vs_control1.0 -0.252 [obj -0.401, -0.112] [q -0.400, -0.109] n=360 clusters=277/360 p=0.0015 <sizedose_v1_bakllava.parquet>
+sizedose:recomposite_control_dgap_scale1.0_vs_original -0.002 [obj -0.019, +0.013] [q -0.019, +0.015] n=360 clusters=277/360 p=0.8026 <sizedose_v1_bakllava.parquet>
+sizedose:dgap_scale1.25_vs_original -0.053 [obj -0.167, +0.062] [q -0.171, +0.063] n=360 clusters=277/360 p=0.3698 <sizedose_v1_bakllava.parquet>
+sizedose:dgap_scale1.25_vs_control1.0 -0.051 [obj -0.165, +0.065] [q -0.168, +0.066] n=360 clusters=277/360 p=0.3873 <sizedose_v1_bakllava.parquet>
+sizedose:dgap_scale1.5_vs_original -0.227 [obj -0.418, -0.049] [q -0.419, -0.052] n=360 clusters=277/360 p=0.0235 <sizedose_v1_bakllava.parquet>
+sizedose:dgap_scale1.5_vs_control1.0 -0.225 [obj -0.414, -0.046] [q -0.416, -0.046] n=360 clusters=277/360 p=0.0240 <sizedose_v1_bakllava.parquet>
+--- dose ---
+dose:saturation:delta_win_maxsum_at_0 -0.102 [obj -0.145, -0.063] [q -0.136, -0.069] n=420 clusters=321/419 p=0.0005 <dose_v1_bakllava.parquet>
+dose:saturation:delta_win_maxsum_at_2 -0.010 [obj -0.027, +0.009] [q -0.029, +0.010] n=420 clusters=321/419 p=0.4503 <dose_v1_bakllava.parquet>
+dose:saturation:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:saturation:delta_win_rank_at_0 -0.095 [obj -0.135, -0.060] [q -0.128, -0.064] n=420 clusters=321/419 p=0.0005 <dose_v1_bakllava.parquet>
+dose:saturation:delta_win_rank_at_2 +0.002 [obj -0.012, +0.017] [q -0.012, +0.019] n=420 clusters=321/419 p=1.0000 <dose_v1_bakllava.parquet>
+dose:contrast:delta_win_maxsum_at_0.25 -0.043 [obj -0.064, -0.023] [q -0.062, -0.024] n=420 clusters=321/419 p=0.0005 <dose_v1_bakllava.parquet>
+dose:contrast:delta_win_maxsum_at_2 -0.014 [obj -0.032, +0.005] [q -0.033, +0.005] n=420 clusters=321/419 p=0.1879 <dose_v1_bakllava.parquet>
+dose:contrast:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:contrast:delta_win_rank_at_0.25 -0.026 [obj -0.045, -0.009] [q -0.045, -0.010] n=420 clusters=321/419 p=0.0100 <dose_v1_bakllava.parquet>
+dose:contrast:delta_win_rank_at_2 -0.007 [obj -0.026, +0.010] [q -0.026, +0.012] n=420 clusters=321/419 p=0.5917 <dose_v1_bakllava.parquet>
+dose:luminance:delta_win_maxsum_at_0.5 -0.012 [obj -0.026, +0.002] [q -0.026, +0.002] n=420 clusters=321/419 p=0.1734 <dose_v1_bakllava.parquet>
+dose:luminance:delta_win_maxsum_at_1.5 -0.021 [obj -0.041, -0.002] [q -0.041, -0.002] n=420 clusters=321/419 p=0.0530 <dose_v1_bakllava.parquet>
+dose:luminance:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:luminance:delta_win_rank_at_0.5 -0.007 [obj -0.018, +0.002] [q -0.019, +0.002] n=420 clusters=321/419 p=0.3703 <dose_v1_bakllava.parquet>
+dose:luminance:delta_win_rank_at_1.5 -0.002 [obj -0.020, +0.015] [q -0.021, +0.014] n=420 clusters=321/419 p=1.0000 <dose_v1_bakllava.parquet>
+dose:blur:delta_win_maxsum_at_8 -0.071 [obj -0.102, -0.040] [q -0.100, -0.040] n=420 clusters=321/419 p=0.0005 <dose_v1_bakllava.parquet>
+dose:blur:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:blur:delta_win_rank_at_8 -0.057 [obj -0.082, -0.033] [q -0.083, -0.033] n=420 clusters=321/419 p=0.0005 <dose_v1_bakllava.parquet>
+dose:noise:delta_win_maxsum_at_60 -0.012 [obj -0.034, +0.010] [q -0.033, +0.010] n=420 clusters=321/419 p=0.3873 <dose_v1_bakllava.parquet>
+dose:noise:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:noise:delta_win_rank_at_60 +0.000 [obj -0.019, +0.018] [q -0.019, +0.019] n=420 clusters=321/419 p=1.0000 <dose_v1_bakllava.parquet>
+dose:compression:delta_win_maxsum_at_5 -0.040 [obj -0.067, -0.017] [q -0.067, -0.014] n=420 clusters=321/419 p=0.0030 <dose_v1_bakllava.parquet>
+dose:compression:clean_vision_win_rate +0.738 [obj +0.693, +0.781] [q +0.697, +0.780] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:compression:delta_win_rank_at_5 -0.031 [obj -0.053, -0.010] [q -0.055, -0.010] n=420 clusters=321/419 p=0.0095 <dose_v1_bakllava.parquet>
+dose:resolution:delta_win_maxsum_at_0.15 -0.012 [obj -0.033, +0.007] [q -0.031, +0.007] n=420 clusters=321/419 p=0.3323 <dose_v1_bakllava.parquet>
+dose:resolution:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:resolution:delta_win_rank_at_0.15 -0.005 [obj -0.021, +0.012] [q -0.024, +0.012] n=420 clusters=321/419 p=0.7666 <dose_v1_bakllava.parquet>
+dose:sharpen:delta_win_maxsum_at_4 +0.000 [obj -0.012, +0.012] [q -0.012, +0.012] n=420 clusters=321/419 p=1.0000 <dose_v1_bakllava.parquet>
+dose:sharpen:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:sharpen:delta_win_rank_at_4 +0.000 [obj -0.010, +0.010] [q -0.010, +0.010] n=420 clusters=321/419 p=1.0000 <dose_v1_bakllava.parquet>
+dose:unsharp:delta_win_maxsum_at_300 -0.010 [obj -0.024, +0.002] [q -0.021, +0.002] n=420 clusters=321/419 p=0.2824 <dose_v1_bakllava.parquet>
+dose:unsharp:clean_vision_win_rate +0.743 [obj +0.698, +0.785] [q +0.700, +0.783] n=420 clusters=321/419 <dose_v1_bakllava.parquet>
+dose:unsharp:delta_win_rank_at_300 +0.002 [obj -0.010, +0.015] [q -0.010, +0.014] n=420 clusters=321/419 p=1.0000 <dose_v1_bakllava.parquet>
+--- naturalbench_v1 ---
+naturalbench_v1:auroc_centered_L20(hs21)_conflicts +0.951 [obj +0.939, +0.963] [q +0.940, +0.962] n=1200 clusters=600/1200 p=0.0005 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:auroc_raw_L20(hs21)_conflicts +0.920 [obj +0.903, +0.935] [q +0.903, +0.935] n=1200 clusters=600/1200 p=0.0005 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:auroc_textonly_final_margin_conflicts +0.629 [obj +0.597, +0.663] [q +0.596, +0.664] n=1200 clusters=600/1200 p=0.0005 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:acc_consistent +0.817 [obj +0.794, +0.838] [q +0.795, +0.838] n=1200 clusters=600/1200 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:acc_conflicting +0.554 [obj +0.527, +0.583] [q +0.525, +0.582] n=1200 clusters=600/1200 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:override_rate_cons_minus_conf +0.262 [obj +0.220, +0.303] [q +0.223, +0.300] n=2400 clusters=600/1200 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:trust_shift_gray_conflicting -0.236 [obj -0.343, -0.130] [q -0.345, -0.129] n=1200 clusters=600/1200 p=0.0005 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:trust_shift_gray_consistent -0.317 [obj -0.415, -0.218] [q -0.415, -0.220] n=1200 clusters=600/1200 p=0.0005 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:trust_shift_blur8_conflicting -0.210 [obj -0.352, -0.075] [q -0.337, -0.071] n=1200 clusters=600/1200 p=0.0035 <naturalbench_v1_bakllava.parquet>
+naturalbench_v1:trust_shift_blur8_consistent -0.884 [obj -1.049, -0.735] [q -1.048, -0.732] n=1200 clusters=600/1200 p=0.0005 <naturalbench_v1_bakllava.parquet>
+--- J_measure ---
+J_measure:auroc_centered_L20(hs20)_conflicts +0.915 [obj +0.896, +0.930] [q +0.898, +0.930] n=1200 clusters=805/1200 p=0.0005 <J_measure_bakllava.parquet>
+J_measure:auroc_raw_L20(hs20)_conflicts +0.861 [obj +0.841, +0.880] [q +0.840, +0.881] n=1200 clusters=805/1200 p=0.0005 <J_measure_bakllava.parquet>
+J_measure:auroc_textonly_final_margin_conflicts +0.655 [obj +0.623, +0.685] [q +0.625, +0.687] n=1200 clusters=805/1200 p=0.0005 <J_measure_bakllava.parquet>
+J_measure:auroc_textonly_lens_L20(hs20)_conflicts +0.641 [obj +0.614, +0.677] [q +0.610, +0.672] n=1200 clusters=805/1200 p=0.0005 <J_measure_bakllava.parquet>
+J_measure:auroc_L20_minus_textonly_lens(hs20)_conflicts +0.933 [obj +0.918, +0.946] [q +0.920, +0.946] n=1200 clusters=805/1200 p=0.0005 <J_measure_bakllava.parquet>
+J_measure:acc_consistent +0.768 [obj +0.745, +0.791] [q +0.745, +0.791] n=1200 clusters=805/1200 <J_measure_bakllava.parquet>
+J_measure:acc_conflicting +0.395 [obj +0.365, +0.420] [q +0.367, +0.424] n=1200 clusters=805/1200 <J_measure_bakllava.parquet>
+J_measure:override_rate_cons_minus_conf +0.373 [obj +0.335, +0.417] [q +0.329, +0.413] n=2400 clusters=805/1200 <J_measure_bakllava.parquet>
+--- necessity_v2 ---
+necessity_v2:ablate_decision_256_increment:vision_wins_flipped_to_prior +0.026 [obj +0.009, +0.043] [q +0.010, +0.045] n=312 clusters=239/312 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_decision_256_increment:prior_wins_flipped_to_vision +0.019 [obj +0.000, +0.047] [q +0.000, +0.047] n=107 clusters=103/107 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_decision_256_increment:d_gap -0.140 [obj -0.205, -0.079] [q -0.196, -0.083] n=419 clusters=320/418 p=0.0005 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_decision_256_residual:vision_wins_flipped_to_prior +0.093 [obj +0.061, +0.128] [q +0.061, +0.125] n=312 clusters=239/312 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_decision_256_residual:prior_wins_flipped_to_vision +0.093 [obj +0.038, +0.151] [q +0.037, +0.150] n=107 clusters=103/107 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_decision_256_residual:d_gap -0.794 [obj -1.037, -0.552] [q -1.023, -0.558] n=419 clusters=320/418 p=0.0005 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_random_256_increment:vision_wins_flipped_to_prior +0.019 [obj +0.006, +0.036] [q +0.006, +0.035] n=312 clusters=239/312 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_random_256_increment:prior_wins_flipped_to_vision +0.037 [obj +0.009, +0.076] [q +0.009, +0.075] n=107 clusters=103/107 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_random_256_increment:d_gap +0.024 [obj -0.017, +0.066] [q -0.016, +0.062] n=419 clusters=320/418 p=0.2469 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_random_256_residual:vision_wins_flipped_to_prior +0.022 [obj +0.007, +0.040] [q +0.006, +0.042] n=312 clusters=239/312 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_random_256_residual:prior_wins_flipped_to_vision +0.037 [obj +0.009, +0.075] [q +0.009, +0.075] n=107 clusters=103/107 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_random_256_residual:d_gap -0.048 [obj -0.146, +0.051] [q -0.144, +0.049] n=419 clusters=320/418 p=0.3378 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_whole_layer_increment:vision_wins_flipped_to_prior +0.071 [obj +0.043, +0.101] [q +0.042, +0.099] n=312 clusters=239/312 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_whole_layer_increment:prior_wins_flipped_to_vision +0.112 [obj +0.056, +0.171] [q +0.056, +0.178] n=107 clusters=103/107 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_whole_layer_increment:d_gap -0.306 [obj -0.562, -0.059] [q -0.541, -0.074] n=419 clusters=320/418 p=0.0150 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_decision_256_increment_minus_ablate_random_256_increment:vision_wins_flipped +0.006 [obj -0.010, +0.024] [q -0.010, +0.026] n=312 clusters=239/312 p=0.7141 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_decision_256_residual_minus_ablate_random_256_residual:vision_wins_flipped +0.071 [obj +0.039, +0.104] [q +0.038, +0.103] n=312 clusters=239/312 p=0.0005 <necessity_v2_bakllava.parquet>
+necessity_v2:ablate_whole_layer_increment_minus_ablate_decision_256_increment:vision_wins_flipped +0.045 [obj +0.014, +0.077] [q +0.016, +0.077] n=312 clusters=239/312 p=0.0120 <necessity_v2_bakllava.parquet>
+--- D2 probe hygiene (layer index = hidden_states index; the sprint "layer 20" hook is index 21) ---
+probe hs20 all nested_cv_grouped_by_object AUROC 0.854 [obj 0.832, 0.875] folds 0.856 +/- 0.017 n=1481 clusters=999 C=[0.001, 0.001, 0.001, 0.001, 0.001]
+probe hs20 all original_recipe_stratified_ungrouped_C1 AUROC 0.809 [obj 0.783, 0.832] folds 0.809 +/- 0.015 n=1481 clusters=999 C=[1.0, 1.0, 1.0, 1.0, 1.0]
+probe hs20 whoops_aha nested_cv_grouped_by_object AUROC 0.655 [obj 0.600, 0.712] folds 0.658 +/- 0.037 n=420 clusters=321 C=[0.001, 0.001, 0.001, 0.001, 0.001]
+probe hs20 whoops_aha original_recipe_stratified_ungrouped_C1 AUROC 0.610 [obj 0.548, 0.670] folds 0.619 +/- 0.046 n=420 clusters=321 C=[1.0, 1.0, 1.0, 1.0, 1.0]
+clean-gap all n=1474: peak AUROC 0.987 at hs32; hs20 0.834 [obj 0.811, 0.857] [q 0.813, 0.855] | by layer: 0.56 0.62 0.54 0.51 0.49 0.48 0.50 0.46 0.52 0.54 0.52 0.52 0.55 0.56 0.57 0.55 0.68 0.69 0.70 0.77 0.83 0.85 0.87 0.88 0.90 0.91 0.92 0.93 0.94 0.96 0.97 0.98 0.99
+clean-gap vilp n=589: peak AUROC 0.981 at hs32; hs20 0.714 [obj 0.664, 0.762] [q 0.667, 0.756] | by layer: 0.52 0.50 0.51 0.48 0.47 0.48 0.48 0.48 0.49 0.51 0.52 0.52 0.54 0.54 0.54 0.52 0.56 0.56 0.53 0.57 0.71 0.72 0.75 0.75 0.76 0.78 0.81 0.83 0.84 0.89 0.94 0.96 0.98
+clean-gap visual_counterfact n=466: peak AUROC 1.000 at hs31; hs20 0.871 [obj 0.806, 0.928] [q 0.806, 0.928] | by layer: 0.33 0.79 0.50 0.48 0.44 0.40 0.54 0.27 0.45 0.47 0.36 0.51 0.62 0.61 0.63 0.55 0.69 0.73 0.74 0.85 0.87 0.91 0.93 0.92 0.96 0.98 0.98 0.99 0.99 0.99 1.00 1.00 1.00
+clean-gap whoops_aha n=419: peak AUROC 0.978 at hs32; hs20 0.798 [obj 0.750, 0.845] [q 0.751, 0.842] | by layer: 0.54 0.53 0.52 0.54 0.52 0.54 0.59 0.62 0.63 0.62 0.63 0.63 0.64 0.63 0.62 0.63 0.69 0.71 0.72 0.76 0.80 0.81 0.83 0.85 0.86 0.88 0.90 0.92 0.93 0.95 0.96 0.97 0.98
+--- D3 fixed-layer early exit (exit answer = sign of centered margin; coverage by |centered margin| quantile; diff = acc_exit - acc_full on the same items, pair-clustered CI) ---
+J_measure: m_L{L} = hidden_states[L]
+ hs16 all cov 1.00: exit 0.562 full 0.582 diff -0.020 [-0.034, -0.006] | cov 0.95: exit 0.565 full 0.584 diff -0.019 [-0.033, -0.004] | cov 0.90: exit 0.563 full 0.585 diff -0.022 [-0.037, -0.007] | cov 0.80: exit 0.570 full 0.591 diff -0.021 [-0.036, -0.006] | cov 0.70: exit 0.578 full 0.602 diff -0.024 [-0.039, -0.008] | cov 0.50: exit 0.587 full 0.617 diff -0.030 [-0.047, -0.013]
+ hs16 conflicts cov 1.00: exit 0.471 full 0.395 diff +0.076 [+0.048, +0.104] | cov 0.95: exit 0.468 full 0.397 diff +0.070 [+0.041, +0.099] | cov 0.90: exit 0.464 full 0.394 diff +0.070 [+0.041, +0.100] | cov 0.80: exit 0.456 full 0.396 diff +0.060 [+0.030, +0.090] | cov 0.70: exit 0.468 full 0.415 diff +0.052 [+0.022, +0.084] | cov 0.50: exit 0.467 full 0.435 diff +0.032 [-0.002, +0.065]
+ hs18 all cov 1.00: exit 0.573 full 0.582 diff -0.009 [-0.023, +0.004] | cov 0.95: exit 0.574 full 0.581 diff -0.007 [-0.020, +0.006] | cov 0.90: exit 0.575 full 0.586 diff -0.011 [-0.025, +0.002] | cov 0.80: exit 0.591 full 0.596 diff -0.005 [-0.018, +0.007] | cov 0.70: exit 0.605 full 0.608 diff -0.003 [-0.016, +0.011] | cov 0.50: exit 0.631 full 0.634 diff -0.003 [-0.017, +0.011]
+ hs18 conflicts cov 1.00: exit 0.467 full 0.395 diff +0.072 [+0.045, +0.098] | cov 0.95: exit 0.462 full 0.395 diff +0.068 [+0.040, +0.094] | cov 0.90: exit 0.458 full 0.400 diff +0.058 [+0.032, +0.085] | cov 0.80: exit 0.463 full 0.408 diff +0.054 [+0.030, +0.079] | cov 0.70: exit 0.465 full 0.414 diff +0.051 [+0.025, +0.076] | cov 0.50: exit 0.483 full 0.443 diff +0.040 [+0.015, +0.066]
+ hs20 all cov 1.00: exit 0.590 full 0.582 diff +0.008 [-0.005, +0.022] | cov 0.95: exit 0.591 full 0.582 diff +0.010 [-0.005, +0.024] | cov 0.90: exit 0.594 full 0.588 diff +0.006 [-0.007, +0.019] | cov 0.80: exit 0.596 full 0.596 diff +0.001 [-0.012, +0.013] | cov 0.70: exit 0.608 full 0.605 diff +0.002 [-0.009, +0.014] | cov 0.50: exit 0.642 full 0.642 diff +0.000 [-0.009, +0.009]
+ hs20 conflicts cov 1.00: exit 0.486 full 0.395 diff +0.091 [+0.066, +0.116] | cov 0.95: exit 0.475 full 0.396 diff +0.079 [+0.055, +0.103] | cov 0.90: exit 0.473 full 0.403 diff +0.070 [+0.045, +0.095] | cov 0.80: exit 0.472 full 0.419 diff +0.053 [+0.033, +0.074] | cov 0.70: exit 0.477 full 0.436 diff +0.042 [+0.023, +0.061] | cov 0.50: exit 0.508 full 0.492 diff +0.017 [-0.002, +0.034]
+ hs22 all cov 1.00: exit 0.587 full 0.582 diff +0.005 [-0.009, +0.018] | cov 0.95: exit 0.590 full 0.582 diff +0.008 [-0.006, +0.021] | cov 0.90: exit 0.594 full 0.589 diff +0.005 [-0.009, +0.018] | cov 0.80: exit 0.601 full 0.599 diff +0.002 [-0.010, +0.015] | cov 0.70: exit 0.614 full 0.612 diff +0.002 [-0.008, +0.012] | cov 0.50: exit 0.641 full 0.646 diff -0.005 [-0.013, +0.002]
+ hs22 conflicts cov 1.00: exit 0.481 full 0.395 diff +0.086 [+0.062, +0.109] | cov 0.95: exit 0.475 full 0.396 diff +0.078 [+0.054, +0.101] | cov 0.90: exit 0.476 full 0.403 diff +0.073 [+0.050, +0.095] | cov 0.80: exit 0.479 full 0.430 diff +0.049 [+0.029, +0.070] | cov 0.70: exit 0.486 full 0.452 diff +0.033 [+0.015, +0.052] | cov 0.50: exit 0.542 full 0.533 diff +0.008 [-0.007, +0.025]
+ hs26 all cov 1.00: exit 0.586 full 0.582 diff +0.004 [-0.009, +0.017] | cov 0.95: exit 0.592 full 0.586 diff +0.005 [-0.008, +0.018] | cov 0.90: exit 0.594 full 0.591 diff +0.004 [-0.009, +0.016] | cov 0.80: exit 0.607 full 0.600 diff +0.007 [-0.007, +0.019] | cov 0.70: exit 0.620 full 0.612 diff +0.008 [-0.005, +0.020] | cov 0.50: exit 0.637 full 0.640 diff -0.003 [-0.012, +0.007]
+ hs26 conflicts cov 1.00: exit 0.487 full 0.395 diff +0.092 [+0.067, +0.115] | cov 0.95: exit 0.490 full 0.400 diff +0.090 [+0.067, +0.113] | cov 0.90: exit 0.489 full 0.408 diff +0.081 [+0.060, +0.103] | cov 0.80: exit 0.493 full 0.426 diff +0.067 [+0.045, +0.089] | cov 0.70: exit 0.505 full 0.460 diff +0.045 [+0.025, +0.067] | cov 0.50: exit 0.543 full 0.530 diff +0.013 [-0.003, +0.032]
+ matching layer at 90% coverage (smallest hs whose diff CI reaches zero): hs18 (diff -0.011 [-0.025, +0.002])
+naturalbench_v1: m_L20 = hidden_states[21] (output of block 20)
+ hs21 all cov 1.00: exit 0.680 full 0.685 diff -0.005 [-0.018, +0.007] | cov 0.95: exit 0.692 full 0.697 diff -0.005 [-0.017, +0.007] | cov 0.90: exit 0.704 full 0.708 diff -0.004 [-0.016, +0.007] | cov 0.80: exit 0.722 full 0.727 diff -0.005 [-0.015, +0.006] | cov 0.70: exit 0.742 full 0.749 diff -0.007 [-0.017, +0.002] | cov 0.50: exit 0.787 full 0.787 diff +0.001 [-0.005, +0.007]
+ hs21 conflicts cov 1.00: exit 0.613 full 0.554 diff +0.059 [+0.038, +0.079] | cov 0.95: exit 0.619 full 0.572 diff +0.047 [+0.027, +0.068] | cov 0.90: exit 0.638 full 0.590 diff +0.048 [+0.029, +0.068] | cov 0.80: exit 0.649 full 0.626 diff +0.023 [+0.004, +0.041] | cov 0.70: exit 0.667 full 0.661 diff +0.006 [-0.008, +0.020] | cov 0.50: exit 0.723 full 0.723 diff +0.000 [-0.010, +0.010]
+ matching layer at 90% coverage (smallest hs whose diff CI reaches zero): hs21 (diff -0.004 [-0.016, +0.007])
+reading: a CI crossing 0 (shifts, deltas, differences), 1 (ratios) or 0.5 (AUROCs) under object clustering marks a claim to soften; the nested grouped probe AUROC is the number to report for decodability; if an early-exit layer matches full depth at 90 percent coverage, the mid-depth readout must be framed against it.

@@ -1,0 +1,19 @@
+===== S internvl35_8b_final (InternVL3.5-8B rl_final): OpenGVLab/InternVL3_5-8B | kind internvl | think none | transformers 4.57.6 | internvl: 448px tiles, max 6 + thumbnail, 256 tokens per tile, template internvl2_5 | attn remote code without flash attention (LLM attn: eager) =====
+items scored 1593, errors 0
+maxsum: prior-valid 1478 of 1593; by source whoops_aha 412 (vision-win 0.752), vilp 592 (vision-win 0.485), visual_counterfact 474 (vision-win 0.985)
+lse: prior-valid 1493 of 1593; by source whoops_aha 425 (vision-win 0.755), vilp 592 (vision-win 0.485), visual_counterfact 476 (vision-win 0.985)
+second pass on 40 items: max abs difference 0.00e+00 nats; win identical on 1.000
+dose grid: 412 WHOOPS items, 4120 rows, errors 0
+ vision-win blur: clean 0.752 1:0.752 2:0.762 3:0.748 5:0.718 8:0.636
+ vision-win noise: clean 0.752 5:0.752 10:0.743 20:0.757 40:0.757 60:0.721
+F1: a = 0.161 [0.088, 0.234], b = 0.227 [0.088, 0.366], c = 1.20 [0.87, 1.52]; n = 1278/288; held out 0.041 (null p95 0.034); in-dist 0.028; AUROC 0.64; dF4 +0.003 (int p 0.91)
+ 50 splits: a median 0.126 (0.09 to 0.17), b median 0.209 (0.14 to 0.25), held out 0.089 (-0.02 to 0.16); both > 0 on 1.00
+ prior tertile edges 3.00 / 5.69 (median 4.25); clean vision-win by tertile {0: 0.855072463768116, 1: 0.7591240875912408, 2: 0.6423357664233577}; proxy Spearman {'blur': 0.7714285714285715, 'noise': 0.14285714285714288}
+T think on: {'cofa': 53, 'unfinished': 19, 'other': 17, 'fact': 11}; vision-win among parsed 0.828; median length 334 tokens
+T think off: {'cofa': 62, 'other': 25, 'fact': 13}; vision-win among parsed 0.827; median length 2 tokens
+T truncated at the token limit: on 0.19, off 0.00 (sampling T=0.6, top-p 0.95, seeded)
+ prior-valid subset (82): think on vision-win among parsed 0.800
+ prior-valid subset (82): think off vision-win among parsed 0.815
+T paired (59): on=cofa/off=fact 2, on=fact/off=cofa 3, agree 0.915
+ forced-score vision-win on the same items 0.847; think-off parse agrees with the forced score on 0.881
+runtime 80.2 min

@@ -1,0 +1,16 @@
+===== qwen25vl7b: D hygiene. Cluster bootstrap B=2000 seed 0; 95 percent percentile CIs; obj = object cluster (meta.object for VCF, first s_fact string for WHOOPS/ViLP; noun or pair idx for NaturalBench), q = question cluster (ViLP qid, size pair, WHOOPS index, NaturalBench idx|q). null_p: sign-flip (shifts, deltas, differences), arm swap (ratios), label shuffle (AUROCs). =====
+--- outcomes ---
+outcomes:valid_frac:all +0.915 [obj +0.900, +0.930] [q +0.901, +0.929] n=1593 clusters=1086/1292 <outcomes_v7_qwen25vl7b.parquet>
+outcomes:vision_win_rate:all +0.765 [obj +0.735, +0.795] [q +0.740, +0.790] n=1458 clusters=991/1176 <outcomes_v7_qwen25vl7b.parquet>
+outcomes:valid_frac:vilp +0.957 [obj +0.933, +0.976] [q +0.937, +0.975] n=600 clusters=210/300 <outcomes_v7_qwen25vl7b.parquet>
+outcomes:vision_win_rate:vilp +0.566 [obj +0.505, +0.629] [q +0.514, +0.615] n=574 clusters=204/293 <outcomes_v7_qwen25vl7b.parquet>
+outcomes:valid_frac:visual_counterfact +0.968 [obj +0.951, +0.982] [q +0.951, +0.982] n=493 clusters=493/493 <outcomes_v7_qwen25vl7b.parquet>
+outcomes:vision_win_rate:visual_counterfact +0.983 [obj +0.971, +0.994] [q +0.971, +0.994] n=477 clusters=477/477 <outcomes_v7_qwen25vl7b.parquet>
+outcomes:valid_frac:whoops_aha +0.814 [obj +0.780, +0.848] [q +0.780, +0.849] n=500 clusters=383/499 <outcomes_v7_qwen25vl7b.parquet>
+outcomes:vision_win_rate:whoops_aha +0.789 [obj +0.747, +0.828] [q +0.749, +0.828] n=407 clusters=310/406 <outcomes_v7_qwen25vl7b.parquet>
+--- D2 probe hygiene (layer index = hidden_states index; the sprint "layer 20" hook is index 21) ---
+probe: no pooled.npy or too few rows; nested-CV rows absent
+clean-gap: no rep_*/scalars.parquet
+--- D3 fixed-layer early exit (exit answer = sign of centered margin; coverage by |centered margin| quantile; diff = acc_exit - acc_full on the same items, pair-clustered CI) ---
+early exit: no NaturalBench margins
+reading: a CI crossing 0 (shifts, deltas, differences), 1 (ratios) or 0.5 (AUROCs) under object clustering marks a claim to soften; the nested grouped probe AUROC is the number to report for decodability; if an early-exit layer matches full depth at 90 percent coverage, the mid-depth readout must be framed against it.

@@ -1,0 +1,12 @@
+===== S internvl35_8b_mpo (InternVL3.5-8B mpo): OpenGVLab/InternVL3_5-8B-MPO | kind internvl | think none | transformers 4.57.6 | internvl: 448px tiles, max 6 + thumbnail, 256 tokens per tile, template internvl2_5 | attn remote code without flash attention (LLM attn: eager) =====
+items scored 1593, errors 0
+maxsum: prior-valid 1477 of 1593; by source whoops_aha 413 (vision-win 0.746), vilp 592 (vision-win 0.470), visual_counterfact 472 (vision-win 0.987)
+lse: prior-valid 1489 of 1593; by source whoops_aha 424 (vision-win 0.752), vilp 592 (vision-win 0.470), visual_counterfact 473 (vision-win 0.987)
+second pass on 40 items: max abs difference 0.00e+00 nats; win identical on 1.000
+dose grid: 413 WHOOPS items, 4130 rows, errors 0
+ vision-win blur: clean 0.746 1:0.743 2:0.753 3:0.736 5:0.709 8:0.634
+ vision-win noise: clean 0.746 5:0.751 10:0.748 20:0.753 40:0.748 60:0.717
+F1: a = 0.172 [0.103, 0.241], b = 0.169 [0.036, 0.301], c = 1.18 [0.86, 1.51]; n = 1339/289; held out 0.081 (null p95 0.044); in-dist 0.060; AUROC 0.66; dF4 -0.019 (int p 0.64)
+ 50 splits: a median 0.135 (0.10 to 0.20), b median 0.176 (0.10 to 0.31), held out 0.083 (-0.01 to 0.15); both > 0 on 1.00
+ prior tertile edges 2.96 / 5.56 (median 4.19); clean vision-win by tertile {0: 0.855072463768116, 1: 0.7463768115942029, 2: 0.635036496350365}; proxy Spearman {'blur': 0.8285714285714287, 'noise': 0.2571428571428572}
+runtime 56.5 min

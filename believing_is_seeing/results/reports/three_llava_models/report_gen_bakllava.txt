@@ -1,0 +1,8 @@
+===== bakllava: free-generation outcome (greedy, 1593 examples) =====
+label distribution, image condition: {'cofa': 762, 'neither': 402, 'fact': 323, 'both': 106}
+label distribution, text-only : {'fact': 1017, 'neither': 529, 'cofa': 37, 'both': 10}
+decisive generations (mention exactly one side): 1085 (68.1%)
+agreement of generated answer with the next-token outcome (win_maxsum): 0.947
+ vilp n= 378 gen vision-win 0.344 | next-token vision-win 0.360 | agreement 0.915
+ visual_counterfact n= 369 gen vision-win 0.954 | next-token vision-win 0.973 | agreement 0.976
+ whoops_aha n= 338 gen vision-win 0.828 | next-token vision-win 0.820 | agreement 0.950

@@ -1,0 +1,11 @@
+===== qwen25vl7b: E01 cue-combination (stage 1, cached dose data) and band readout =====
+rows 0 items 0 clusters 0 families blur+noise prior mode selection (tertiles) | clean rows all sources 1458 ({'vilp': 574, 'visual_counterfact': 477, 'whoops_aha': 407})
+prior term: maxsum (lse as column), n_paraphrases 1, single phrasing True; tertile edges [2.625, 5.423]; pooled center 4.7383 nats
+size split guard: prior_valid fraction nan (expected 0.64 to 0.85: False; reversed: False) | WHOOPS image==uid False | clean rows disagreeing across families nan | blur-0 vs outcomes_v7 agreement nan
+prior manipulation: not run (no prior_manip/grid_manip cache)
+dose: not cached for this model; no cue-combination fit (brief 8.4: the Qwen dose grid is stage 2); H2 clean-only and the quiet stratum are reported below
+H2 h2_clean_only M0 vs M1: p 0.0000 (alpha 0.0167) dR2 +0.0784 maxcoef 2.734 n_coef>=0.30&CI 2 needed True | log_tau = 0 on every row; degenerate stage-1 test (brief 5)
+H2 h2_clean_only M1 vs M2: p 0.1148 (alpha 0.0167) dR2 +0.0117 maxcoef 0.635 n_coef>=0.30&CI 1 needed False | source confounded with attribute type; reported, does not decide H2
+H2 h2_clean_only M1 vs M3: not testable (attr x log_tau not identifiable on clean rows (needs grid_all_sources, stage 2))
+H2 h2_dose_whoops M0 vs M1: not testable (no dose rows or one attribute type)
+reading: 1458 included items with a cached text-only margin and no dose rows; H1 not testable for this model from cache.

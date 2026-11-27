@@ -1,0 +1,12 @@
+===== llava15: injected concept direction at NATURAL component norms (in-subspace norm fraction 0.26; random-256 0.25) =====
+ full_a0.5 n=416 gap shift +2.248 [+2.093, +2.409]
+ full_a1.0 n=416 gap shift +2.842 [+2.594, +3.086]
+ in_natural_a0.5 n=416 gap shift +0.602 [+0.556, +0.651]
+ in_natural_a1.0 n=416 gap shift +1.130 [+1.041, +1.222]
+ out_natural_a0.5 n=416 gap shift +1.780 [+1.645, +1.917]
+ out_natural_a1.0 n=416 gap shift +2.431 [+2.204, +2.646]
+ rand_in_natural_a0.5 n=416 gap shift +0.165 [+0.152, +0.180]
+ rand_in_natural_a1.0 n=416 gap shift +0.314 [+0.287, +0.342]
+ rand_out_natural_a0.5 n=416 gap shift +2.122 [+1.972, +2.275]
+ rand_out_natural_a1.0 n=416 gap shift +2.799 [+2.559, +3.037]
+reading: if in_natural carries most of full and out_natural little, the effect lives in the subspace; if out_natural at its natural norm still carries a large share, the encoding is redundant. rand_* is the same split against a random subspace.

@@ -1,0 +1,1 @@
+===== nextm7b: in-range check for concept injection (alpha 0.5): natural concept-projection spread mean +0.15 sd 0.62; injected values mean +0.51, i.e. +0.59 sd above the natural mean; share of injected values beyond the natural 99th percentile 0.08 =====

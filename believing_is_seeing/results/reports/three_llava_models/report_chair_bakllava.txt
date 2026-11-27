@@ -1,0 +1,8 @@
+===== bakllava: CHAIR captioning (val2014 subset, greedy, 64 tokens) with H_cofa uniform-image steering =====
+arm n CHAIR_s CHAIR_i recall len
+base 500 0.418 0.294 0.467 51.6
+pai_all_r0.25 500 0.420 0.287 0.461 51.8
+pai_all_r0.5 500 0.430 0.291 0.459 51.9
+pai_last_r0.25 500 0.416 0.284 0.462 51.8
+pai_last_r0.5 500 0.434 0.292 0.456 51.9
+reference: BRACS reports CHAIR_s -9.4 on LLaVA-1.5 (their protocol); PAI reports CHAIR reductions on LLaVA-1.5. Lower CHAIR with retained recall and length is the target; length collapse is not.

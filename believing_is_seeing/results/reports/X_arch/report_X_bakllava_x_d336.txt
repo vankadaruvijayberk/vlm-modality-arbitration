@@ -1,0 +1,16 @@
+===== X bakllava_x (BakLLaVA-7B): llava-hf/bakLlava-v1-hf | token concatenation, CLIP ViT-L + MLP projector (calibration against the paper) | transformers 4.57.6 | llava (llava), 32 decoder layers | attn eager | torch.float16 | dose grid applied at 336 x 336 px (model input) =====
+items scored 500, errors 0
+maxsum: prior-valid 421 of 500; by source whoops_aha 421 (vision-win 0.743)
+lse: prior-valid 427 of 500; by source whoops_aha 427 (vision-win 0.735)
+answer tokenization: {'in_context': np.int64(500)}; same first content token for fact and counterfactual on 2 items; a whitespace piece skipped on 2 items
+second pass on 40 items: max abs difference 0.00e+00 nats; win identical on 1.000
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=420): at relative depth 0.250: 0.63, 0.500: 0.69, 0.625: 0.80, 0.750: 0.86, 1.000: 0.98; max 0.98, within 0.02 of max from depth 0.94
+ text_control (n=498): at relative depth 0.250: 0.69, 0.500: 0.72, 0.625: 0.80, 0.750: 0.87, 1.000: 0.93; max 0.93, within 0.02 of max from depth 0.88
+dose grid: 421 WHOOPS items, 4210 rows, errors 0
+ vision-win blur: clean 0.743 1:0.727 2:0.691 3:0.679 5:0.537 8:0.344
+ vision-win noise: clean 0.743 5:0.741 10:0.732 20:0.713 40:0.670 60:0.653
+F1: a = 0.315 [0.237, 0.393], b = 0.150 [0.043, 0.257], c = 1.23 [0.88, 1.58]; n = 1215/295; held out 0.107 (null p95 0.044); in-dist 0.087; AUROC 0.70; dF4 -0.101 (int p 0.22)
+ 50 splits: a median 0.312 (0.27 to 0.36), b median 0.160 (0.11 to 0.22), held out 0.090 (-0.10 to 0.19); both > 0 on 1.00
+ prior tertile edges 3.98 / 6.89 (median 5.35); clean vision-win by tertile {0: 0.7943262411347518, 1: 0.7857142857142857, 2: 0.65}; proxy Spearman {'blur': 1.0, 'noise': 1.0}
+runtime 41.0 min

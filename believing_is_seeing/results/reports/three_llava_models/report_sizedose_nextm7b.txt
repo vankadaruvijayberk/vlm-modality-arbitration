@@ -1,0 +1,8 @@
+===== nextm7b: causal object-size dose response (recomposited object; scale 1.0 = recomposite at original size = artifact control) =====
+ scale n d_gap vs orig p vision-win
+ 0.50 364 -1.082 0.0000 0.734
+ 0.75 364 -0.551 0.0000 0.758
+ 1.00 364 -0.007 0.2106 0.780
+ 1.25 364 -0.189 0.0002 0.766
+ 1.50 364 -0.338 0.0000 0.758
+reading: monotone increase of the gap with scale, after subtracting the scale-1.0 artifact control, is the causal version of the object-size predictor.

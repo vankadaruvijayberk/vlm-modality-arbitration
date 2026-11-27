@@ -1,0 +1,296 @@
+===== x:bakllava_x: 421 items, 4631 rows, clean vision-win 0.743 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.000, +0.001] rule minus this: +0.046, rule better on 0.80 of splits
+ dose only +0.001 [-0.001, +0.002] rule minus this: +0.045, rule better on 0.80 of splits
+ prior only +0.046 [-0.032, +0.074] rule minus this: +0.001, rule better on 0.90 of splits
+ dose + prior (the rule) +0.046 [-0.032, +0.075]
+ rule + interaction +0.046 [-0.032, +0.075] rule minus this: +0.000, rule better on 0.82 of splits
+ prior + linear level +0.046 [-0.032, +0.075] rule minus this: -0.000, rule better on 0.20 of splits
+ prior + log level +0.046 [-0.032, +0.075] rule minus this: +0.000, rule better on 0.96 of splits
+ prior + one term per level +0.047 [-0.032, +0.075] rule minus this: -0.000, rule better on 0.22 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.000 [-0.003, +0.001] rule minus this: +0.063, rule better on 0.78 of splits
+ dose only +0.001 [-0.001, +0.003] rule minus this: +0.062, rule better on 0.76 of splits
+ prior only +0.062 [-0.040, +0.110] rule minus this: +0.000, rule better on 0.50 of splits
+ dose + prior (the rule) +0.063 [-0.047, +0.113]
+ rule + interaction +0.008 [-0.252, +0.120] rule minus this: +0.074, rule better on 0.86 of splits
+ prior + linear level +0.063 [-0.046, +0.113] rule minus this: -0.000, rule better on 0.42 of splits
+ prior + log level +0.063 [-0.047, +0.113] rule minus this: +0.000, rule better on 0.60 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4631 rows): slope on the text score 0.71 [0.45, 0.97] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.15 [0.11, 0.19]; R2 0.174 (text only 0.173, dose only 0.001); residual SD 6.00; text-by-dose interaction -0.008 (p 0.145)
+ clean image: shift (image score minus text score) mean +9.26, SD 6.13, correlation of the shift with the text score -0.19 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.04, b 0.21
+ all rows, in sample: null AIC 5456.7 BIC 5469.6 (k=2); dose AIC 5453.2 BIC 5472.6 (k=3); prior AIC 5233.1 BIC 5252.4 (k=3); both AIC 5229.3 BIC 5255.1 (k=4); int AIC 5231.3 BIC 5263.5 (k=5); lin AIC 5229.2 BIC 5255.0 (k=4); loglev AIC 5230.3 BIC 5256.1 (k=4); free AIC 5241.7 BIC 5319.0 (k=12)
+===== x:bakllava_x_d336: 421 items, 4631 rows, clean vision-win 0.743 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.006 [+0.001, +0.008] rule minus this: +0.067, rule better on 0.94 of splits
+ dose only +0.031 [+0.017, +0.042] rule minus this: +0.047, rule better on 0.84 of splits
+ prior only +0.047 [-0.009, +0.074] rule minus this: +0.027, rule better on 1.00 of splits
+ dose + prior (the rule) +0.073 [+0.009, +0.103]
+ rule + interaction +0.073 [+0.007, +0.103] rule minus this: +0.000, rule better on 0.94 of splits
+ prior + linear level +0.076 [+0.012, +0.105] rule minus this: -0.002, rule better on 0.02 of splits
+ prior + log level +0.070 [+0.005, +0.098] rule minus this: +0.005, rule better on 1.00 of splits
+ prior + one term per level +0.082 [+0.021, +0.116] rule minus this: -0.011, rule better on 0.04 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family +0.004 [-0.003, +0.012] rule minus this: +0.088, rule better on 0.90 of splits
+ dose only +0.030 [+0.017, +0.045] rule minus this: +0.066, rule better on 0.80 of splits
+ prior only +0.066 [-0.018, +0.112] rule minus this: +0.024, rule better on 0.94 of splits
+ dose + prior (the rule) +0.090 [-0.015, +0.144]
+ rule + interaction +0.049 [-0.163, +0.131] rule minus this: +0.053, rule better on 0.88 of splits
+ prior + linear level +0.092 [-0.008, +0.144] rule minus this: -0.003, rule better on 0.16 of splits
+ prior + log level +0.087 [-0.020, +0.139] rule minus this: +0.005, rule better on 1.00 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4631 rows): slope on the text score 0.76 [0.52, 1.00] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.90 [0.81, 0.99]; R2 0.227 (text only 0.185, dose only 0.042); residual SD 5.99; text-by-dose interaction -0.038 (p 0.008)
+ clean image: shift (image score minus text score) mean +9.26, SD 6.13, correlation of the shift with the text score -0.19 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.27, b 0.23
+ all rows, in sample: null AIC 5923.8 BIC 5936.7 (k=2); dose AIC 5771.1 BIC 5790.5 (k=3); prior AIC 5678.0 BIC 5697.3 (k=3); both AIC 5516.3 BIC 5542.1 (k=4); int AIC 5518.3 BIC 5550.5 (k=5); lin AIC 5504.7 BIC 5530.5 (k=4); loglev AIC 5544.3 BIC 5570.1 (k=4); free AIC 5462.8 BIC 5540.0 (k=12)
+===== x:emu3chat: 407 items, 4477 rows, clean vision-win 0.641 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.001 [-0.000, +0.001] rule minus this: +0.084, rule better on 1.00 of splits
+ dose only +0.004 [+0.001, +0.006] rule minus this: +0.081, rule better on 1.00 of splits
+ prior only +0.081 [+0.027, +0.111] rule minus this: +0.004, rule better on 0.96 of splits
+ dose + prior (the rule) +0.084 [+0.032, +0.114]
+ rule + interaction +0.084 [+0.032, +0.114] rule minus this: +0.000, rule better on 0.82 of splits
+ prior + linear level +0.085 [+0.032, +0.114] rule minus this: -0.000, rule better on 0.06 of splits
+ prior + log level +0.083 [+0.031, +0.113] rule minus this: +0.001, rule better on 1.00 of splits
+ prior + one term per level +0.085 [+0.033, +0.115] rule minus this: -0.001, rule better on 0.08 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.002 [-0.005, +0.001] rule minus this: +0.118, rule better on 1.00 of splits
+ dose only +0.002 [-0.004, +0.007] rule minus this: +0.115, rule better on 1.00 of splits
+ prior only +0.113 [+0.050, +0.156] rule minus this: +0.001, rule better on 0.64 of splits
+ dose + prior (the rule) +0.116 [+0.051, +0.161]
+ rule + interaction +0.077 [-0.010, +0.156] rule minus this: +0.012, rule better on 0.88 of splits
+ prior + linear level +0.117 [+0.052, +0.160] rule minus this: -0.000, rule better on 0.32 of splits
+ prior + log level +0.116 [+0.050, +0.161] rule minus this: +0.000, rule better on 0.78 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4477 rows): slope on the text score 0.88 [0.66, 1.10] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.31 [0.26, 0.37]; R2 0.295 (text only 0.290, dose only 0.006); residual SD 5.37; text-by-dose interaction -0.010 (p 0.171)
+ clean image: shift (image score minus text score) mean +7.28, SD 5.41, correlation of the shift with the text score -0.09 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.11, b 0.30
+ all rows, in sample: null AIC 5958.2 BIC 5971.0 (k=2); dose AIC 5940.5 BIC 5959.8 (k=3); prior AIC 5511.1 BIC 5530.3 (k=3); both AIC 5491.3 BIC 5517.0 (k=4); int AIC 5493.3 BIC 5525.3 (k=5); lin AIC 5489.2 BIC 5514.8 (k=4); loglev AIC 5495.3 BIC 5520.9 (k=4); free AIC 5499.2 BIC 5576.1 (k=12)
+===== x:fuyu8b: 391 items, 4301 rows, clean vision-win 0.675 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.001, +0.000] rule minus this: +0.082, rule better on 0.98 of splits
+ dose only +0.013 [+0.005, +0.020] rule minus this: +0.068, rule better on 0.98 of splits
+ prior only +0.067 [+0.010, +0.109] rule minus this: +0.014, rule better on 1.00 of splits
+ dose + prior (the rule) +0.082 [+0.025, +0.120]
+ rule + interaction +0.082 [+0.024, +0.120] rule minus this: -0.000, rule better on 0.36 of splits
+ prior + linear level +0.084 [+0.027, +0.122] rule minus this: -0.002, rule better on 0.00 of splits
+ prior + log level +0.080 [+0.022, +0.118] rule minus this: +0.002, rule better on 1.00 of splits
+ prior + one term per level +0.085 [+0.030, +0.123] rule minus this: -0.004, rule better on 0.00 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.001 [-0.005, +0.001] rule minus this: +0.110, rule better on 0.94 of splits
+ dose only +0.015 [+0.009, +0.022] rule minus this: +0.095, rule better on 0.92 of splits
+ prior only +0.100 [+0.006, +0.181] rule minus this: +0.011, rule better on 0.86 of splits
+ dose + prior (the rule) +0.109 [-0.001, +0.200]
+ rule + interaction +0.098 [-0.013, +0.192] rule minus this: +0.007, rule better on 0.70 of splits
+ prior + linear level +0.112 [+0.003, +0.200] rule minus this: -0.002, rule better on 0.22 of splits
+ prior + log level +0.108 [-0.002, +0.199] rule minus this: +0.002, rule better on 0.98 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4301 rows): slope on the text score 0.64 [0.43, 0.84] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.49 [0.42, 0.56]; R2 0.267 (text only 0.247, dose only 0.020); residual SD 4.27; text-by-dose interaction -0.001 (p 0.957)
+ clean image: shift (image score minus text score) mean +6.78, SD 4.52, correlation of the shift with the text score -0.30 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.21, b 0.27
+ all rows, in sample: null AIC 5705.7 BIC 5718.4 (k=2); dose AIC 5632.2 BIC 5651.3 (k=3); prior AIC 5332.1 BIC 5351.2 (k=3); both AIC 5251.4 BIC 5276.9 (k=4); int AIC 5252.2 BIC 5284.0 (k=5); lin AIC 5239.2 BIC 5264.7 (k=4); loglev AIC 5262.8 BIC 5288.3 (k=4); free AIC 5245.4 BIC 5321.8 (k=12)
+===== x:gemma3_12b: 423 items, 4653 rows, clean vision-win 0.806 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family -0.000 [-0.001, -0.000] rule minus this: +0.029, rule better on 0.90 of splits
+ dose only +0.004 [-0.000, +0.009] rule minus this: +0.025, rule better on 0.88 of splits
+ prior only +0.024 [-0.014, +0.046] rule minus this: +0.004, rule better on 0.94 of splits
+ dose + prior (the rule) +0.029 [-0.011, +0.050]
+ rule + interaction +0.029 [-0.011, +0.049] rule minus this: +0.000, rule better on 0.62 of splits
+ prior + linear level +0.030 [-0.011, +0.050] rule minus this: -0.001, rule better on 0.06 of splits
+ prior + log level +0.029 [-0.012, +0.049] rule minus this: +0.001, rule better on 0.98 of splits
+ prior + one term per level +0.030 [-0.011, +0.051] rule minus this: -0.001, rule better on 0.14 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.000 [-0.002, +0.001] rule minus this: +0.018, rule better on 0.66 of splits
+ dose only -0.001 [-0.012, +0.009] rule minus this: +0.017, rule better on 0.66 of splits
+ prior only +0.027 [-0.050, +0.065] rule minus this: -0.009, rule better on 0.10 of splits
+ dose + prior (the rule) +0.018 [-0.081, +0.067]
+ rule + interaction -0.354 [-0.758, -0.081] rule minus this: +0.394, rule better on 1.00 of splits
+ prior + linear level +0.021 [-0.076, +0.067] rule minus this: -0.002, rule better on 0.10 of splits
+ prior + log level +0.017 [-0.082, +0.067] rule minus this: +0.001, rule better on 0.88 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4653 rows): slope on the text score 0.65 [0.45, 0.86] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.53 [0.43, 0.64]; R2 0.100 (text only 0.092, dose only 0.008); residual SD 8.08; text-by-dose interaction +0.001 (p 0.945)
+ clean image: shift (image score minus text score) mean +12.74, SD 7.95, correlation of the shift with the text score -0.17 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.12, b 0.15
+ all rows, in sample: null AIC 4963.3 BIC 4976.2 (k=2); dose AIC 4934.8 BIC 4954.2 (k=3); prior AIC 4856.1 BIC 4875.4 (k=3); both AIC 4826.8 BIC 4852.5 (k=4); int AIC 4828.6 BIC 4860.8 (k=5); lin AIC 4822.2 BIC 4848.0 (k=4); loglev AIC 4831.8 BIC 4857.6 (k=4); free AIC 4832.4 BIC 4909.8 (k=12)
+===== x:idefics2_8b: 418 items, 4598 rows, clean vision-win 0.816 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.001, +0.001] rule minus this: +0.059, rule better on 0.94 of splits
+ dose only +0.007 [+0.001, +0.014] rule minus this: +0.052, rule better on 0.90 of splits
+ prior only +0.052 [-0.017, +0.096] rule minus this: +0.008, rule better on 0.98 of splits
+ dose + prior (the rule) +0.059 [-0.008, +0.101]
+ rule + interaction +0.058 [-0.008, +0.101] rule minus this: +0.000, rule better on 0.92 of splits
+ prior + linear level +0.060 [-0.006, +0.102] rule minus this: -0.001, rule better on 0.02 of splits
+ prior + log level +0.058 [-0.009, +0.100] rule minus this: +0.001, rule better on 0.98 of splits
+ prior + one term per level +0.060 [-0.005, +0.104] rule minus this: -0.001, rule better on 0.12 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.000 [-0.002, +0.002] rule minus this: +0.082, rule better on 0.92 of splits
+ dose only +0.011 [+0.004, +0.018] rule minus this: +0.069, rule better on 0.90 of splits
+ prior only +0.067 [-0.007, +0.132] rule minus this: +0.013, rule better on 0.90 of splits
+ dose + prior (the rule) +0.082 [-0.006, +0.151]
+ rule + interaction +0.038 [-0.344, +0.150] rule minus this: +0.021, rule better on 0.84 of splits
+ prior + linear level +0.081 [-0.005, +0.149] rule minus this: +0.000, rule better on 0.56 of splits
+ prior + log level +0.081 [-0.008, +0.150] rule minus this: +0.001, rule better on 0.86 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4598 rows): slope on the text score 0.86 [0.51, 1.20] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.53 [0.46, 0.60]; R2 0.192 (text only 0.176, dose only 0.016); residual SD 5.54; text-by-dose interaction +0.005 (p 0.732)
+ clean image: shift (image score minus text score) mean +8.82, SD 5.57, correlation of the shift with the text score -0.07 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.17, b 0.28
+ all rows, in sample: null AIC 4815.2 BIC 4828.0 (k=2); dose AIC 4781.3 BIC 4800.6 (k=3); prior AIC 4571.0 BIC 4590.3 (k=3); both AIC 4534.9 BIC 4560.6 (k=4); int AIC 4536.7 BIC 4568.9 (k=5); lin AIC 4531.7 BIC 4557.4 (k=4); loglev AIC 4539.9 BIC 4565.6 (k=4); free AIC 4543.7 BIC 4620.9 (k=12)
+===== x:instructblip7b: 403 items, 4433 rows, clean vision-win 0.787 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.000, +0.000] rule minus this: +0.054, rule better on 0.88 of splits
+ dose only -0.000 [-0.001, +0.000] rule minus this: +0.054, rule better on 0.88 of splits
+ prior only +0.055 [-0.020, +0.088] rule minus this: -0.000, rule better on 0.48 of splits
+ dose + prior (the rule) +0.054 [-0.020, +0.088]
+ rule + interaction +0.054 [-0.020, +0.087] rule minus this: +0.000, rule better on 0.96 of splits
+ prior + linear level +0.054 [-0.020, +0.088] rule minus this: -0.000, rule better on 0.30 of splits
+ prior + log level +0.054 [-0.020, +0.088] rule minus this: +0.000, rule better on 0.64 of splits
+ prior + one term per level +0.055 [-0.019, +0.087] rule minus this: -0.000, rule better on 0.44 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.003 [-0.007, -0.001] rule minus this: +0.079, rule better on 0.94 of splits
+ dose only -0.003 [-0.010, +0.000] rule minus this: +0.079, rule better on 0.94 of splits
+ prior only +0.076 [-0.013, +0.129] rule minus this: +0.000, rule better on 0.50 of splits
+ dose + prior (the rule) +0.076 [-0.013, +0.129]
+ rule + interaction -0.008 [-0.294, +0.097] rule minus this: +0.063, rule better on 0.86 of splits
+ prior + linear level +0.076 [-0.013, +0.129] rule minus this: +0.000, rule better on 0.60 of splits
+ prior + log level +0.076 [-0.012, +0.129] rule minus this: +0.000, rule better on 0.56 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4433 rows): slope on the text score 0.55 [0.31, 0.80] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.06 [0.04, 0.08]; R2 0.167 (text only 0.167, dose only 0.000); residual SD 4.18; text-by-dose interaction +0.004 (p 0.273)
+ clean image: shift (image score minus text score) mean +7.00, SD 4.42, correlation of the shift with the text score -0.34 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.02, b 0.24
+ all rows, in sample: null AIC 4592.2 BIC 4605.0 (k=2); dose AIC 4594.0 BIC 4613.2 (k=3); prior AIC 4349.0 BIC 4368.2 (k=3); both AIC 4350.8 BIC 4376.4 (k=4); int AIC 4352.8 BIC 4384.8 (k=5); lin AIC 4350.7 BIC 4376.3 (k=4); loglev AIC 4350.9 BIC 4376.5 (k=4); free AIC 4365.9 BIC 4442.7 (k=12)
+===== x:instructblip7b_d224: 403 items, 4433 rows, clean vision-win 0.787 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.010 [+0.004, +0.013] rule minus this: +0.077, rule better on 0.98 of splits
+ dose only +0.047 [+0.031, +0.061] rule minus this: +0.039, rule better on 0.90 of splits
+ prior only +0.045 [-0.005, +0.075] rule minus this: +0.039, rule better on 1.00 of splits
+ dose + prior (the rule) +0.087 [+0.030, +0.114]
+ rule + interaction +0.087 [+0.029, +0.114] rule minus this: -0.000, rule better on 0.36 of splits
+ prior + linear level +0.090 [+0.034, +0.118] rule minus this: -0.003, rule better on 0.00 of splits
+ prior + log level +0.079 [+0.023, +0.107] rule minus this: +0.007, rule better on 1.00 of splits
+ prior + one term per level +0.101 [+0.045, +0.127] rule minus this: -0.013, rule better on 0.00 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family +0.007 [+0.001, +0.014] rule minus this: +0.094, rule better on 0.98 of splits
+ dose only +0.051 [+0.035, +0.078] rule minus this: +0.053, rule better on 0.84 of splits
+ prior only +0.062 [+0.014, +0.103] rule minus this: +0.041, rule better on 0.98 of splits
+ dose + prior (the rule) +0.102 [+0.022, +0.150]
+ rule + interaction +0.076 [-0.048, +0.133] rule minus this: +0.023, rule better on 0.84 of splits
+ prior + linear level +0.108 [+0.032, +0.155] rule minus this: -0.004, rule better on 0.12 of splits
+ prior + log level +0.095 [+0.014, +0.141] rule minus this: +0.008, rule better on 1.00 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4433 rows): slope on the text score 0.57 [0.34, 0.79] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.71 [0.65, 0.78]; R2 0.214 (text only 0.162, dose only 0.052); residual SD 4.23; text-by-dose interaction -0.016 (p 0.158)
+ clean image: shift (image score minus text score) mean +7.00, SD 4.42, correlation of the shift with the text score -0.34 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.31, b 0.24
+ all rows, in sample: null AIC 5334.0 BIC 5346.8 (k=2); dose AIC 5128.6 BIC 5147.8 (k=3); prior AIC 5126.4 BIC 5145.6 (k=3); both AIC 4909.7 BIC 4935.3 (k=4); int AIC 4910.4 BIC 4942.4 (k=5); lin AIC 4893.3 BIC 4918.9 (k=4); loglev AIC 4947.3 BIC 4972.9 (k=4); free AIC 4854.5 BIC 4931.2 (k=12)
+===== x:lfm2vl3b: 411 items, 4521 rows, clean vision-win 0.771 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.002 [-0.000, +0.003] rule minus this: +0.053, rule better on 0.90 of splits
+ dose only +0.005 [+0.001, +0.008] rule minus this: +0.050, rule better on 0.90 of splits
+ prior only +0.051 [-0.011, +0.076] rule minus this: +0.004, rule better on 0.98 of splits
+ dose + prior (the rule) +0.054 [-0.006, +0.080]
+ rule + interaction +0.054 [-0.005, +0.081] rule minus this: -0.000, rule better on 0.36 of splits
+ prior + linear level +0.054 [-0.006, +0.081] rule minus this: -0.000, rule better on 0.26 of splits
+ prior + log level +0.053 [-0.007, +0.079] rule minus this: +0.001, rule better on 1.00 of splits
+ prior + one term per level +0.056 [-0.003, +0.083] rule minus this: -0.002, rule better on 0.06 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family +0.001 [-0.001, +0.007] rule minus this: +0.064, rule better on 0.76 of splits
+ dose only +0.004 [-0.004, +0.009] rule minus this: +0.061, rule better on 0.76 of splits
+ prior only +0.071 [-0.056, +0.110] rule minus this: -0.006, rule better on 0.28 of splits
+ dose + prior (the rule) +0.065 [-0.079, +0.110]
+ rule + interaction -0.239 [-0.835, +0.001] rule minus this: +0.312, rule better on 1.00 of splits
+ prior + linear level +0.064 [-0.075, +0.109] rule minus this: -0.001, rule better on 0.26 of splits
+ prior + log level +0.064 [-0.079, +0.109] rule minus this: +0.000, rule better on 0.80 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4521 rows): slope on the text score 0.64 [0.43, 0.85] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.25 [0.21, 0.29]; R2 0.173 (text only 0.165, dose only 0.008); residual SD 4.46; text-by-dose interaction -0.013 (p 0.141)
+ clean image: shift (image score minus text score) mean +7.80, SD 4.68, correlation of the shift with the text score -0.25 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.10, b 0.26
+ all rows, in sample: null AIC 5106.7 BIC 5119.5 (k=2); dose AIC 5091.6 BIC 5110.9 (k=3); prior AIC 4880.3 BIC 4899.5 (k=3); both AIC 4864.3 BIC 4889.9 (k=4); int AIC 4864.4 BIC 4896.5 (k=5); lin AIC 4863.6 BIC 4889.3 (k=4); loglev AIC 4868.5 BIC 4894.1 (k=4); free AIC 4866.9 BIC 4943.9 (k=12)
+===== x:llama32v11b: 423 items, 4653 rows, clean vision-win 0.745 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.001, +0.001] rule minus this: +0.065, rule better on 0.98 of splits
+ dose only +0.004 [-0.000, +0.005] rule minus this: +0.063, rule better on 0.98 of splits
+ prior only +0.063 [+0.016, +0.095] rule minus this: +0.004, rule better on 0.92 of splits
+ dose + prior (the rule) +0.065 [+0.022, +0.098]
+ rule + interaction +0.066 [+0.022, +0.098] rule minus this: -0.000, rule better on 0.18 of splits
+ prior + linear level +0.066 [+0.023, +0.098] rule minus this: -0.001, rule better on 0.00 of splits
+ prior + log level +0.065 [+0.021, +0.097] rule minus this: +0.001, rule better on 0.98 of splits
+ prior + one term per level +0.068 [+0.024, +0.099] rule minus this: -0.002, rule better on 0.06 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.001, +0.003] rule minus this: +0.097, rule better on 0.90 of splits
+ dose only +0.005 [+0.002, +0.010] rule minus this: +0.092, rule better on 0.90 of splits
+ prior only +0.093 [-0.006, +0.152] rule minus this: +0.004, rule better on 0.74 of splits
+ dose + prior (the rule) +0.097 [-0.010, +0.160]
+ rule + interaction +0.042 [-0.196, +0.154] rule minus this: +0.054, rule better on 0.88 of splits
+ prior + linear level +0.097 [-0.010, +0.161] rule minus this: -0.001, rule better on 0.14 of splits
+ prior + log level +0.096 [-0.009, +0.159] rule minus this: +0.001, rule better on 0.88 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4653 rows): slope on the text score 0.69 [0.49, 0.89] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.35 [0.30, 0.41]; R2 0.164 (text only 0.155, dose only 0.009); residual SD 4.98; text-by-dose interaction -0.010 (p 0.324)
+ clean image: shift (image score minus text score) mean +7.87, SD 5.16, correlation of the shift with the text score -0.20 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.13, b 0.25
+ all rows, in sample: null AIC 5406.8 BIC 5419.7 (k=2); dose AIC 5389.7 BIC 5409.1 (k=3); prior AIC 5118.1 BIC 5137.4 (k=3); both AIC 5099.7 BIC 5125.5 (k=4); int AIC 5100.0 BIC 5132.2 (k=5); lin AIC 5095.5 BIC 5121.3 (k=4); loglev AIC 5104.1 BIC 5129.8 (k=4); free AIC 5102.9 BIC 5180.2 (k=12)
+===== x:llama32v11b_d560: 423 items, 4653 rows, clean vision-win 0.745 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.001, +0.001] rule minus this: +0.067, rule better on 0.98 of splits
+ dose only +0.016 [+0.006, +0.021] rule minus this: +0.054, rule better on 0.98 of splits
+ prior only +0.054 [+0.010, +0.081] rule minus this: +0.017, rule better on 0.98 of splits
+ dose + prior (the rule) +0.067 [+0.033, +0.095]
+ rule + interaction +0.067 [+0.033, +0.094] rule minus this: +0.000, rule better on 0.82 of splits
+ prior + linear level +0.069 [+0.034, +0.096] rule minus this: -0.001, rule better on 0.02 of splits
+ prior + log level +0.065 [+0.030, +0.093] rule minus this: +0.002, rule better on 0.98 of splits
+ prior + one term per level +0.072 [+0.036, +0.097] rule minus this: -0.003, rule better on 0.02 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.001, +0.002] rule minus this: +0.097, rule better on 0.90 of splits
+ dose only +0.022 [+0.013, +0.028] rule minus this: +0.072, rule better on 0.86 of splits
+ prior only +0.079 [-0.006, +0.121] rule minus this: +0.016, rule better on 0.86 of splits
+ dose + prior (the rule) +0.097 [-0.008, +0.146]
+ rule + interaction +0.032 [-0.121, +0.141] rule minus this: +0.068, rule better on 0.88 of splits
+ prior + linear level +0.099 [-0.003, +0.145] rule minus this: -0.002, rule better on 0.24 of splits
+ prior + log level +0.094 [-0.011, +0.144] rule minus this: +0.003, rule better on 0.98 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4653 rows): slope on the text score 0.71 [0.51, 0.90] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.67 [0.60, 0.73]; R2 0.187 (text only 0.157, dose only 0.030); residual SD 5.02; text-by-dose interaction -0.012 (p 0.351)
+ clean image: shift (image score minus text score) mean +7.87, SD 5.16, correlation of the shift with the text score -0.20 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.24, b 0.26
+ all rows, in sample: null AIC 5813.4 BIC 5826.3 (k=2); dose AIC 5721.0 BIC 5740.3 (k=3); prior AIC 5549.1 BIC 5568.4 (k=3); both AIC 5450.8 BIC 5476.6 (k=4); int AIC 5452.8 BIC 5485.0 (k=5); lin AIC 5443.8 BIC 5469.5 (k=4); loglev AIC 5465.7 BIC 5491.5 (k=4); free AIC 5444.7 BIC 5522.1 (k=12)
+===== x:llava15_13b_d336: 425 items, 3825 rows, clean vision-win 0.744 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.006 [+0.003, +0.009] rule minus this: +0.073, rule better on 0.98 of splits
+ dose only +0.031 [+0.018, +0.042] rule minus this: +0.047, rule better on 0.92 of splits
+ prior only +0.052 [-0.002, +0.091] rule minus this: +0.026, rule better on 1.00 of splits
+ dose + prior (the rule) +0.079 [+0.028, +0.114]
+ rule + interaction +0.078 [+0.026, +0.114] rule minus this: -0.000, rule better on 0.50 of splits
+ prior + linear level +0.081 [+0.029, +0.117] rule minus this: -0.003, rule better on 0.00 of splits
+ prior + log level +0.074 [+0.022, +0.109] rule minus this: +0.005, rule better on 1.00 of splits
+ prior + one term per level +0.092 [+0.035, +0.127] rule minus this: -0.013, rule better on 0.00 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.009 [-0.023, +0.009] rule minus this: +0.102, rule better on 1.00 of splits
+ dose only +0.023 [+0.008, +0.044] rule minus this: +0.070, rule better on 0.90 of splits
+ prior only +0.060 [-0.005, +0.117] rule minus this: +0.031, rule better on 1.00 of splits
+ dose + prior (the rule) +0.092 [+0.019, +0.158]
+ rule + interaction +0.055 [-0.025, +0.155] rule minus this: +0.022, rule better on 0.82 of splits
+ prior + linear level +0.094 [+0.023, +0.159] rule minus this: -0.003, rule better on 0.04 of splits
+ prior + log level +0.087 [+0.014, +0.153] rule minus this: +0.005, rule better on 1.00 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 3825 rows): slope on the text score 0.70 [0.47, 0.93] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.64 [0.57, 0.71]; R2 0.253 (text only 0.210, dose only 0.042); residual SD 4.26; text-by-dose interaction -0.019 (p 0.092)
+ clean image: shift (image score minus text score) mean +7.23, SD 4.36, correlation of the shift with the text score -0.22 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.27, b 0.30
+ all rows, in sample: null AIC 4696.7 BIC 4709.2 (k=2); dose AIC 4579.8 BIC 4598.6 (k=3); prior AIC 4441.5 BIC 4460.3 (k=3); both AIC 4313.7 BIC 4338.7 (k=4); int AIC 4314.7 BIC 4345.9 (k=5); lin AIC 4299.2 BIC 4324.2 (k=4); loglev AIC 4338.1 BIC 4363.1 (k=4); free AIC 4267.1 BIC 4342.1 (k=12)
+===== x:llava15_x: 417 items, 4587 rows, clean vision-win 0.734 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.000 [-0.000, +0.000] rule minus this: +0.071, rule better on 0.96 of splits
+ dose only +0.001 [-0.001, +0.001] rule minus this: +0.071, rule better on 0.94 of splits
+ prior only +0.071 [+0.001, +0.109] rule minus this: +0.001, rule better on 0.68 of splits
+ dose + prior (the rule) +0.072 [+0.002, +0.108]
+ rule + interaction +0.071 [+0.002, +0.108] rule minus this: +0.000, rule better on 0.86 of splits
+ prior + linear level +0.072 [+0.002, +0.108] rule minus this: -0.000, rule better on 0.18 of splits
+ prior + log level +0.071 [+0.002, +0.108] rule minus this: +0.000, rule better on 0.80 of splits
+ prior + one term per level +0.072 [+0.002, +0.108] rule minus this: -0.000, rule better on 0.28 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family -0.001 [-0.004, +0.001] rule minus this: +0.096, rule better on 0.88 of splits
+ dose only -0.000 [-0.002, +0.002] rule minus this: +0.096, rule better on 0.86 of splits
+ prior only +0.095 [-0.031, +0.184] rule minus this: -0.001, rule better on 0.42 of splits
+ dose + prior (the rule) +0.094 [-0.035, +0.191]
+ rule + interaction +0.028 [-0.438, +0.166] rule minus this: +0.052, rule better on 0.82 of splits
+ prior + linear level +0.094 [-0.036, +0.190] rule minus this: -0.000, rule better on 0.44 of splits
+ prior + log level +0.095 [-0.035, +0.190] rule minus this: +0.000, rule better on 0.54 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4587 rows): slope on the text score 0.64 [0.43, 0.84] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.10 [0.07, 0.13]; R2 0.210 (text only 0.209, dose only 0.001); residual SD 4.15; text-by-dose interaction +0.002 (p 0.519)
+ clean image: shift (image score minus text score) mean +7.18, SD 4.31, correlation of the shift with the text score -0.28 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.04, b 0.28
+ all rows, in sample: null AIC 5386.9 BIC 5399.7 (k=2); dose AIC 5384.9 BIC 5404.2 (k=3); prior AIC 5049.1 BIC 5068.3 (k=3); both AIC 5046.8 BIC 5072.5 (k=4); int AIC 5048.8 BIC 5080.9 (k=5); lin AIC 5046.3 BIC 5072.0 (k=4); loglev AIC 5047.6 BIC 5073.4 (k=4); free AIC 5060.2 BIC 5137.4 (k=12)
+===== x:llava15_x_d336: 417 items, 4587 rows, clean vision-win 0.734 =====
+ held-out deviance explained, random item split, all rows; median over 50 splits [5th, 95th percentile]
+ intercept + family +0.006 [+0.001, +0.007] rule minus this: +0.087, rule better on 1.00 of splits
+ dose only +0.027 [+0.012, +0.038] rule minus this: +0.065, rule better on 0.96 of splits
+ prior only +0.068 [+0.019, +0.106] rule minus this: +0.024, rule better on 1.00 of splits
+ dose + prior (the rule) +0.093 [+0.048, +0.124]
+ rule + interaction +0.092 [+0.048, +0.124] rule minus this: +0.000, rule better on 0.86 of splits
+ prior + linear level +0.096 [+0.050, +0.127] rule minus this: -0.003, rule better on 0.00 of splits
+ prior + log level +0.088 [+0.043, +0.119] rule minus this: +0.005, rule better on 1.00 of splits
+ prior + one term per level +0.105 [+0.059, +0.135] rule minus this: -0.011, rule better on 0.00 of splits
+ held-out deviance explained, extrapolation split (train: clean rows and middle prior tertile; test: dosed rows of the outer tertiles); median over 50 splits [5th, 95th percentile]
+ intercept + family +0.003 [-0.005, +0.010] rule minus this: +0.114, rule better on 0.98 of splits
+ dose only +0.028 [+0.012, +0.041] rule minus this: +0.087, rule better on 0.92 of splits
+ prior only +0.094 [+0.019, +0.156] rule minus this: +0.020, rule better on 0.98 of splits
+ dose + prior (the rule) +0.114 [+0.026, +0.192]
+ rule + interaction +0.046 [-0.175, +0.168] rule minus this: +0.063, rule better on 0.96 of splits
+ prior + linear level +0.118 [+0.036, +0.189] rule minus this: -0.004, rule better on 0.14 of splits
+ prior + log level +0.109 [+0.020, +0.190] rule minus this: +0.005, rule better on 1.00 of splits
+ continuous image score on text-only score and dose (OLS, clustered by item; 4587 rows): slope on the text score 0.66 [0.47, 0.84] (1 = prior carried over unchanged, 0 = prior ignored); slope on log tau 0.63 [0.56, 0.69]; R2 0.250 (text only 0.208, dose only 0.042); residual SD 4.19; text-by-dose interaction -0.023 (p 0.061)
+ clean image: shift (image score minus text score) mean +7.18, SD 4.31, correlation of the shift with the text score -0.28 (0 = a shift independent of the prior); logistic weights implied by the linear fit: a 0.27, b 0.28
+ all rows, in sample: null AIC 5871.5 BIC 5884.3 (k=2); dose AIC 5734.4 BIC 5753.7 (k=3); prior AIC 5524.6 BIC 5543.9 (k=3); both AIC 5375.8 BIC 5401.5 (k=4); int AIC 5377.7 BIC 5409.9 (k=5); lin AIC 5361.3 BIC 5387.0 (k=4); loglev AIC 5403.1 BIC 5428.8 (k=4); free AIC 5324.9 BIC 5402.0 (k=12)
+
+dose files processed: 14 of 14 found

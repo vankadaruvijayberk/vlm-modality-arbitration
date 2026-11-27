@@ -1,0 +1,35 @@
+===== bakllava: unification (do all levers move the same internal coordinate?) and controllability (response surface) =====
+condition n d_gap d_concept_last d_decision d_edit_img
+blur8 360 -0.872 -0.051 -0.046 +0.700
+blur8+objsteer1.0 360 +0.660 +0.029 +0.129 +0.701
+concept0.5 360 +2.300 +0.224 -0.032 +0.380
+concept0.5_in 360 +2.392 +0.242 -0.012 +1.930
+concept0.5_out 360 +1.789 +0.158 -0.038 +0.146
+concept1.0 360 +1.431 +0.327 -0.153 +1.666
+gray 360 -1.254 -0.070 -0.039 -0.080
+gray+concept0.5 360 +1.573 +0.162 -0.076 +0.273
+gray+objsteer1.0 360 +0.092 +0.003 +0.117 -0.080
+gray+objsteer1.0+concept0.5 360 +4.790 +0.260 +0.082 +0.273
+objsteer0.5 360 +0.864 +0.045 +0.070 +0.001
+objsteer1.0 360 +1.447 +0.090 +0.167 +0.001
+objsteer1.0+concept0.5 360 +5.419 +0.333 +0.140 +0.380
+objsteer1.0_K10 360 +0.853 +0.029 +0.019 +0.001
+objsteer1.0_K5 360 +0.403 +0.010 +0.010 +0.001
+rndsteer1.0 360 -0.071 +0.004 +0.041 +0.001
+small0.5 360 -0.858 -0.064 -0.072 -0.155
+small0.5+concept0.5 360 +1.807 +0.171 -0.107 +0.204
+small0.5+objsteer1.0 360 +0.235 -0.003 +0.051 -0.154
+ Makelov decomposition: concept0.5 d_gap +2.300 (in = component inside the 256-D decision subspace at L_INJ, out = orthogonal complement; a genuine coordinate keeps the effect in the in-component)
+ Makelov decomposition: concept0.5_in d_gap +2.392 (in = component inside the 256-D decision subspace at L_INJ, out = orthogonal complement; a genuine coordinate keeps the effect in the in-component)
+ Makelov decomposition: concept0.5_out d_gap +1.789 (in = component inside the 256-D decision subspace at L_INJ, out = orthogonal complement; a genuine coordinate keeps the effect in the in-component)
+ mask-quality ablation: objsteer1.0 d_gap +1.458 in low-conf mask (n=180)
+ mask-quality ablation: objsteer1.0 d_gap +1.436 in high-conf mask (n=180)
+ pixel edits : corr(d_gap, d_concept_last)=+0.701 corr(d_gap, d_decision)=+0.078 n=720
+ object size : corr(d_gap, d_concept_last)=+0.582 corr(d_gap, d_decision)=+0.257 n=360
+ attention steering : corr(d_gap, d_concept_last)=+0.555 corr(d_gap, d_decision)=+0.227 n=2160
+ concept injection : corr(d_gap, d_concept_last)=+0.413 corr(d_gap, d_decision)=+0.073 n=1800
+ ALL levers pooled: corr(d_gap, d_concept_last)=+0.658 (one coordinate if high and lever-invariant)
+response surface (fit on half the examples, R2 on the other half): additive R2=0.190 | with pairwise interactions R2=0.260
+trust equation (additive, held-out): d_gap = -0.02*gray -0.32*blur -0.21*small +2.17*obj +0.74*rnd +4.86*alpha -0.72
+interactions p<0.01: gray:obj +0.94, blur:obj +2.01, small:obj +1.77, gray:alpha +3.15, blur:alpha -0.00, obj:alpha +7.69, small:alpha +4.71
+max push toward image: objsteer1.0+concept0.5 (+5.42) | max push toward prior: gray (-1.25)

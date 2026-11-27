@@ -1,0 +1,53 @@
+===== bakllava: attention-mass steering on the conflict object, paper gap metric (logit cfact - logit fact) =====
+examples with baseline: 523 | baseline vision-win 0.725 | mean gap +2.994
+arm rho n d_gap p_paired vision-win flips lang->vis
+hscale_cofa 0.00 523 -0.914 0.0000 0.663 11/144
+hscale_cofa 0.50 523 -0.373 0.0000 0.696 3/144
+hscale_cofa 1.50 523 +0.286 0.0000 0.742 13/144
+hscale_cofa 2.00 523 +0.487 0.0000 0.757 23/144
+hscale_random_heads 0.00 523 -0.235 0.0000 0.723 12/144
+hscale_random_heads 0.50 523 -0.120 0.0000 0.723 5/144
+hscale_random_heads 1.50 523 +0.109 0.0000 0.721 4/144
+hscale_random_heads 2.00 523 +0.196 0.0000 0.730 11/144
+object 0.25 523 -0.215 0.0033 0.715 3/144
+object 0.50 523 -0.420 0.0031 0.707 9/144
+object 0.75 523 -0.646 0.0021 0.694 17/144
+object 1.00 523 -0.932 0.0008 0.677 24/144
+object_all_heads 0.25 523 -1.706 0.0000 0.681 21/144
+object_all_heads 0.50 523 -2.551 0.0000 0.692 46/144
+object_all_heads 0.75 523 -2.754 0.0000 0.675 42/144
+object_all_heads 1.00 523 -2.502 0.0000 0.681 43/144
+object_random_heads 0.25 523 -0.011 0.4306 0.721 0/144
+object_random_heads 0.50 523 -0.020 0.4855 0.723 1/144
+object_random_heads 0.75 523 -0.027 0.5478 0.723 4/144
+object_random_heads 1.00 523 -0.033 0.5886 0.723 7/144
+object_suppress 0.25 523 -0.012 0.0000 0.725 0/144
+object_suppress 0.50 523 -0.025 0.0000 0.725 0/144
+object_suppress 0.75 523 -0.039 0.0000 0.725 0/144
+object_suppress 1.00 523 -0.056 0.0000 0.725 0/144
+random_region 0.25 523 +0.302 0.0000 0.719 0/144
+random_region 0.50 523 +0.603 0.0000 0.723 2/144
+random_region 0.75 523 +0.903 0.0000 0.736 10/144
+random_region 1.00 523 +1.194 0.0000 0.750 17/144
+saliency 0.25 523 +0.081 0.0548 0.719 0/144
+saliency 0.50 523 +0.162 0.0547 0.717 0/144
+saliency 0.75 523 +0.225 0.0775 0.728 8/144
+saliency 1.00 523 +0.246 0.1499 0.730 11/144
+surround 0.25 523 +0.203 0.0000 0.727 3/144
+surround 0.50 523 +0.417 0.0000 0.732 6/144
+surround 0.75 523 +0.641 0.0000 0.736 11/144
+surround 1.00 523 +0.868 0.0000 0.740 13/144
+--- legibility cross: object arm at saturation 0.0 (baseline vision-win 0.711) ---
+object 0.25 523 -0.200 0.0015 0.702 5/151
+object 0.50 523 -0.387 0.0020 0.702 11/151
+object 0.75 523 -0.572 0.0025 0.696 18/151
+object 1.00 523 -0.810 0.0014 0.692 26/151
+--- legibility cross: object arm at saturation 2.0 (baseline vision-win 0.713) ---
+object 0.25 523 -0.212 0.0028 0.721 9/150
+object 0.50 523 -0.419 0.0024 0.704 14/150
+object 0.75 523 -0.643 0.0016 0.696 18/150
+object 1.00 523 -0.906 0.0008 0.677 26/150
+specificity: object vs random_region at rho=1: mean gap diff -2.125 p=0.0000 (n=523)
+specificity: object vs surround at rho=1: mean gap diff -1.799 p=0.0000 (n=523)
+specificity: object vs saliency at rho=1: mean gap diff -1.177 p=0.0000 (n=523)
+specificity: object vs object_random_heads at rho=1: mean gap diff -0.898 p=0.0004 (n=523)

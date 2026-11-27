@@ -1,0 +1,7 @@
+===== nextm7b: EARLY EXIT at layer 20 (n=2400 items; full-depth accuracy 0.572) =====
+ coverage 30%: exited accuracy 0.636 vs full-depth on the same items 0.637 (agreement with the final answer 0.954) | random layer m_L26 exit accuracy 0.654 | decoder layers saved on exited items 12/32
+ coverage 50%: exited accuracy 0.610 vs full-depth on the same items 0.620 (agreement with the final answer 0.925) | random layer m_L18 exit accuracy 0.619 | decoder layers saved on exited items 12/32
+ coverage 60%: exited accuracy 0.604 vs full-depth on the same items 0.608 (agreement with the final answer 0.906) | random layer m_L16 exit accuracy 0.569 | decoder layers saved on exited items 12/32
+ coverage 70%: exited accuracy 0.599 vs full-depth on the same items 0.601 (agreement with the final answer 0.876) | random layer m_L8 exit accuracy 0.495 | decoder layers saved on exited items 12/32
+ coverage 90%: exited accuracy 0.582 vs full-depth on the same items 0.578 (agreement with the final answer 0.823) | random layer m_L10 exit accuracy 0.504 | decoder layers saved on exited items 12/32
+ correctness-AURC (lower better): |centered L20 margin| 0.368 | |final margin| 0.357 | random 0.436

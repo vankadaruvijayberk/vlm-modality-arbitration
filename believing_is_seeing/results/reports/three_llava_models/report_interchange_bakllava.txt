@@ -1,0 +1,9 @@
+===== bakllava: interchange interventions at layer 20 on prior-win base examples (source = vision-win examples) =====
+bases n=107, baseline vision-win 0.000 (should be ~0 by construction)
+subspace n IIA (flip to vision) d_gap p
+discern_3d 107 0.000 +0.006 0.0263
+probe_1d 107 0.000 +0.003 0.0181
+random_3d 107 0.000 +0.002 0.2920
+shuffled_probe_1d 107 0.000 -0.001 0.3288
+unembed_diff_1d 107 0.000 +0.001 0.4631
+predictions: discernibility subspaces (probe, unembed diff, their span) flip a substantial share; random subspace and shuffled-label probe (illusion controls) do not.

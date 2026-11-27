@@ -1,0 +1,11 @@
+===== llava15: HELD-OUT sign-corrected lever (selected m_plus_a1.0 on 400 items; tested on 800 conflicting + 1200 consistent) =====
+ test_conflicting selected base 0.464 | always-on 0.600 | gated 0.551 (n=800, SE~0.018)
+ test_conflicting original_sign base 0.464 | always-on 0.345 | gated 0.432 (n=800, SE~0.018)
+ test_conflicting random_dir base 0.464 | always-on 0.460 | gated 0.464 (n=800, SE~0.018)
+ test_conflicting text_site base 0.464 | always-on 0.001 | gated 0.427 (n=800, SE~0.018)
+ test_consistent selected base 0.690 | always-on 0.572 | gated 0.612 (n=1200, SE~0.014)
+ test_consistent original_sign base 0.690 | always-on 0.790 | gated 0.713 (n=1200, SE~0.014)
+ test_consistent random_dir base 0.690 | always-on 0.690 | gated 0.688 (n=1200, SE~0.014)
+ test_consistent text_site base 0.690 | always-on 1.000 | gated 0.717 (n=1200, SE~0.014)
+ ALL test items: base 0.600 | selected always-on 0.583 | selected gated 0.588
+reading: counts if held-out conflicting gain >= 2 SE, consistent loss <= 1 point, and net positive over all items; random_dir and text_site are the controls.

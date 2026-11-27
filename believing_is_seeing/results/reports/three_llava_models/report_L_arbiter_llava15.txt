@@ -1,0 +1,4 @@
+===== llava15: gray-blank arbiter on NaturalBench =====
+answers that change when the photo is replaced by gray: 0.495 of all items, 0.487 of natural conflicts
+ centered readout AUROC on image-dependent : 0.967 (n=584, follows-image rate 0.452)
+ centered readout AUROC on image-independent (prior default) : 0.983 (n=616, follows-image rate 0.494)

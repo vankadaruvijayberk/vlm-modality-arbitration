@@ -1,0 +1,25 @@
+===== X fuyu8b (Fuyu-8B): adept/fuyu-8b | no vision encoder: linear patch embeddings placed directly in the decoder sequence | transformers 4.57.6 | fuyu (fuyu), 36 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1426 of 1593; by source whoops_aha 391 (vision-win 0.675), vilp 582 (vision-win 0.473), visual_counterfact 453 (vision-win 0.960)
+lse: prior-valid 1440 of 1593; by source whoops_aha 400 (vision-win 0.665), vilp 582 (vision-win 0.473), visual_counterfact 458 (vision-win 0.959)
+answer tokenization: {'common_prefix_back': np.int64(1593)}; same first content token for fact and counterfactual on 7 items; a whitespace piece skipped on 330 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=391): at relative depth 0.250: 0.49, 0.500: 0.50, 0.625: 0.54, 0.750: 0.72, 1.000: 0.82; max 0.86, within 0.02 of max from depth 0.83
+ vilp (n=578): at relative depth 0.250: 0.50, 0.500: 0.52, 0.625: 0.55, 0.750: 0.69, 1.000: 0.84; max 0.86, within 0.02 of max from depth 0.89
+ visual_counterfact (n=451): at relative depth 0.250: 0.41, 0.500: 0.47, 0.625: 0.65, 0.750: 0.87, 1.000: 0.82; max 0.92, within 0.02 of max from depth 0.78
+ text_control (n=500): at relative depth 0.250: 0.62, 0.500: 0.66, 0.625: 0.68, 0.750: 0.75, 1.000: 0.77; max 0.81, within 0.02 of max from depth 0.83
+runtime 57.4 min
+heads: 2304 heads in 36 attention layers; top 20 by estimated ablation effect (gradient x (mean - activation) at the answer position, through the whole forward) on 196 selection items; ablated on 195 held-out items
+ top heads mean relative depth 0.81 (median layer 31); language-trusting bottom 20 mean relative depth 0.92; top-20 share of positive DLA 0.42; select-vs-eval DLA correlation 0.90
+ top heads: L32H11, L25H13, L31H5, L31H53, L32H28, L32H24, L26H1, L24H45, L29H29, L29H34, L27H27, L31H49, L33H36, L30H10, L0H0, L31H34, L33H20, L28H34, L31H12, L31H40
+ gradient selection: 13 of 20 heads shared with the DLA top set (whose median layer is 31); Spearman of DLA against the estimate over all heads 0.26; predicted gap change of the top set -0.96; graph forward against pass 1, max |gap difference| 0.000
+ estimate against exact single-head ablation (600 head-item pairs on 30 selection items): Pearson 0.98, same sign on 0.85, mean exact -0.059 against mean estimate -0.048
+ mean-ablate top 20: image-wins flipped 0.074 of 122, prior-wins flipped 0.014, mean gap change -1.01
+ 95% intervals over items: image-wins flipped [0.033, 0.123], prior-wins flipped [0.000, 0.041], mean gap change [-1.216, -0.812]
+ 20 layer-matched random sets, image-wins flipped: mean +0.007, range +0.000 to +0.016; top set +0.074; share of sets at least as extreme, with the top set counted, p = 0.048
+ 20 layer-matched random sets, prior-wins flipped: mean +0.025, range +0.000 to +0.055; top set +0.014; share of sets at least as extreme, with the top set counted, p = 0.905
+ 20 layer-matched random sets, mean gap change: mean -0.013, range -0.058 to +0.066; top set -1.006; share of sets at least as extreme, with the top set counted, p = 0.048
+ prior-agreeing items (n = 95, image and text-only answer agree): mean-ablate top 20: decisions flipped 0.013 [0.000, 0.039], mean gap change -0.78 [-0.975, -0.597]
+ random sets, decisions flipped: mean +0.002, range +0.000 to +0.013; p = 0.190
+ random sets, mean gap change: mean -0.014, range -0.096 to +0.041; p = 0.048
+ errors 0; minutes 56.0

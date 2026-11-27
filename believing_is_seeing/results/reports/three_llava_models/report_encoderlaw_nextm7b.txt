@@ -1,0 +1,11 @@
+===== nextm7b: encoder-level object change vs trust shift (dose sweep) =====
+ edit enc_object enc_surround trust_shift n
+ blur5 0.1907 0.1944 -0.0635 364
+ blur8 0.2705 0.2614 -0.0918 364
+ gray 0.1636 0.1629 -0.1224 364
+noise40 0.1494 0.2086 -0.0118 364
+noise60 0.1873 0.2404 -0.0306 364
+ sat05 0.0442 0.0657 -0.0118 364
+ sat2 0.0578 0.0781 -0.0071 364
+Spearman(enc_object, |trust_shift|) across edits: rho=+0.72 p=0.068
+reading: if trust shifts track encoder change on the object across edits AND across backbones (pooled figure), legibility enters at the encoder and the LM mechanism is constant; a backbone whose encoder barely changes under grayscale predicts its saturation null.

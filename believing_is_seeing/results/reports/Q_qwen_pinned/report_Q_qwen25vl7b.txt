@@ -1,0 +1,11 @@
+===== Q qwen25vl7b: outcomes and dose grid under transformers 4.57.6 (Qwen/Qwen2.5-VL-7B-Instruct, bf16, attn eager, pixels 256..1024 x 28^2) =====
+items scored 1593, errors 0
+maxsum: prior-valid 1458 of 1593; by source whoops_aha 407 (vision-win 0.789), vilp 574 (vision-win 0.566), visual_counterfact 477 (vision-win 0.983), visual_counterfact_size 0 (vision-win nan)
+lse: prior-valid 1472 of 1593; by source whoops_aha 420 (vision-win 0.800), vilp 574 (vision-win 0.566), visual_counterfact 478 (vision-win 0.983), visual_counterfact_size 0 (vision-win nan)
+cached outcomes_v7 (an earlier regeneration): prior-valid 1458; by source whoops_aha 407 (vision-win 0.789), vilp 574 (vision-win 0.566), visual_counterfact 477 (vision-win 0.983), visual_counterfact_size 0 (vision-win nan)
+this run vs cached v7 on 1593 items: image margin Pearson 1.0000, text margin Pearson 1.0000; win agreement 1.000; prior-valid agreement 1.000
+second pass on 40 items: max abs difference 0.00e+00 nats; win and prior-valid identical on 1.000
+dose grid: 407 WHOOPS items, 4070 rows, errors 0
+ vision-win blur: clean 0.789 1:0.789 2:0.776 3:0.771 5:0.725 8:0.634
+ vision-win noise: clean 0.789 5:0.784 10:0.784 20:0.771 40:0.732 60:0.700
+runtime 190.6 min

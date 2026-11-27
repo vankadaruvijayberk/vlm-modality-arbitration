@@ -1,0 +1,6 @@
+===== bakllava: does the untrained layer-L Yes/No margin predict the model's ERRORS before generation? (AUROC for error; risk-coverage at 80% coverage) =====
+bench n acc L12 L16 L20 L24 |final| err@80%cov(L20)
+hallusionbench 951 0.498 0.484 0.444 0.448 0.448 0.511 0.522 (full-coverage error 0.502)
+mme 1500 0.786 0.504 0.509 0.605 0.532 0.751 0.201 (full-coverage error 0.214)
+pope 1500 0.843 0.547 0.597 0.735 0.567 0.802 0.117 (full-coverage error 0.157)
+reading: |margin| at layer 20 as a confidence score, no training; AUROC > 0.5 for error means the model's own mid-depth state flags answers it will get wrong; compare with |final| (post-hoc confidence).

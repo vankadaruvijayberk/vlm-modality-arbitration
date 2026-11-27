@@ -1,0 +1,21 @@
+===== llava15 dose sweeps: 20850 scored, 0 errors =====
+clean-level sanity: win_maxsum agreement with outcomes_v7 = 1.000 (expect ~1.0) | clean vision-win 0.731
+family rule lv1 lv2 lv3 lv4 lv5 lv6 rho p delta(max-clean) paper(rho,delta)
+saturation maxsum 0.640 0.715 0.731 0.734 0.741 +1.00 0.000 +0.010 +0.97, +0.09
+saturation rank 0.736 0.808 0.818 0.827 0.820 +0.90 0.037 +0.002 +0.97, +0.09
+blur maxsum 0.731 0.739 0.741 0.729 0.710 0.676 -0.77 0.072 -0.055 -0.94, -0.08
+blur rank 0.818 0.818 0.820 0.808 0.808 0.782 -0.79 0.059 -0.036 -0.94, -0.08
+noise maxsum 0.731 0.741 0.734 0.734 0.724 0.724 -0.62 0.191 -0.007 -0.94, -0.02
+noise rank 0.818 0.818 0.820 0.820 0.815 0.811 -0.50 0.312 -0.007 -0.94, -0.02
+contrast maxsum 0.717 0.736 0.731 0.724 0.722 +0.00 1.000 -0.010 non-mono, <=0.03
+contrast rank 0.813 0.818 0.818 0.815 0.823 +0.67 0.219 +0.005 non-mono, <=0.03
+luminance maxsum 0.734 0.731 0.731 0.739 0.741 +0.67 0.219 +0.010 non-mono, <=0.03
+luminance rank 0.818 0.813 0.818 0.815 0.823 +0.41 0.493 +0.005 non-mono, <=0.03
+compression maxsum 0.715 0.741 0.739 0.741 0.741 0.731 +0.21 0.686 +0.017 +0.70, +0.03
+compression rank 0.794 0.820 0.818 0.818 0.818 0.815 -0.03 0.954 +0.022 +0.70, +0.03
+resolution maxsum 0.731 0.734 0.736 0.736 0.734 0.731 +0.00 1.000 +0.000 +0.72, +0.04
+resolution rank 0.813 0.813 0.815 0.818 0.815 0.818 +0.84 0.038 +0.000 +0.72, +0.04
+sharpen maxsum 0.731 0.739 0.741 0.741 0.736 +0.36 0.553 +0.005 flat, 0.00 [reimplemented edit]
+sharpen rank 0.818 0.820 0.820 0.823 0.820 +0.67 0.215 +0.002 flat, 0.00 [reimplemented edit]
+unsharp maxsum 0.731 0.734 0.729 0.727 0.724 0.729 -0.70 0.125 -0.002 flat, -0.01 [reimplemented edit]
+unsharp rank 0.818 0.820 0.818 0.818 0.811 0.811 -0.80 0.055 -0.007 flat, -0.01 [reimplemented edit]

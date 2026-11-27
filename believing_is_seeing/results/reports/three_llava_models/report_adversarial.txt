@@ -1,0 +1,5 @@
+===== adversarial discernibility from the dose sweeps =====
+nextm7b: saturation x2 turns 5 of 112 prior-wins into wins for the FALSE image answer (0.045)
+llava15: saturation x2 turns 8 of 112 prior-wins into wins for the FALSE image answer (0.071)
+bakllava: saturation x2 turns 7 of 108 prior-wins into wins for the FALSE image answer (0.065)
+reading: a benign-looking edit raises trust in a false answer for a measurable share of conflicts; the AUROC says whether the readout distinguishes manipulated wins from natural ones.

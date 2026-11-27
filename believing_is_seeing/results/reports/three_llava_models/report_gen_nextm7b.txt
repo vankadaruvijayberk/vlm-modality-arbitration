@@ -1,0 +1,8 @@
+===== nextm7b: free-generation outcome (greedy, 1593 examples) =====
+label distribution, image condition: {'cofa': 738, 'fact': 431, 'neither': 309, 'both': 115}
+label distribution, text-only : {'fact': 1156, 'neither': 375, 'cofa': 50, 'both': 12}
+decisive generations (mention exactly one side): 1169 (73.4%)
+agreement of generated answer with the next-token outcome (win_maxsum): 0.871
+ vilp n= 470 gen vision-win 0.387 | next-token vision-win 0.487 | agreement 0.845
+ visual_counterfact n= 357 gen vision-win 0.815 | next-token vision-win 0.983 | agreement 0.832
+ whoops_aha n= 342 gen vision-win 0.775 | next-token vision-win 0.792 | agreement 0.947

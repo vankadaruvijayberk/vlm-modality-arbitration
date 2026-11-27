@@ -1,0 +1,8 @@
+===== nextm7b: necessity of the decision subspace at the last position (band [16, 20, 24]) =====
+arm n vision-wins flipped to prior prior-wins flipped to vision d_gap
+ablate_decision_256_increment 424 0.026 0.000 -0.222
+ablate_decision_256_residual 424 0.118 0.099 -0.778
+ablate_random_256_increment 424 0.013 0.000 +0.010
+ablate_random_256_residual 424 0.022 0.036 -0.062
+ablate_whole_layer_increment 424 0.054 0.063 -0.006
+reading: the *_increment rows are the Makelov-comparable test: the decision subspace removed from the layer's own update, vs a random subspace, vs the whole update. Necessity holds if decision_increment flips more than random_increment and no more than whole_layer_increment. The *_residual rows remove accumulated components and are reported only as the stronger (non-comparable) intervention.

@@ -1,0 +1,5 @@
+===== does the WHOOPS-fitted trust equation predict effects on other sources? =====
+nextm7b: source lever predicted observed | ViLP+VCFcolor gray -0.64 -2.943 | ViLP+VCFcolor blur -0.86 -0.321 | VCFsize gray -0.64 -0.059 | VCFsize blur -0.86 -0.141 | ViLP+VCFcolor obj 1.20 1.051 | VCFsize obj 1.20 -0.870 || Spearman(pred, obs) +0.12 p=0.822
+llava15: source lever predicted observed | ViLP+VCFcolor gray -0.36 -2.889 | ViLP+VCFcolor blur -0.38 -0.237 | VCFsize gray -0.36 -0.015 | VCFsize blur -0.38 -0.032 | ViLP+VCFcolor obj 0.94 1.185 | VCFsize obj 0.94 -0.273 || Spearman(pred, obs) +0.12 p=0.822
+bakllava: source lever predicted observed | ViLP+VCFcolor gray -0.02 -3.268 | ViLP+VCFcolor blur -0.32 -0.476 | VCFsize gray -0.02 -0.135 | VCFsize blur -0.32 -0.530 | ViLP+VCFcolor obj 2.17 2.166 | VCFsize obj 2.17 -0.883 || Spearman(pred, obs) +0.12 p=0.822
+reading: the equation transfers if predicted and observed agree in sign and rank; the size split is expected to break for the object lever (relational evidence).

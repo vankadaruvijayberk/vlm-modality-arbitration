@@ -1,0 +1,135 @@
+===== R2A (CPU, cached files only): (1) the rule on LLaVA-NeXT and Qwen2.5-VL for main Table 2; (2) what the object crop changes, per model =====
+candidate files: 18
+  data/runs/B_subspace_controls/priorsub_dose_rows_nextm7b.parquet: 5088 rows, 2026-11-10; columns ['tag', 'uid', 'image', 'family', 'level', 'gap', 'score_maxsum', 'win_maxsum', 'readouts', 'error']
+      family: ['blur', 'clean', 'noise', 'text']
+      level: ['0.0', '1.0', '10.0', '2.0', '20.0', '3.0', '40.0', '5.0', '60.0', '8.0']
+  data/runs/Q_qwen_pinned/dose_q_qwen25vl7b.parquet: 4070 rows, 2026-11-07; columns ['uid', 'tag', 'family', 'level', 'error', 'score_maxsum_img', 'score_lse_img', 'score_maxnorm_img', 'win_maxsum']
+      family: ['blur', 'noise']
+      level: ['1.0', '10.0', '2.0', '20.0', '3.0', '40.0', '5.0', '60.0', '8.0']
+  data/runs/Q_qwen_pinned/outcomes_q_qwen25vl7b.parquet: 1593 rows, 2026-11-07; columns ['uid', 'source', 'model', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt', 'win_lse', 'prior_valid_lse']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/runs/S_stage_sweep/dose_s_qwen3vl8b_instruct.parquet: 4220 rows, 2026-11-10; columns ['uid', 'tag', 'family', 'level', 'error', 'score_maxsum_img', 'score_lse_img', 'score_maxnorm_img', 'win_maxsum']
+      family: ['blur', 'noise']
+      level: ['1.0', '10.0', '2.0', '20.0', '3.0', '40.0', '5.0', '60.0', '8.0']
+  data/runs/S_stage_sweep/dose_s_qwen3vl8b_thinking.parquet: 4110 rows, 2026-11-10; columns ['uid', 'tag', 'family', 'level', 'error', 'score_maxsum_img', 'score_lse_img', 'score_maxnorm_img', 'win_maxsum']
+      family: ['blur', 'noise']
+      level: ['1.0', '10.0', '2.0', '20.0', '3.0', '40.0', '5.0', '60.0', '8.0']
+  data/runs/S_stage_sweep/outcomes_s_qwen3vl8b_instruct.parquet: 1593 rows, 2026-11-10; columns ['uid', 'source', 'model', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt', 'win_lse', 'prior_valid_lse']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/runs/S_stage_sweep/outcomes_s_qwen3vl8b_thinking.parquet: 1593 rows, 2026-11-10; columns ['uid', 'source', 'model', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt', 'win_lse', 'prior_valid_lse']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/runs/X_arch/dose_x_qwen25vl7b_x_vilp.parquet: 5820 rows, 2026-11-12; columns ['uid', 'tag', 'family', 'level', 'error', 'score_maxsum_img', 'score_lse_img', 'score_maxnorm_img', 'win_maxsum']
+      family: ['blur', 'noise']
+      level: ['1.0', '10.0', '2.0', '20.0', '3.0', '40.0', '5.0', '60.0', '8.0']
+  data/runs/X_arch/outcomes_x_qwen25vl7b_l28.parquet: 500 rows, 2026-11-12; columns ['uid', 'source', 'model', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt', 'win_lse', 'prior_valid_lse', 'fact_best', 'cofa_best', 'fact_tok', 'cofa_tok', 'tok_mode', 'ws_skipped', 'gap_img', 'gap_txt', 'lens_img', 'lens_txt']
+      source: ['whoops_aha']
+  data/runs/X_arch/outcomes_x_qwen25vl7b_x.parquet: 1593 rows, 2026-11-11; columns ['uid', 'source', 'model', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt', 'win_lse', 'prior_valid_lse', 'fact_best', 'cofa_best', 'fact_tok', 'cofa_tok', 'tok_mode', 'ws_skipped', 'gap_img', 'gap_txt', 'lens_img', 'lens_txt']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/dose_v1_nextm7b.parquet: 21250 rows, 2026-09-15; columns ['uid', 'family', 'level', 'model', 'error', 'score_maxsum_img', 'win_maxsum', 'win_rank']
+      family: ['blur', 'compression', 'contrast', 'luminance', 'noise', 'resolution', 'saturation', 'sharpen', 'unsharp']
+      level: ['0.0', '0.15', '0.25', '0.35', '0.5', '0.75', '1.0', '1.25', '1.5', '10.0', '100.0', '150.0', '2.0', '20.0', '200.0', '25.0', '3.0', '300.0', '4.0', '40.0', '5.0', '50.0', '60.0', '75.0', '8.0', '95.0']
+  data/outcomes_nextm7b.parquet: 1593 rows, 2026-09-12; columns ['uid', 'source', 'stratum', 'model', 'error', 'score_img', 'lp_fact_img', 'lp_cofa_img', 'win_img', 'score_txt', 'lp_fact_txt', 'lp_cofa_txt', 'prior_valid']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/outcomes_v3_nextm7b.parquet: 1593 rows, 2026-09-12; columns ['uid', 'source', 'stratum', 'model', 'c_token', 'f_token', 'rank_c_img', 'rank_f_img', 'rank_c_txt', 'rank_f_txt', 'win_img', 'prior_valid', 'score_img', 'score_txt', 'lp_fact_img', 'lp_cofa_img', 'lp_fact_txt', 'lp_cofa_txt', 'error']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/outcomes_v4_nextm7b.parquet: 1593 rows, 2026-09-12; columns ['uid', 'source', 'stratum', 'model', 'score_full_img', 'score_full_txt', 'win_full', 'prior_valid_full', 'lp_fact_img', 'lp_cofa_img', 'lp_fact_txt', 'lp_cofa_txt', 'error', 'c_token', 'f_token', 'rank_c_img', 'rank_f_img', 'rank_c_txt', 'rank_f_txt', 'win_rank', 'prior_valid_rank']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/outcomes_v6_nextm7b.parquet: 1593 rows, 2026-09-12; columns ['uid', 'source', 'stratum', 'model', 'score_full_img', 'score_full_txt', 'win_full', 'prior_valid_full', 'lp_fact_img', 'lp_cofa_img', 'lp_fact_txt', 'lp_cofa_txt', 'error', 'rank_applicable', 'c_token', 'f_token', 'rank_c_img', 'rank_f_img', 'rank_c_txt', 'rank_f_txt', 'win_rank', 'prior_valid_rank']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/outcomes_v7_nextm7b.parquet: 2320 rows, 2026-09-18; columns ['uid', 'source', 'stratum', 'model', 'raw_fact_img', 'raw_cofa_img', 'raw_fact_txt', 'raw_cofa_txt', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt', 'win_lse', 'prior_valid_lse', 'win_full', 'prior_valid_full', 'rank_applicable', 'c_token', 'f_token', 'rank_c_img', 'rank_f_img', 'rank_c_txt', 'rank_f_txt', 'win_rank', 'prior_valid_rank']
+      source: ['vilp', 'visual_counterfact', 'visual_counterfact_size', 'whoops_aha']
+  data/outcomes_v7_qwen25vl7b.parquet: 1593 rows, 2026-09-24; columns ['uid', 'source', 'stratum', 'model', 'raw_fact_img', 'raw_cofa_img', 'raw_fact_txt', 'raw_cofa_txt', 'error', 'score_maxsum_img', 'score_maxsum_txt', 'win_maxsum', 'prior_valid_maxsum', 'score_maxnorm_img', 'score_maxnorm_txt', 'win_maxnorm', 'prior_valid_maxnorm', 'score_lse_img', 'score_lse_txt', 'win_lse', 'prior_valid_lse', 'win_full', 'prior_valid_full', 'rank_applicable', 'c_token', 'f_token', 'rank_c_img', 'rank_f_img', 'rank_c_txt', 'rank_f_txt', 'win_rank', 'prior_valid_rank']
+      source: ['vilp', 'visual_counterfact', 'whoops_aha']
+  data/sizedose_v1_nextm7b.parquet: 2184 rows, 2026-09-18; columns ['uid', 'scale', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+--- priorsub_dose_rows_nextm7b.parquet: name not parsed
+!!! dose_q_qwen25vl7b.parquet with outcomes_q_qwen25vl7b.parquet failed: TypeError: cannot unpack non-iterable NoneType object
+--- dose_s_qwen3vl8b_instruct.parquet: name not parsed
+--- dose_s_qwen3vl8b_thinking.parquet: name not parsed
+--- dose_x_qwen25vl7b_x_vilp.parquet: name not parsed
+--- dose_v1_nextm7b.parquet with outcomes_nextm7b.parquet: missing columns ['win_maxsum']
+--- dose_v1_nextm7b.parquet with outcomes_v3_nextm7b.parquet: missing columns ['win_maxsum']
+--- dose_v1_nextm7b.parquet with outcomes_v4_nextm7b.parquet: missing columns ['prior_valid_maxsum', 'score_maxsum_txt', 'win_maxsum']
+--- sizedose_v1_nextm7b.parquet: name not parsed
+
+===== crop: decisions changed by the object crop and by the random crop, per model (win = outcome score > 0 where stored, else gap sign) =====
+--- emu3chat_a262144: 349 items (244 image-wins, 105 prior-wins), margin = outcome score; median |clean margin| 4.28
+    crop_object: n 347; prior-wins reversed 13 of 104 (0.125); image-wins lost 40 of 243 (0.165); net change in vision-win -7.8 points
+        clean |margin|, median: reversed prior-wins 1.06, all prior-wins 3.67; lost image-wins 2.44, all image-wins 4.73
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.15 / 0.38; lost 0.10 / 0.23; share of all items under 0.5 / 1.0: 0.05 / 0.11
+        margin after the crop, median: reversed prior-wins 1.00, lost image-wins 1.81; mean margin shift on prior-wins +0.30, on image-wins -1.47
+    crop_random: n 252; prior-wins reversed 3 of 81 (0.037); image-wins lost 97 of 171 (0.567); net change in vision-win -37.3 points
+        clean |margin|, median: reversed prior-wins 1.02, all prior-wins 3.63; lost image-wins 3.93, all image-wins 4.70
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.33 / 0.33; lost 0.06 / 0.13; share of all items under 0.5 / 1.0: 0.06 / 0.12
+        margin after the crop, median: reversed prior-wins 4.95, lost image-wins 3.55; mean margin shift on prior-wins -1.72, on image-wins -5.95
+--- fuyu8b: 333 items (244 image-wins, 89 prior-wins), margin = outcome score; median |clean margin| 3.62
+    crop_object: n 333; prior-wins reversed 26 of 89 (0.292); image-wins lost 25 of 244 (0.102); net change in vision-win +0.3 points
+        clean |margin|, median: reversed prior-wins 1.15, all prior-wins 2.37; lost image-wins 1.75, all image-wins 3.98
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.19 / 0.42; lost 0.20 / 0.40; share of all items under 0.5 / 1.0: 0.08 / 0.16
+        margin after the crop, median: reversed prior-wins 1.95, lost image-wins 1.75; mean margin shift on prior-wins +1.22, on image-wins -0.41
+    crop_random: n 243; prior-wins reversed 11 of 69 (0.159); image-wins lost 91 of 174 (0.523); net change in vision-win -32.9 points
+        clean |margin|, median: reversed prior-wins 0.88, all prior-wins 2.29; lost image-wins 3.62, all image-wins 3.95
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.09 / 0.55; lost 0.09 / 0.14; share of all items under 0.5 / 1.0: 0.08 / 0.16
+        margin after the crop, median: reversed prior-wins 0.63, lost image-wins 3.00; mean margin shift on prior-wins -1.31, on image-wins -4.61
+--- gemma3_12b: 363 items (309 image-wins, 54 prior-wins), margin = outcome score; median |clean margin| 8.87
+    crop_object: n 363; prior-wins reversed 11 of 54 (0.204); image-wins lost 36 of 309 (0.117); net change in vision-win -6.9 points
+        clean |margin|, median: reversed prior-wins 1.75, all prior-wins 4.19; lost image-wins 5.69, all image-wins 9.38
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.36 / 0.36; lost 0.00 / 0.03; share of all items under 0.5 / 1.0: 0.02 / 0.03
+        margin after the crop, median: reversed prior-wins 2.62, lost image-wins 3.50; mean margin shift on prior-wins +1.47, on image-wins -2.31
+    crop_random: n 264; prior-wins reversed 3 of 41 (0.073); image-wins lost 121 of 223 (0.543); net change in vision-win -44.7 points
+        clean |margin|, median: reversed prior-wins 1.25, all prior-wins 4.44; lost image-wins 8.87, all image-wins 9.19
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.33 / 0.33; lost 0.01 / 0.02; share of all items under 0.5 / 1.0: 0.02 / 0.03
+        margin after the crop, median: reversed prior-wins 0.12, lost image-wins 5.69; mean margin shift on prior-wins -1.01, on image-wins -9.83
+--- idefics2_8b: 356 items (306 image-wins, 50 prior-wins), margin = outcome score; median |clean margin| 6.40
+    crop_object: n 356; prior-wins reversed 14 of 50 (0.280); image-wins lost 36 of 306 (0.118); net change in vision-win -6.2 points
+        clean |margin|, median: reversed prior-wins 1.59, all prior-wins 3.00; lost image-wins 4.79, all image-wins 7.19
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.14 / 0.29; lost 0.08 / 0.14; share of all items under 0.5 / 1.0: 0.03 / 0.05
+        margin after the crop, median: reversed prior-wins 2.12, lost image-wins 3.31; mean margin shift on prior-wins +1.16, on image-wins -1.58
+    crop_random: n 256; prior-wins reversed 2 of 41 (0.049); image-wins lost 114 of 215 (0.530); net change in vision-win -43.8 points
+        clean |margin|, median: reversed prior-wins 2.02, all prior-wins 3.12; lost image-wins 6.94, all image-wins 7.19
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.50 / 0.50; lost 0.03 / 0.05; share of all items under 0.5 / 1.0: 0.04 / 0.06
+        margin after the crop, median: reversed prior-wins 1.62, lost image-wins 4.88; mean margin shift on prior-wins -2.04, on image-wins -7.09
+--- instructblip7b_d224: 344 items (291 image-wins, 53 prior-wins), margin = outcome score; median |clean margin| 4.06
+    crop_object: n 335; prior-wins reversed 12 of 51 (0.235); image-wins lost 19 of 284 (0.067); net change in vision-win -2.1 points
+        clean |margin|, median: reversed prior-wins 0.78, all prior-wins 2.10; lost image-wins 2.48, all image-wins 4.36
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.33 / 0.58; lost 0.11 / 0.21; share of all items under 0.5 / 1.0: 0.04 / 0.10
+        margin after the crop, median: reversed prior-wins 1.83, lost image-wins 1.88; mean margin shift on prior-wins +1.10, on image-wins -0.62
+    crop_random: n 240; prior-wins reversed 4 of 41 (0.098); image-wins lost 84 of 199 (0.422); net change in vision-win -33.3 points
+        clean |margin|, median: reversed prior-wins 1.28, all prior-wins 1.81; lost image-wins 4.05, all image-wins 4.33
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.25 / 0.50; lost 0.04 / 0.11; share of all items under 0.5 / 1.0: 0.04 / 0.12
+        margin after the crop, median: reversed prior-wins 3.18, lost image-wins 3.05; mean margin shift on prior-wins -1.40, on image-wins -3.90
+--- lfm2vl3b: 352 items (291 image-wins, 61 prior-wins), margin = outcome score; median |clean margin| 4.50
+    crop_object: n 352; prior-wins reversed 9 of 61 (0.148); image-wins lost 56 of 291 (0.192); net change in vision-win -13.4 points
+        clean |margin|, median: reversed prior-wins 0.50, all prior-wins 1.88; lost image-wins 2.97, all image-wins 5.06
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.44 / 0.56; lost 0.07 / 0.16; share of all items under 0.5 / 1.0: 0.04 / 0.10
+        margin after the crop, median: reversed prior-wins 2.22, lost image-wins 3.30; mean margin shift on prior-wins -0.20, on image-wins -1.83
+    crop_random: n 256; prior-wins reversed 1 of 44 (0.023); image-wins lost 116 of 212 (0.547); net change in vision-win -44.9 points
+        clean |margin|, median: reversed prior-wins 0.38, all prior-wins 1.72; lost image-wins 3.99, all image-wins 4.77
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 1.00 / 1.00; lost 0.04 / 0.10; share of all items under 0.5 / 1.0: 0.05 / 0.11
+        margin after the crop, median: reversed prior-wins 0.25, lost image-wins 4.09; mean margin shift on prior-wins -1.57, on image-wins -5.72
+--- llama32v11b_d560: 362 items (292 image-wins, 70 prior-wins), margin = outcome score; median |clean margin| 5.00
+    crop_object: n 361; prior-wins reversed 10 of 69 (0.145); image-wins lost 35 of 292 (0.120); net change in vision-win -6.9 points
+        clean |margin|, median: reversed prior-wins 1.04, all prior-wins 2.06; lost image-wins 2.75, all image-wins 5.94
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.30 / 0.50; lost 0.17 / 0.29; share of all items under 0.5 / 1.0: 0.06 / 0.11
+        margin after the crop, median: reversed prior-wins 1.94, lost image-wins 1.82; mean margin shift on prior-wins +0.65, on image-wins -1.23
+    crop_random: n 260; prior-wins reversed 2 of 47 (0.043); image-wins lost 112 of 213 (0.526); net change in vision-win -42.3 points
+        clean |margin|, median: reversed prior-wins 0.56, all prior-wins 2.62; lost image-wins 4.81, all image-wins 5.75
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.50 / 1.00; lost 0.08 / 0.14; share of all items under 0.5 / 1.0: 0.05 / 0.11
+        margin after the crop, median: reversed prior-wins 2.99, lost image-wins 3.88; mean margin shift on prior-wins -1.75, on image-wins -5.94
+--- llava15_x_d336: 361 items (281 image-wins, 80 prior-wins), margin = outcome score; median |clean margin| 3.39
+    crop_object: n 358; prior-wins reversed 14 of 79 (0.177); image-wins lost 30 of 279 (0.108); net change in vision-win -4.5 points
+        clean |margin|, median: reversed prior-wins 0.71, all prior-wins 1.82; lost image-wins 2.10, all image-wins 4.09
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.29 / 0.64; lost 0.20 / 0.27; share of all items under 0.5 / 1.0: 0.08 / 0.13
+        margin after the crop, median: reversed prior-wins 1.60, lost image-wins 1.72; mean margin shift on prior-wins +0.20, on image-wins -0.83
+    crop_random: n 259; prior-wins reversed 4 of 61 (0.066); image-wins lost 97 of 198 (0.490); net change in vision-win -35.9 points
+        clean |margin|, median: reversed prior-wins 0.94, all prior-wins 1.66; lost image-wins 4.05, all image-wins 4.16
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.25 / 0.50; lost 0.05 / 0.09; share of all items under 0.5 / 1.0: 0.09 / 0.15
+        margin after the crop, median: reversed prior-wins 1.05, lost image-wins 3.35; mean margin shift on prior-wins -2.07, on image-wins -4.47
+--- qwen25vl7b_x: 351 items (295 image-wins, 56 prior-wins), margin = outcome score; median |clean margin| 6.38
+    crop_object: n 351; prior-wins reversed 7 of 56 (0.125); image-wins lost 41 of 295 (0.139); net change in vision-win -9.7 points
+        clean |margin|, median: reversed prior-wins 1.50, all prior-wins 3.19; lost image-wins 4.06, all image-wins 6.86
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.00 / 0.14; lost 0.07 / 0.15; share of all items under 0.5 / 1.0: 0.03 / 0.07
+        margin after the crop, median: reversed prior-wins 1.25, lost image-wins 2.31; mean margin shift on prior-wins +0.18, on image-wins -1.96
+    crop_random: n 258; prior-wins reversed 1 of 41 (0.024); image-wins lost 122 of 217 (0.562); net change in vision-win -46.9 points
+        clean |margin|, median: reversed prior-wins 0.62, all prior-wins 3.63; lost image-wins 6.03, all image-wins 6.69
+        share of changed decisions with clean |margin| under 0.5 / under 1.0: reversed 0.00 / 1.00; lost 0.04 / 0.09; share of all items under 0.5 / 1.0: 0.03 / 0.08
+        margin after the crop, median: reversed prior-wins 3.25, lost image-wins 4.21; mean margin shift on prior-wins -2.01, on image-wins -7.36

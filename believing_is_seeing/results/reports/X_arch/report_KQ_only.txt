@@ -1,0 +1,11 @@
+===== KQ: dial summary per model (unit K) with paired closed-loop intervals; crossing depth, prior-agreeing minus conflict =====
+--- crossing depth: conflict, prior-agreeing, difference (agreeing minus conflict), 95% intervals over independent resamples of items
+emu3chat_l32: conflict 0.706 [0.621, 0.750] (n 221); agreeing 0.723 [0.688, 0.874] (n 48); difference +0.017 [-0.044, +0.196]
+fuyu8b_l36: conflict 0.784 [0.770, 0.806] (n 199); agreeing 0.748 [0.730, 0.769] (n 43); difference -0.037 [-0.064, -0.009]
+gemma3_12b_l48: conflict 0.652 [0.619, 0.684] (n 219); agreeing 0.629 [0.572, 0.736] (n 47); difference -0.023 [-0.087, +0.079]
+idefics2_8b_l32: conflict 0.611 [0.594, 0.626] (n 201); agreeing 0.592 [0.565, 0.613] (n 42); difference -0.018 [-0.052, +0.007]
+instructblip7b_l32: conflict 0.595 [0.579, 0.612] (n 172); agreeing 0.574 [0.539, 0.609] (n 45); difference -0.021 [-0.060, +0.017]
+lfm2vl3b_l30: conflict 0.715 [0.707, 0.723] (n 175); agreeing 0.676 [0.586, 0.712] (n 39); difference -0.040 [-0.131, -0.001]
+llama32v11b_l40: conflict 0.594 [0.578, 0.700] (n 191); agreeing 0.580 [0.466, 0.704] (n 35); difference -0.014 [-0.177, +0.110]
+llava15_l32: conflict 0.626 [0.617, 0.634] (n 145); agreeing 0.616 [0.600, 0.640] (n 19); difference -0.009 [-0.027, +0.015]
+qwen25vl7b_l28: conflict 0.768 [0.744, 0.790] (n 201); agreeing 0.728 [0.706, 0.759] (n 50); difference -0.041 [-0.073, -0.003]

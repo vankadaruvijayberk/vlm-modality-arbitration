@@ -1,0 +1,141 @@
+===== bakllava_x =====
+ A readout, whoops_aha (n=420, vision-win 0.745): AUROC for the decision. prior alone 0.61 [0.55, 0.67]; text-run lens at 0.625 0.57; image-run lens at 0.5 / 0.625 / 0.75: 0.69 / 0.80 [0.75, 0.84] / 0.86
+ lens 0.625 minus prior +0.19 [0.12, 0.26]; image-run lens minus text-run lens (difference score) 0.81; cross-validated: prior 0.60, prior + text-run lens 0.60, prior + image-run lens 0.80; increment over the prior +0.20 [0.13, 0.27]
+===== emu3chat =====
+ A readout, whoops_aha (n=406, vision-win 0.640): AUROC for the decision. prior alone 0.68 [0.62, 0.73]; text-run lens at 0.625 0.57; image-run lens at 0.5 / 0.625 / 0.75: 0.70 / 0.74 [0.69, 0.79] / 0.81
+ lens 0.625 minus prior +0.06 [-0.01, 0.13]; image-run lens minus text-run lens (difference score) 0.73; cross-validated: prior 0.67, prior + text-run lens 0.67, prior + image-run lens 0.76; increment over the prior +0.09 [0.04, 0.14]
+ B object edits, emu3chat: image-wins reversed (n=245). gray object 0.106 [0.069, 0.147], rest 0.061 [0.033, 0.094], elsewhere 0.021 [0.005, 0.041], whole 0.188 [0.143, 0.237]; blur object 0.155 [0.114, 0.200], rest 0.114 [0.077, 0.155]; noise object 0.086 [0.053, 0.122], rest 0.082 [0.049, 0.118]
+ paired differences: gray object minus rest +0.045 [-0.004, 0.094] (n=245); blur object minus rest +0.041 [-0.012, 0.094] (n=245); noise object minus rest +0.004 [-0.033, 0.049] (n=245); gray object minus elsewhere +0.098 [0.052, 0.144] (n=194)
+ C band map, image_wins (n=156): crossing 0.68 [0.61, 0.77]; image site 1.00 0.99 0.96 0.80 0.58 0.51 0.41 0.39 | answer 0.00 0.01 0.04 0.15 0.30 0.42 0.52 0.68
+ C band map, prior_wins (n=62): crossing 0.68 [0.48, 0.78]; image site 1.00 1.00 0.98 0.79 0.57 0.53 0.38 0.34 | answer 0.00 0.00 0.06 0.22 0.36 0.43 0.53 0.76
+ crossing, prior-wins minus image-wins: -0.01 [-0.21, 0.13]
+===== fuyu8b =====
+ A readout, vilp (n=578, vision-win 0.474): AUROC for the decision. prior alone 0.62 [0.58, 0.66]; text-run lens at 0.625 0.53; image-run lens at 0.5 / 0.625 / 0.75: 0.52 / 0.55 [0.50, 0.59] / 0.69
+ lens 0.625 minus prior -0.08 [-0.14, -0.01]; image-run lens minus text-run lens (difference score) 0.52; cross-validated: prior 0.62, prior + text-run lens 0.62, prior + image-run lens 0.62; increment over the prior +0.00 [-0.02, 0.02]
+ A readout, visual_counterfact (n=451, vision-win 0.965): AUROC for the decision. prior alone 0.61 [0.46, 0.74]; text-run lens at 0.625 0.61; image-run lens at 0.5 / 0.625 / 0.75: 0.47 / 0.65 [0.50, 0.78] / 0.87
+ lens 0.625 minus prior +0.04 [-0.18, 0.26]; image-run lens minus text-run lens (difference score) 0.55; cross-validated: prior 0.60, prior + text-run lens 0.61, prior + image-run lens 0.64; increment over the prior +0.04 [-0.10, 0.18]
+ A readout, whoops_aha (n=391, vision-win 0.675): AUROC for the decision. prior alone 0.67 [0.61, 0.73]; text-run lens at 0.625 0.53; image-run lens at 0.5 / 0.625 / 0.75: 0.50 / 0.54 [0.48, 0.61] / 0.72
+ lens 0.625 minus prior -0.13 [-0.20, -0.06]; image-run lens minus text-run lens (difference score) 0.51; cross-validated: prior 0.66, prior + text-run lens 0.65, prior + image-run lens 0.65; increment over the prior -0.01 [-0.02, 0.00]
+ B object edits, fuyu8b: image-wins reversed (n=224). gray object 0.071 [0.040, 0.112], rest 0.049 [0.022, 0.080], elsewhere 0.022 [0.006, 0.044], whole 0.138 [0.094, 0.188]; blur object 0.138 [0.094, 0.183], rest 0.094 [0.058, 0.134]; noise object 0.129 [0.085, 0.174], rest 0.112 [0.071, 0.156]
+ paired differences: gray object minus rest +0.022 [-0.013, 0.058] (n=224); blur object minus rest +0.045 [-0.009, 0.107] (n=224); noise object minus rest +0.018 [-0.036, 0.076] (n=224); gray object minus elsewhere +0.050 [0.017, 0.083] (n=180)
+ C band map, image_wins (n=128): crossing 0.74 [0.72, 0.76]; image site 1.00 0.99 0.99 0.97 0.96 0.92 0.63 0.12 | answer 0.01 0.02 0.02 0.03 0.04 0.22 0.68 1.00
+ C band map, prior_wins (n=80): crossing 0.74 [0.71, 0.77]; image site 1.00 0.98 0.94 0.94 0.93 0.91 0.61 0.15 | answer 0.01 0.01 0.01 0.01 0.05 0.23 0.65 0.99
+ crossing, prior-wins minus image-wins: +0.00 [-0.03, 0.03]
+===== fuyu8b_l36 =====
+ A readout, whoops_aha (n=390, vision-win 0.669): AUROC for the decision. prior alone 0.67 [0.61, 0.73]; text-run lens at 0.625 0.54; image-run lens at 0.5 / 0.625 / 0.75: 0.50 / 0.54 [0.49, 0.61] / 0.72
+ lens 0.625 minus prior -0.13 [-0.20, -0.05]; image-run lens minus text-run lens (difference score) 0.50; cross-validated: prior 0.66, prior + text-run lens 0.66, prior + image-run lens 0.66; increment over the prior -0.00 [-0.01, 0.01]
+ C band map, image_wins (n=114): crossing 0.78 [0.77, 0.81]; image site 1.00 1.01 1.00 1.00 0.99 0.99 0.99 0.98 0.98 0.98 0.98 0.98 0.97 0.98 0.97 0.97 0.95 0.96 0.96 0.95 0.95 0.95 0.93 0.90 0.83 0.79 0.70 0.60 0.46 0.41 0.32 0.24 0.12 0.00 0.00 0.00 | answer 0.00 -0.00 0.00 0.00 0.01 0.01 0.01 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.03 0.03 0.03 0.04 0.04 0.04 0.06 0.08 0.14 0.18 0.25 0.33 0.45 0.50 0.57 0.66 0.81 0.99 1.00 0.99
+ C band map, prior_wins (n=85): crossing 0.79 [0.76, 0.82]; image site 1.00 1.00 0.97 0.97 0.96 0.96 0.95 0.93 0.93 0.93 0.93 0.93 0.94 0.93 0.94 0.94 0.93 0.93 0.93 0.91 0.90 0.90 0.88 0.86 0.83 0.80 0.70 0.60 0.51 0.43 0.35 0.30 0.13 0.01 -0.01 0.00 | answer 0.00 -0.00 0.01 0.01 0.01 0.02 0.02 0.02 0.03 0.02 0.03 0.04 0.03 0.03 0.01 0.01 0.01 0.01 0.01 0.04 0.05 0.04 0.05 0.08 0.11 0.15 0.24 0.35 0.46 0.53 0.61 0.66 0.83 0.98 1.01 1.00
+ crossing, prior-wins minus image-wins: +0.01 [-0.03, 0.04]
+===== gemma3_12b =====
+ A readout, vilp (n=549, vision-win 0.716): AUROC for the decision. prior alone 0.69 [0.64, 0.73]; text-run lens at 0.625 0.50; image-run lens at 0.5 / 0.625 / 0.75: 0.48 / 0.66 [0.60, 0.71] / 0.90
+ lens 0.625 minus prior -0.03 [-0.10, 0.04]; image-run lens minus text-run lens (difference score) 0.72; cross-validated: prior 0.68, prior + text-run lens 0.68, prior + image-run lens 0.73; increment over the prior +0.05 [0.02, 0.08]
+ A readout, whoops_aha (n=423, vision-win 0.806): AUROC for the decision. prior alone 0.56 [0.49, 0.64]; text-run lens at 0.625 0.55; image-run lens at 0.5 / 0.625 / 0.75: 0.62 / 0.82 [0.78, 0.86] / 0.93
+ lens 0.625 minus prior +0.26 [0.18, 0.33]; image-run lens minus text-run lens (difference score) 0.85; cross-validated: prior 0.56, prior + text-run lens 0.56, prior + image-run lens 0.82; increment over the prior +0.26 [0.18, 0.33]
+ C band map, image_wins (n=179): crossing 0.60 [0.56, 0.65]; image site 1.00 1.00 0.99 0.97 0.67 0.44 0.33 0.17 | answer 0.01 0.00 0.01 0.02 0.36 0.53 0.64 0.96
+ C band map, prior_wins (n=47): crossing 0.52 [0.46, 0.77]; image site 1.00 1.00 1.00 0.99 0.64 0.43 0.35 0.26 | answer -0.01 -0.00 -0.00 0.08 0.58 0.67 0.69 0.97
+ crossing, prior-wins minus image-wins: -0.08 [-0.15, 0.18]
+===== gemma3_27b =====
+ A readout, vilp (n=537, vision-win 0.734): AUROC for the decision. prior alone 0.67 [0.62, 0.72]; text-run lens at 0.625 0.54; image-run lens at 0.5 / 0.625 / 0.75: 0.53 / 0.64 [0.59, 0.69] / 0.82
+ lens 0.625 minus prior -0.03 [-0.10, 0.03]; image-run lens minus text-run lens (difference score) 0.61; cross-validated: prior 0.67, prior + text-run lens 0.66, prior + image-run lens 0.70; increment over the prior +0.03 [0.00, 0.06]
+ A readout, visual_counterfact (n=479, vision-win 0.979): AUROC for the decision. prior alone 0.51 [0.29, 0.72]; text-run lens at 0.625 0.39; image-run lens at 0.5 / 0.625 / 0.75: 0.68 / 0.96 [0.93, 0.98] / 1.00
+ lens 0.625 minus prior +0.45 [0.24, 0.67]; image-run lens minus text-run lens (difference score) 0.91; cross-validated: prior 0.36, prior + text-run lens 0.60, prior + image-run lens 0.94; increment over the prior +0.58 [0.43, 0.74]
+ A readout, whoops_aha (n=428, vision-win 0.811): AUROC for the decision. prior alone 0.63 [0.56, 0.70]; text-run lens at 0.625 0.54; image-run lens at 0.5 / 0.625 / 0.75: 0.73 / 0.89 [0.85, 0.92] / 0.95
+ lens 0.625 minus prior +0.26 [0.19, 0.33]; image-run lens minus text-run lens (difference score) 0.91; cross-validated: prior 0.63, prior + text-run lens 0.62, prior + image-run lens 0.89; increment over the prior +0.26 [0.19, 0.33]
+ C band map, image_wins (n=195): crossing 0.59 [0.56, 0.62]; image site 1.00 1.00 0.99 0.97 0.64 0.37 0.26 0.17 | answer -0.00 -0.00 -0.00 0.07 0.34 0.51 0.59 0.96
+ C band map, prior_wins (n=40): crossing 0.60 [0.52, 0.68]; image site 1.00 1.00 1.03 1.03 0.74 0.40 0.28 0.16 | answer 0.01 -0.00 0.01 0.15 0.40 0.52 0.65 0.93
+ crossing, prior-wins minus image-wins: +0.01 [-0.07, 0.10]
+===== gemma3_4b =====
+ A readout, vilp (n=575, vision-win 0.701): AUROC for the decision. prior alone 0.65 [0.60, 0.69]; text-run lens at 0.625 0.47; image-run lens at 0.5 / 0.625 / 0.75: 0.48 / 0.57 [0.52, 0.62] / 0.87
+ lens 0.625 minus prior -0.07 [-0.14, -0.01]; image-run lens minus text-run lens (difference score) 0.68; cross-validated: prior 0.64, prior + text-run lens 0.65, prior + image-run lens 0.65; increment over the prior +0.00 [-0.01, 0.02]
+ A readout, visual_counterfact (n=458, vision-win 0.980): AUROC for the decision. prior alone 0.70 [0.53, 0.86]; text-run lens at 0.625 0.36; image-run lens at 0.5 / 0.625 / 0.75: 0.70 / 0.76 [0.64, 0.87] / 0.93
+ lens 0.625 minus prior +0.06 [-0.13, 0.26]; image-run lens minus text-run lens (difference score) 0.87; cross-validated: prior 0.66, prior + text-run lens 0.70, prior + image-run lens 0.76; increment over the prior +0.11 [-0.01, 0.23]
+ A readout, whoops_aha (n=421, vision-win 0.803): AUROC for the decision. prior alone 0.63 [0.55, 0.69]; text-run lens at 0.625 0.50; image-run lens at 0.5 / 0.625 / 0.75: 0.63 / 0.69 [0.63, 0.75] / 0.93
+ lens 0.625 minus prior +0.06 [-0.03, 0.16]; image-run lens minus text-run lens (difference score) 0.79; cross-validated: prior 0.62, prior + text-run lens 0.62, prior + image-run lens 0.70; increment over the prior +0.08 [0.02, 0.14]
+ B object edits, gemma3_4b: image-wins reversed (n=307). gray object 0.059 [0.033, 0.085], rest 0.055 [0.033, 0.085], elsewhere 0.016 [0.004, 0.033], whole 0.127 [0.088, 0.163]; blur object 0.134 [0.098, 0.173], rest 0.065 [0.039, 0.094]; noise object 0.085 [0.055, 0.117], rest 0.065 [0.039, 0.094]
+ paired differences: gray object minus rest +0.003 [-0.033, 0.036] (n=307); blur object minus rest +0.068 [0.026, 0.114] (n=307); noise object minus rest +0.020 [-0.020, 0.059] (n=307); gray object minus elsewhere +0.037 [0.008, 0.066] (n=243)
+ C band map, image_wins (n=191): crossing 0.60 [0.59, 0.63]; image site 1.00 1.00 1.00 0.92 0.77 0.53 0.24 0.07 | answer 0.00 0.01 0.01 0.05 0.18 0.61 0.77 0.91
+ C band map, prior_wins (n=47): crossing 0.67 [0.58, 0.78]; image site 1.00 1.00 1.06 0.96 0.80 0.59 0.42 0.21 | answer -0.00 0.00 0.02 0.07 0.20 0.47 0.63 0.87
+ crossing, prior-wins minus image-wins: +0.06 [-0.03, 0.19]
+===== idefics2_8b =====
+ A readout, vilp (n=569, vision-win 0.501): AUROC for the decision. prior alone 0.70 [0.66, 0.74]; text-run lens at 0.625 0.60; image-run lens at 0.5 / 0.625 / 0.75: 0.57 / 0.74 [0.70, 0.78] / 0.79
+ lens 0.625 minus prior +0.04 [-0.01, 0.09]; image-run lens minus text-run lens (difference score) 0.59; cross-validated: prior 0.70, prior + text-run lens 0.70, prior + image-run lens 0.77; increment over the prior +0.07 [0.04, 0.10]
+ A readout, visual_counterfact (n=449, vision-win 0.960): AUROC for the decision. prior alone 0.73 [0.61, 0.84]; text-run lens at 0.625 0.64; image-run lens at 0.5 / 0.625 / 0.75: 0.73 / 0.93 [0.90, 0.96] / 0.97
+ lens 0.625 minus prior +0.20 [0.09, 0.33]; image-run lens minus text-run lens (difference score) 0.89; cross-validated: prior 0.71, prior + text-run lens 0.70, prior + image-run lens 0.93; increment over the prior +0.22 [0.10, 0.35]
+ A readout, whoops_aha (n=417, vision-win 0.818): AUROC for the decision. prior alone 0.62 [0.54, 0.70]; text-run lens at 0.625 0.58; image-run lens at 0.5 / 0.625 / 0.75: 0.76 / 0.83 [0.79, 0.88] / 0.90
+ lens 0.625 minus prior +0.21 [0.12, 0.30]; image-run lens minus text-run lens (difference score) 0.82; cross-validated: prior 0.62, prior + text-run lens 0.63, prior + image-run lens 0.84; increment over the prior +0.21 [0.13, 0.29]
+ B object edits, idefics2_8b: image-wins reversed (n=306). gray object 0.059 [0.033, 0.088], rest 0.039 [0.020, 0.062], elsewhere 0.008 [0.000, 0.021], whole 0.108 [0.072, 0.144]; blur object 0.105 [0.069, 0.141], rest 0.082 [0.052, 0.111]; noise object 0.052 [0.029, 0.078], rest 0.042 [0.023, 0.065]
+ paired differences: gray object minus rest +0.020 [-0.013, 0.052] (n=306); blur object minus rest +0.023 [-0.016, 0.059] (n=306); noise object minus rest +0.010 [-0.020, 0.039] (n=306); gray object minus elsewhere +0.062 [0.033, 0.099] (n=242)
+ C band map, image_wins (n=161): crossing 0.57 [0.54, 0.60]; image site 1.00 0.98 0.93 0.80 0.60 0.34 0.20 0.07 | answer 0.00 0.01 0.03 0.08 0.31 0.55 0.71 0.93
+ C band map, prior_wins (n=36): crossing 0.57 [0.50, 0.62]; image site 1.00 1.01 0.95 0.74 0.66 0.31 0.34 0.17 | answer -0.02 -0.06 -0.01 0.05 0.35 0.58 0.75 0.96
+ crossing, prior-wins minus image-wins: -0.00 [-0.07, 0.06]
+===== instructblip7b =====
+ A readout, vilp (n=562, vision-win 0.399): AUROC for the decision. prior alone 0.65 [0.60, 0.70]; text-run lens at 0.625 0.57; image-run lens at 0.5 / 0.625 / 0.75: 0.64 / 0.86 [0.83, 0.89] / 0.89
+ lens 0.625 minus prior +0.21 [0.16, 0.27]; image-run lens minus text-run lens (difference score) 0.83; cross-validated: prior 0.65, prior + text-run lens 0.64, prior + image-run lens 0.86; increment over the prior +0.22 [0.17, 0.26]
+ A readout, visual_counterfact (n=455, vision-win 0.982): AUROC for the decision. prior alone 0.65 [0.47, 0.81]; text-run lens at 0.625 0.40; image-run lens at 0.5 / 0.625 / 0.75: 0.76 / 0.88 [0.81, 0.95] / 0.98
+ lens 0.625 minus prior +0.24 [0.11, 0.37]; image-run lens minus text-run lens (difference score) 0.95; cross-validated: prior 0.57, prior + text-run lens 0.54, prior + image-run lens 0.87; increment over the prior +0.30 [0.14, 0.45]
+ A readout, whoops_aha (n=402, vision-win 0.786): AUROC for the decision. prior alone 0.64 [0.58, 0.71]; text-run lens at 0.625 0.60; image-run lens at 0.5 / 0.625 / 0.75: 0.75 / 0.89 [0.85, 0.92] / 0.93
+ lens 0.625 minus prior +0.24 [0.17, 0.32]; image-run lens minus text-run lens (difference score) 0.85; cross-validated: prior 0.63, prior + text-run lens 0.63, prior + image-run lens 0.89; increment over the prior +0.26 [0.20, 0.33]
+ B object edits, instructblip7b: image-wins reversed (n=291). gray object 0.065 [0.038, 0.096], rest 0.038 [0.017, 0.062], elsewhere 0.017 [0.004, 0.035], whole 0.124 [0.089, 0.162]; blur object 0.072 [0.045, 0.103], rest 0.021 [0.007, 0.038]; noise object 0.017 [0.003, 0.031], rest 0.017 [0.003, 0.034]
+ paired differences: gray object minus rest +0.027 [-0.010, 0.062] (n=291); blur object minus rest +0.052 [0.017, 0.082] (n=291); noise object minus rest +0.000 [-0.021, 0.021] (n=291); gray object minus elsewhere +0.043 [0.013, 0.078] (n=230)
+ C band map, image_wins (n=136): crossing 0.54 [0.53, 0.56]; image site 1.00 1.00 0.95 0.87 0.66 0.35 0.08 0.03 | answer 0.00 0.00 0.03 0.16 0.46 0.72 0.89 0.98
+ C band map, prior_wins (n=37): crossing 0.56 [0.50, 0.62]; image site 1.00 1.04 1.01 0.93 0.71 0.41 0.12 0.06 | answer 0.00 0.02 0.03 0.13 0.43 0.69 0.90 0.98
+ crossing, prior-wins minus image-wins: +0.02 [-0.04, 0.07]
+===== lfm2vl3b =====
+ A readout, vilp (n=572, vision-win 0.551): AUROC for the decision. prior alone 0.69 [0.65, 0.74]; text-run lens at 0.625 0.51; image-run lens at 0.5 / 0.625 / 0.75: 0.51 / 0.52 [0.47, 0.56] / 0.72
+ lens 0.625 minus prior -0.18 [-0.24, -0.12]; image-run lens minus text-run lens (difference score) 0.51; cross-validated: prior 0.69, prior + text-run lens 0.69, prior + image-run lens 0.69; increment over the prior -0.00 [-0.00, 0.00]
+ A readout, visual_counterfact (n=465, vision-win 0.978): AUROC for the decision. prior alone 0.51 [0.29, 0.72]; text-run lens at 0.625 0.53; image-run lens at 0.5 / 0.625 / 0.75: 0.64 / 0.68 [0.51, 0.83] / 0.97
+ lens 0.625 minus prior +0.17 [-0.05, 0.41]; image-run lens minus text-run lens (difference score) 0.66; cross-validated: prior 0.36, prior + text-run lens 0.39, prior + image-run lens 0.60; increment over the prior +0.23 [-0.03, 0.46]
+ A readout, whoops_aha (n=410, vision-win 0.773): AUROC for the decision. prior alone 0.61 [0.55, 0.68]; text-run lens at 0.625 0.54; image-run lens at 0.5 / 0.625 / 0.75: 0.61 / 0.63 [0.57, 0.69] / 0.78
+ lens 0.625 minus prior +0.02 [-0.07, 0.11]; image-run lens minus text-run lens (difference score) 0.64; cross-validated: prior 0.61, prior + text-run lens 0.60, prior + image-run lens 0.65; increment over the prior +0.04 [-0.01, 0.09]
+ B object edits, lfm2vl3b: image-wins reversed (n=290). gray object 0.059 [0.034, 0.086], rest 0.034 [0.014, 0.059], elsewhere 0.000 [0.000, 0.000], whole 0.117 [0.083, 0.159]; blur object 0.072 [0.045, 0.100], rest 0.066 [0.038, 0.097]; noise object 0.017 [0.003, 0.034], rest 0.017 [0.003, 0.034]
+ paired differences: gray object minus rest +0.024 [-0.007, 0.055] (n=290); blur object minus rest +0.007 [-0.024, 0.041] (n=290); noise object minus rest +0.000 [-0.017, 0.017] (n=290); gray object minus elsewhere +0.060 [0.030, 0.094] (n=235)
+ C band map, image_wins (n=137): crossing 0.66 [0.64, 0.68]; image site 1.00 0.97 0.88 0.73 0.59 0.51 0.28 0.09 | answer 0.00 0.01 0.03 0.08 0.21 0.30 0.81 0.97
+ C band map, prior_wins (n=38): crossing 0.67 [0.59, 0.71]; image site 1.00 1.00 0.76 0.72 0.61 0.52 0.35 0.11 | answer 0.00 0.03 0.02 0.02 0.10 0.24 0.79 0.98
+ crossing, prior-wins minus image-wins: +0.01 [-0.07, 0.05]
+===== lfm2vl3b_l30 =====
+ A readout, vilp (n=572, vision-win 0.551): AUROC for the decision. prior alone 0.69 [0.65, 0.74]; text-run lens at 0.625 0.51; image-run lens at 0.5 / 0.625 / 0.75: 0.51 / 0.52 [0.47, 0.56] / 0.72
+ lens 0.625 minus prior -0.18 [-0.24, -0.12]; image-run lens minus text-run lens (difference score) 0.51; cross-validated: prior 0.69, prior + text-run lens 0.69, prior + image-run lens 0.69; increment over the prior -0.00 [-0.00, 0.00]
+ A readout, visual_counterfact (n=465, vision-win 0.978): AUROC for the decision. prior alone 0.51 [0.30, 0.70]; text-run lens at 0.625 0.53; image-run lens at 0.5 / 0.625 / 0.75: 0.64 / 0.68 [0.50, 0.83] / 0.97
+ lens 0.625 minus prior +0.17 [-0.06, 0.42]; image-run lens minus text-run lens (difference score) 0.66; cross-validated: prior 0.36, prior + text-run lens 0.39, prior + image-run lens 0.60; increment over the prior +0.23 [-0.01, 0.48]
+ A readout, whoops_aha (n=410, vision-win 0.773): AUROC for the decision. prior alone 0.61 [0.55, 0.68]; text-run lens at 0.625 0.54; image-run lens at 0.5 / 0.625 / 0.75: 0.61 / 0.63 [0.57, 0.70] / 0.78
+ lens 0.625 minus prior +0.02 [-0.06, 0.10]; image-run lens minus text-run lens (difference score) 0.64; cross-validated: prior 0.61, prior + text-run lens 0.60, prior + image-run lens 0.65; increment over the prior +0.04 [-0.01, 0.09]
+ C band map, image_wins (n=137): crossing 0.71 [0.71, 0.72]; image site 1.00 1.00 1.01 0.98 0.97 0.98 0.88 0.88 0.88 0.88 0.73 0.73 0.73 0.73 0.59 0.59 0.59 0.59 0.51 0.51 0.51 0.51 0.28 0.28 0.28 0.09 0.09 0.09 0.00 0.00 | answer 0.00 0.00 0.00 0.00 0.00 -0.00 0.01 0.01 0.01 0.01 0.03 0.03 0.04 0.04 0.08 0.09 0.09 0.10 0.21 0.22 0.26 0.30 0.57 0.61 0.64 0.81 0.83 0.83 0.97 0.97
+ C band map, prior_wins (n=38): crossing 0.72 [0.68, 0.80]; image site 1.00 1.00 0.99 1.01 1.00 1.00 0.75 0.76 0.76 0.75 0.73 0.72 0.73 0.72 0.61 0.61 0.62 0.61 0.53 0.52 0.52 0.52 0.35 0.35 0.34 0.12 0.11 0.11 0.00 0.00 | answer 0.00 0.00 0.00 0.00 -0.01 0.00 0.02 0.03 0.03 0.03 0.02 0.01 0.01 0.02 0.02 0.02 0.02 0.01 0.10 0.13 0.15 0.24 0.53 0.57 0.61 0.79 0.79 0.80 0.97 0.98
+ crossing, prior-wins minus image-wins: +0.01 [-0.03, 0.09]
+===== llama32v11b =====
+ A readout, vilp (n=570, vision-win 0.756): AUROC for the decision. prior alone 0.64 [0.59, 0.70]; text-run lens at 0.625 0.57; image-run lens at 0.5 / 0.625 / 0.75: 0.46 / 0.60 [0.54, 0.65] / 0.82
+ lens 0.625 minus prior -0.04 [-0.12, 0.03]; image-run lens minus text-run lens (difference score) 0.54; cross-validated: prior 0.64, prior + text-run lens 0.63, prior + image-run lens 0.66; increment over the prior +0.01 [-0.01, 0.04]
+ A readout, whoops_aha (n=423, vision-win 0.745): AUROC for the decision. prior alone 0.65 [0.59, 0.72]; text-run lens at 0.625 0.55; image-run lens at 0.5 / 0.625 / 0.75: 0.68 / 0.82 [0.77, 0.86] / 0.90
+ lens 0.625 minus prior +0.16 [0.09, 0.23]; image-run lens minus text-run lens (difference score) 0.81; cross-validated: prior 0.65, prior + text-run lens 0.63, prior + image-run lens 0.83; increment over the prior +0.18 [0.12, 0.23]
+ B object edits, llama32v11b: image-wins reversed (n=290). gray object 0.059 [0.031, 0.090], rest 0.045 [0.024, 0.069], elsewhere 0.013 [0.000, 0.030], whole 0.128 [0.090, 0.169]; blur object 0.114 [0.076, 0.152], rest 0.062 [0.034, 0.090]; noise object 0.062 [0.038, 0.093], rest 0.048 [0.024, 0.072]
+ paired differences: gray object minus rest +0.014 [-0.017, 0.048] (n=290); blur object minus rest +0.052 [0.010, 0.097] (n=290); noise object minus rest +0.014 [-0.021, 0.048] (n=290); gray object minus elsewhere +0.039 [0.009, 0.073] (n=232)
+ C band map, image_wins (n=147): crossing 0.53 [0.48, 0.59]; image site 1.00 0.83 0.71 0.64 0.50 0.37 0.23 0.09 | answer 0.00 0.01 0.04 0.19 0.42 0.59 0.73 0.97
+ C band map, prior_wins (n=44): crossing 0.54 [0.41, 0.67]; image site 1.00 0.84 0.65 0.55 0.46 0.35 0.32 0.09 | answer 0.00 0.01 0.03 0.21 0.40 0.48 0.75 0.98
+ crossing, prior-wins minus image-wins: +0.01 [-0.13, 0.15]
+===== llava15_13b =====
+ A readout, vilp (n=583, vision-win 0.369): AUROC for the decision. prior alone 0.73 [0.69, 0.77]; text-run lens at 0.625 0.61; image-run lens at 0.5 / 0.625 / 0.75: 0.75 / 0.85 [0.82, 0.88] / 0.84
+ lens 0.625 minus prior +0.13 [0.08, 0.17]; image-run lens minus text-run lens (difference score) 0.85; cross-validated: prior 0.72, prior + text-run lens 0.73, prior + image-run lens 0.86; increment over the prior +0.14 [0.10, 0.18]
+ A readout, visual_counterfact (n=487, vision-win 0.979): AUROC for the decision. prior alone 0.62 [0.44, 0.79]; text-run lens at 0.625 0.39; image-run lens at 0.5 / 0.625 / 0.75: 0.73 / 0.89 [0.85, 0.94] / 0.98
+ lens 0.625 minus prior +0.27 [0.10, 0.45]; image-run lens minus text-run lens (difference score) 0.95; cross-validated: prior 0.57, prior + text-run lens 0.61, prior + image-run lens 0.86; increment over the prior +0.29 [0.12, 0.46]
+ A readout, whoops_aha (n=422, vision-win 0.744): AUROC for the decision. prior alone 0.64 [0.58, 0.71]; text-run lens at 0.625 0.57; image-run lens at 0.5 / 0.625 / 0.75: 0.75 / 0.84 [0.80, 0.88] / 0.91
+ lens 0.625 minus prior +0.20 [0.12, 0.28]; image-run lens minus text-run lens (difference score) 0.86; cross-validated: prior 0.64, prior + text-run lens 0.64, prior + image-run lens 0.85; increment over the prior +0.21 [0.15, 0.28]
+ B object edits, llava15_13b: image-wins reversed (n=290). gray object 0.072 [0.045, 0.103], rest 0.028 [0.010, 0.048], elsewhere 0.009 [0.000, 0.022], whole 0.131 [0.093, 0.169]; blur object 0.069 [0.041, 0.100], rest 0.041 [0.021, 0.062]; noise object 0.041 [0.021, 0.066], rest 0.031 [0.014, 0.052]
+ paired differences: gray object minus rest +0.045 [0.010, 0.079] (n=290); blur object minus rest +0.028 [-0.007, 0.066] (n=290); noise object minus rest +0.010 [-0.017, 0.038] (n=290); gray object minus elsewhere +0.065 [0.035, 0.104] (n=230)
+ C band map, image_wins (n=111): crossing 0.53 [0.49, 0.56]; image site 1.00 0.99 0.91 0.85 0.61 0.33 0.13 0.09 | answer 0.00 0.01 0.08 0.25 0.50 0.73 0.78 0.92
+ C band map, prior_wins (n=35): crossing 0.53 [0.50, 0.56]; image site 1.00 0.99 0.99 0.92 0.63 0.30 0.13 0.10 | answer 0.01 0.02 0.02 0.19 0.48 0.74 0.79 0.92
+ crossing, prior-wins minus image-wins: +0.01 [-0.04, 0.05]
+===== llava15_l32 =====
+ A readout, whoops_aha (n=416, vision-win 0.736): AUROC for the decision. prior alone 0.67 [0.60, 0.73]; text-run lens at 0.625 0.59; image-run lens at 0.5 / 0.625 / 0.75: 0.71 / 0.83 [0.79, 0.87] / 0.88
+ lens 0.625 minus prior +0.17 [0.09, 0.25]; image-run lens minus text-run lens (difference score) 0.83; cross-validated: prior 0.66, prior + text-run lens 0.66, prior + image-run lens 0.84; increment over the prior +0.18 [0.11, 0.24]
+ C band map, image_wins (n=108): crossing 0.62 [0.61, 0.63]; image site 1.00 1.00 1.00 1.00 1.00 0.99 0.99 0.99 0.99 0.97 0.96 0.94 0.91 0.90 0.89 0.79 0.78 0.71 0.64 0.58 0.42 0.29 0.22 0.17 0.16 0.11 0.11 0.07 0.07 0.05 0.01 0.01 | answer 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.04 0.05 0.11 0.14 0.21 0.26 0.33 0.44 0.59 0.65 0.70 0.71 0.78 0.79 0.87 0.87 0.91 0.96 0.97
+ C band map, prior_wins (n=37): crossing 0.63 [0.62, 0.65]; image site 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.99 0.96 0.96 0.95 0.85 0.82 0.74 0.68 0.67 0.51 0.38 0.31 0.24 0.24 0.15 0.13 0.07 0.07 0.05 0.02 -0.00 | answer 0.00 0.00 0.01 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.04 0.11 0.14 0.21 0.28 0.30 0.44 0.60 0.66 0.73 0.73 0.80 0.82 0.89 0.90 0.93 0.97 0.99
+ crossing, prior-wins minus image-wins: +0.01 [-0.01, 0.03]
+===== llava15_x =====
+ A readout, whoops_aha (n=416, vision-win 0.736): AUROC for the decision. prior alone 0.67 [0.60, 0.72]; text-run lens at 0.625 0.59; image-run lens at 0.5 / 0.625 / 0.75: 0.71 / 0.83 [0.78, 0.87] / 0.88
+ lens 0.625 minus prior +0.17 [0.10, 0.25]; image-run lens minus text-run lens (difference score) 0.83; cross-validated: prior 0.66, prior + text-run lens 0.66, prior + image-run lens 0.84; increment over the prior +0.18 [0.12, 0.25]
+ B object edits, llava15_x: image-wins reversed (n=278). gray object 0.112 [0.076, 0.151], rest 0.043 [0.022, 0.068], elsewhere 0.009 [0.000, 0.023], whole 0.133 [0.097, 0.169]; blur object 0.065 [0.040, 0.094], rest 0.029 [0.011, 0.047]; noise object 0.036 [0.014, 0.061], rest 0.040 [0.018, 0.065]
+ paired differences: gray object minus rest +0.068 [0.032, 0.108] (n=278); blur object minus rest +0.036 [0.004, 0.072] (n=278); noise object minus rest -0.004 [-0.022, 0.018] (n=278); gray object minus elsewhere +0.106 [0.064, 0.147] (n=218)
+ C band map, image_wins (n=108): crossing 0.58 [0.56, 0.59]; image site 1.00 1.00 0.99 0.91 0.78 0.42 0.16 0.07 | answer 0.00 0.00 0.01 0.11 0.33 0.70 0.87 0.97
+ C band map, prior_wins (n=37): crossing 0.59 [0.56, 0.62]; image site 1.00 1.00 1.00 0.96 0.82 0.51 0.24 0.07 | answer 0.00 0.00 0.01 0.11 0.30 0.73 0.89 0.99
+ crossing, prior-wins minus image-wins: +0.01 [-0.02, 0.04]

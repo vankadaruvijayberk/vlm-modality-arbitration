@@ -1,0 +1,1 @@
+===== llava15: prior-direction sign test on 400 conflicting items: base 0.492 | minus prior (as in J) 0.455 | PLUS prior 0.542 (if plus > base, the yes/no direction acts through image tokens with inverted sign) =====

@@ -1,0 +1,19 @@
+===== nextm7b: where is the edit effect written? grayscale residuals patched into the clean run, per band and site; recovered fraction of the actual gray shift =====
+band site n recovered d_gap vision-wins lost
+L0-3 image 424 1.00 -1.161 0.179
+L0-3 last 424 0.00 -0.002 0.016
+L12-15 image 424 0.88 -1.024 0.166
+L12-15 last 424 0.15 -0.174 0.045
+L16-19 image 424 0.69 -0.807 0.131
+L16-19 last 424 0.42 -0.488 0.086
+L20-23 image 424 0.38 -0.440 0.089
+L20-23 last 424 0.53 -0.612 0.115
+L24-27 image 424 0.19 -0.217 0.042
+L24-27 last 424 0.69 -0.796 0.147
+L28-31 image 424 0.11 -0.127 0.029
+L28-31 last 424 1.14 -1.324 0.195
+L4-7 image 424 1.00 -1.156 0.182
+L4-7 last 424 0.01 -0.011 0.016
+L8-11 image 424 0.98 -1.135 0.176
+L8-11 last 424 0.03 -0.030 0.019
+reading: at image tokens, the earliest band with high recovery is where the encoder-side edit is written into the stream (L0-3 = the encoder-LM interface); at the answer position, the band where recovery rises is where the decision is read. Compare with the L16-24 recovery from the same-image notebook.

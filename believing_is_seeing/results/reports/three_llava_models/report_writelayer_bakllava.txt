@@ -1,0 +1,19 @@
+===== bakllava: where is the edit effect written? grayscale residuals patched into the clean run, per band and site; recovered fraction of the actual gray shift =====
+band site n recovered d_gap vision-wins lost
+L0-3 image 419 1.00 -1.314 0.175
+L0-3 last 419 0.00 -0.001 0.019
+L12-15 image 419 0.89 -1.169 0.152
+L12-15 last 419 0.14 -0.184 0.051
+L16-19 image 419 0.73 -0.955 0.143
+L16-19 last 419 0.39 -0.513 0.092
+L20-23 image 419 0.38 -0.497 0.083
+L20-23 last 419 0.53 -0.693 0.117
+L24-27 image 419 0.11 -0.146 0.048
+L24-27 last 419 0.78 -1.022 0.156
+L28-31 image 419 0.06 -0.079 0.025
+L28-31 last 419 1.06 -1.390 0.184
+L4-7 image 419 0.99 -1.297 0.175
+L4-7 last 419 0.01 -0.018 0.035
+L8-11 image 419 0.95 -1.242 0.168
+L8-11 last 419 0.03 -0.037 0.038
+reading: at image tokens, the earliest band with high recovery is where the encoder-side edit is written into the stream (L0-3 = the encoder-LM interface); at the answer position, the band where recovery rises is where the decision is read. Compare with the L16-24 recovery from the same-image notebook.

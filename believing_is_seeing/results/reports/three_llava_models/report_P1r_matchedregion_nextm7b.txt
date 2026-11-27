@@ -1,0 +1,4 @@
+===== nextm7b: object vs rest vs RANDOM REGION of matched area (gray edit) =====
+ gray_object n=364 gap shift -0.834 [-1.057, -0.639]
+ gray_rest n=364 gap shift -0.278 [-0.421, -0.140]
+ gray_random_matched_area n=364 gap shift -0.209 [-0.287, -0.137]

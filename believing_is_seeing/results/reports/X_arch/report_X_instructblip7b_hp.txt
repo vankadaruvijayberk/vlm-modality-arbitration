@@ -1,0 +1,56 @@
+===== X instructblip7b (InstructBLIP-Vicuna-7B): Salesforce/instructblip-vicuna-7b | Q-Former: 32 text-conditioned query tokens prepended to the LM sequence | transformers 4.57.6 | instructblip (instructblip), 32 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1427 of 1593; by source whoops_aha 403 (vision-win 0.787), vilp 567 (vision-win 0.397), visual_counterfact 457 (vision-win 0.978)
+lse: prior-valid 1447 of 1593; by source whoops_aha 419 (vision-win 0.792), vilp 567 (vision-win 0.397), visual_counterfact 461 (vision-win 0.978)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 10 items; a whitespace piece skipped on 31 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=402): at relative depth 0.250: 0.56, 0.500: 0.75, 0.625: 0.89, 0.750: 0.93, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ vilp (n=562): at relative depth 0.250: 0.54, 0.500: 0.64, 0.625: 0.86, 0.750: 0.89, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=455): at relative depth 0.250: 0.56, 0.500: 0.76, 0.625: 0.88, 0.750: 0.98, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.75
+ text_control (n=498): at relative depth 0.250: 0.53, 0.500: 0.63, 0.625: 0.78, 0.750: 0.84, 1.000: 0.93; max 0.93, within 0.02 of max from depth 0.94
+runtime 36.0 min
+heads: 1024 heads in 32 attention layers; top 20 by DLA toward the image answer on 200 selection items; ablated on 200 held-out items
+ top heads mean relative depth 0.75 (median layer 23); language-trusting bottom 20 mean relative depth 0.70; top-20 share of positive DLA 0.50; select-vs-eval DLA correlation 0.92
+ top heads: L23H24, L20H27, L23H20, L28H17, L29H22, L19H26, L24H7, L25H25, L21H23, L25H14, L30H4, L20H22, L24H5, L18H28, L24H8, L21H4, L21H15, L23H17, L28H16, L16H28
+ mean-ablate top 20: image-wins flipped 0.087 of 160, prior-wins flipped 0.050, mean gap change -1.04
+ 95% intervals over items: image-wins flipped [0.050, 0.138], prior-wins flipped [0.000, 0.125], mean gap change [-1.192, -0.890]
+ 20 layer-matched random sets, image-wins flipped: mean +0.005, range +0.000 to +0.019; top set +0.087; share of sets at least as extreme, with the top set counted, p = 0.048
+ 20 layer-matched random sets, prior-wins flipped: mean +0.010, range +0.000 to +0.025; top set +0.050; share of sets at least as extreme, with the top set counted, p = 0.048
+ 20 layer-matched random sets, mean gap change: mean +0.008, range -0.107 to +0.121; top set -1.041; share of sets at least as extreme, with the top set counted, p = 0.048
+ prior-agreeing items (n = 87, image and text-only answer agree): mean-ablate top 20: decisions flipped 0.047 [0.012, 0.093], mean gap change -0.82 [-1.038, -0.617]
+ random sets, decisions flipped: mean +0.004, range +0.000 to +0.023; p = 0.048
+ random sets, mean gap change: mean +0.005, range -0.051 to +0.110; p = 0.048
+ errors 0; minutes 15.9
+paired-image band map, ViLP (prior-consistent image -> conflict image run; image positions / other prompt positions / answer position; self-test worst relative deviation 0.0e+00; errors 0):
+ release check: 600 cached rows against 300 release rows; question match 1.000, conflict answer 1.000, expected answer 1.000, conflict image 1.000 (median difference 0.00 of 255), consistent image differs 1.000; dropped 0
+ 594 items scored; the prior-consistent image favours the expected answer on 0.965; image wins on the conflict image 0.423; median move -4.44 logits
+ all (screened 594, moved >= 0.5: 555); image-answer crossing 0.62; text-site peak 0.15 in band 3
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum decision reversed: image / text / answer
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.00 [-0.00, 0.01] -0.00 [-0.00, 0.00] 1.00 0.414 / 0.005 / 0.002
+ 1 4-7 0.12 1.00 [0.99, 1.00] 0.02 [0.00, 0.04] -0.00 [-0.00, 0.00] 1.02 0.413 / 0.038 / 0.004
+ 2 8-11 0.25 0.99 [0.97, 1.01] 0.09 [0.05, 0.13] -0.00 [-0.00, 0.00] 1.08 0.409 / 0.126 / 0.005
+ 3 12-15 0.38 0.93 [0.90, 0.96] 0.15 [0.11, 0.19] 0.02 [-0.01, 0.05] 1.10 0.396 / 0.142 / 0.058
+ 4 16-19 0.50 0.81 [0.78, 0.83] 0.14 [0.11, 0.17] 0.26 [0.23, 0.28] 1.20 0.368 / 0.106 / 0.191
+ 5 20-23 0.62 0.50 [0.48, 0.53] 0.09 [0.07, 0.12] 0.53 [0.51, 0.55] 1.13 0.250 / 0.047 / 0.335
+ 6 24-27 0.75 0.13 [0.11, 0.14] 0.10 [0.09, 0.11] 0.76 [0.75, 0.78] 1.00 0.065 / 0.045 / 0.386
+ 7 28-31 0.88 0.07 [0.06, 0.08] 0.08 [0.08, 0.09] 0.97 [0.96, 0.97] 1.13 0.045 / 0.047 / 0.409
+ image_win (screened 251, moved >= 0.5: 246); image-answer crossing 0.59; text-site peak 0.21 in band 3
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum decision reversed: image / text / answer
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.00 [0.00, 0.00] 0.00 [-0.00, 0.00] 1.00 0.935 / 0.008 / 0.000
+ 1 4-7 0.12 1.00 [0.99, 1.00] 0.02 [0.01, 0.03] -0.00 [-0.00, 0.00] 1.02 0.931 / 0.053 / 0.000
+ 2 8-11 0.25 0.98 [0.96, 0.99] 0.16 [0.14, 0.19] 0.00 [-0.00, 0.00] 1.14 0.923 / 0.228 / 0.008
+ 3 12-15 0.38 0.93 [0.91, 0.95] 0.21 [0.19, 0.24] 0.09 [0.07, 0.10] 1.23 0.894 / 0.280 / 0.093
+ 4 16-19 0.50 0.79 [0.76, 0.82] 0.17 [0.15, 0.18] 0.33 [0.31, 0.35] 1.29 0.829 / 0.228 / 0.419
+ 5 20-23 0.62 0.44 [0.41, 0.46] 0.10 [0.09, 0.11] 0.58 [0.56, 0.60] 1.12 0.561 / 0.098 / 0.756
+ 6 24-27 0.75 0.09 [0.08, 0.11] 0.09 [0.08, 0.10] 0.77 [0.76, 0.79] 0.96 0.134 / 0.102 / 0.870
+ 7 28-31 0.88 0.06 [0.05, 0.07] 0.08 [0.07, 0.08] 0.97 [0.97, 0.98] 1.11 0.093 / 0.106 / 0.923
+ prior_win (screened 343, moved >= 0.5: 309); image-answer crossing 0.64; text-site peak 0.11 in band 6
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum decision reversed: image / text / answer
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.00 [-0.01, 0.01] -0.00 [-0.00, 0.00] 1.00 0.000 / 0.003 / 0.003
+ 1 4-7 0.12 1.00 [0.99, 1.00] 0.02 [-0.00, 0.05] -0.00 [-0.00, 0.00] 1.02 0.000 / 0.026 / 0.006
+ 2 8-11 0.25 1.01 [0.97, 1.03] 0.04 [-0.04, 0.11] -0.00 [-0.01, 0.00] 1.04 0.000 / 0.045 / 0.003
+ 3 12-15 0.38 0.93 [0.88, 0.97] 0.10 [0.03, 0.18] -0.03 [-0.08, 0.01] 1.00 0.000 / 0.032 / 0.029
+ 4 16-19 0.50 0.83 [0.78, 0.87] 0.11 [0.06, 0.17] 0.20 [0.15, 0.24] 1.14 0.000 / 0.010 / 0.010
+ 5 20-23 0.62 0.56 [0.51, 0.59] 0.09 [0.06, 0.13] 0.49 [0.46, 0.53] 1.14 0.003 / 0.006 / 0.000
+ 6 24-27 0.75 0.16 [0.13, 0.18] 0.11 [0.09, 0.13] 0.76 [0.74, 0.78] 1.03 0.010 / 0.000 / 0.000
+ 7 28-31 0.88 0.08 [0.07, 0.10] 0.09 [0.08, 0.10] 0.97 [0.96, 0.98] 1.14 0.006 / 0.000 / 0.000

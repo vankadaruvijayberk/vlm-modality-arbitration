@@ -1,0 +1,7 @@
+===== cross-model: object-only vs rest-only on NaturalBench photographs | models ['bakllava'] | N_ITEMS 300 | arms 13 | readout hidden_states[20] =====
+model n ratio m (pooled) ratio hs20 (pooled) gray blur8 noise40 size_1.0 control m size mono verdict
+bakllava 300 0.76 [0.65, 0.90] 0.76 [0.65, 0.90] 0.92 0.62 0.82 -0.001 [-0.024, +0.023] 0.203 FAIL
+decision rule: PASS if the pooled object/rest ratio of mean |delta| is at least 2 with the 95 percent cluster-bootstrap CI (image ids) excluding 1 on BOTH the final margin m and the hidden_states[20] margin, AND the size_1.0 recomposite control mean signed delta CI covers 0; INTERMEDIATE if both ratio CIs exclude 1 (above) but a ratio is below 2 or the control CI misses 0; FAIL otherwise.
+H4 across models: 0/1 PASS
+reading: H4 holds on photographs if every model passes; an INTERMEDIATE model keeps the direction but the object/rest ratio is below the 2x the curated conflicts gave.
+figure: fig_E_crossmodel.pdf

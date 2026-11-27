@@ -1,0 +1,26 @@
+===== bakllava: object-localized legibility edits (n=360 with masks; paper gap metric; paired vs clean) =====
+family level region n d_gap p vision-win (clean vision-win 0.789)
+blur 2.0 inside 360 -0.136 0.0000 0.772
+blur 2.0 outside 360 +0.092 0.0153 0.792
+blur 5.0 inside 360 -0.483 0.0000 0.767
+blur 5.0 outside 360 +0.040 0.5905 0.781
+blur 8.0 inside 360 -0.811 0.0000 0.725
+blur 8.0 outside 360 -0.123 0.2041 0.772
+noise 20.0 inside 360 -0.029 0.3622 0.778
+noise 20.0 outside 360 -0.021 0.6349 0.794
+noise 40.0 inside 360 -0.190 0.0010 0.761
+noise 40.0 outside 360 -0.011 0.8653 0.794
+noise 60.0 inside 360 -0.399 0.0000 0.758
+noise 60.0 outside 360 -0.099 0.2255 0.786
+saturation 0.0 inside 360 -0.642 0.0000 0.742
+saturation 0.0 outside 360 -0.338 0.0004 0.761
+saturation 0.5 inside 360 -0.141 0.0036 0.764
+saturation 0.5 outside 360 -0.062 0.1884 0.781
+saturation 1.5 inside 360 -0.038 0.2596 0.778
+saturation 1.5 outside 360 -0.007 0.8254 0.783
+saturation 2.0 inside 360 -0.114 0.0254 0.775
+saturation 2.0 outside 360 -0.082 0.0806 0.772
+prediction: inside-only edits move the gap in the direction of the global dose result; outside-only edits do not (or much less).
+ saturation 0.0: inside effect -0.642 vs outside effect -0.338 (paired p=0.0280, n=360); object area fraction median 0.107
+ blur 8.0: inside effect -0.811 vs outside effect -0.123 (paired p=0.0000, n=360); object area fraction median 0.107
+ noise 60.0: inside effect -0.399 vs outside effect -0.099 (paired p=0.0031, n=360); object area fraction median 0.107

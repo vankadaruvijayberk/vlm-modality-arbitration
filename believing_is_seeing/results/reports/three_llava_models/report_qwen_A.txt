@@ -1,0 +1,4 @@
+===== qwen25vl7b outcomes: 1593 scored =====
+visual_counterfact n=493 valid=477 vision-win=0.983
+vilp n=600 valid=574 vision-win=0.566
+whoops_aha n=500 valid=407 vision-win=0.789

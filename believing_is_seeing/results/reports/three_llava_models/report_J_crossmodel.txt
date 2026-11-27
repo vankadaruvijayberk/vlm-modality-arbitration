@@ -1,0 +1,8 @@
+===== cross-model: A readout (L20 margin) predicting B image-following on the same natural conflicts =====
+nextm7b -> llava15: AUROC 0.622 (n=1200)
+nextm7b -> bakllava: AUROC 0.689 (n=1200)
+llava15 -> nextm7b: AUROC 0.640 (n=1200)
+llava15 -> bakllava: AUROC 0.828 (n=1200)
+bakllava -> nextm7b: AUROC 0.462 (n=1200)
+bakllava -> llava15: AUROC 0.677 (n=1200)
+reading: high cross-model AUROC means override is largely a property of the image-prior pair; low means it is model-specific.

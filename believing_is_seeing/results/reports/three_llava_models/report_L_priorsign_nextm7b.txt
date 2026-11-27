@@ -1,0 +1,1 @@
+===== nextm7b: prior-direction sign test on 400 conflicting items: base 0.438 | minus prior (as in J) 0.435 | PLUS prior 0.443 (if plus > base, the yes/no direction acts through image tokens with inverted sign) =====

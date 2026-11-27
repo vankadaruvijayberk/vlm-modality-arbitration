@@ -1,0 +1,59 @@
+===== C5 llava15: manipulation check, within-item prior weight (M prefixes) vs between-item prior weight (stage-1 selection) =====
+items 417 (M priors 417), rows 13761 by condition {'neutral': 4587, 'strengthen': 4587, 'weaken': 4587}; prior center 4.738
+stage-1 neutral prior (cached outcomes_v7) vs M neutral prior: Pearson 1.0000, median abs diff 0.0039 nats
+ prefix strengthen n 417 median prior shift +3.289 nats frac in intended direction 0.906 prior still favoured 0.995 -> VALID
+ prefix strengthen_generic n 417 median prior shift +0.131 nats frac in intended direction 0.559 prior still favoured 0.971 -> INVALID
+ prefix weaken n 417 median prior shift -1.672 nats frac in intended direction 0.854 prior still favoured 0.835 -> VALID
+valid prefixes: ['strengthen', 'weaken']; prefixes M gridded: ['strengthen', 'weaken']
+b_sel (stage-1 F1, OOD, selection design): 0.310 (se 0.082); a 0.060
+[primary] conditions ['neutral', 'strengthen', 'weaken']: 417 items, 13761 rows
+ b_man (within item) 0.539 (se 0.033) | b between items, same rows 0.209 (se 0.035) | b_sel on the neutral rows of these items 0.195 (se 0.037) | a 0.049
+ TOST b_man vs stage-1 b_sel (20 pct): delta +0.541, 90 pct CI [+0.128, +0.953] -> INCONCLUSIVE
+ b within vs b between, same fit (joint covariance): delta +0.883, 90 pct CI [+0.668, +1.098] -> not equivalent
+ bootstrap (500 item resamples): b_man 95 pct [0.484, 0.612]; b_sel same items [0.132, 0.272]; relative difference 90 pct [+0.732, +1.163] -> DIFFERENT
+ with one dummy per prefix: b_man 0.315 (se 0.040); direct prefix effects (logits): strengthen -1.922 [-2.249, -1.594]; weaken -0.394 [-0.564, -0.224]
+ additivity: log_tau x prior_w -0.002 [-0.010, +0.006]
+ OOD (boundary train -> interior test, 131 test items, 2620 rows): pseudo-R2 0.252 (null p95 0.001, PASS at null + 0.1); no prior term -0.029; neutral prior fed in -0.101; stage-1 parameters 0.265 (with neutral prior -0.144); AUROC 0.848, Brier 0.202, max calibration gap 0.442; b from boundary fit 0.262
+ strengthen: median prior shift +3.289 nats; vision-win change all levels observed -0.572 predicted -0.216; clean image observed -0.568 predicted -0.212
+ weaken: median prior shift -1.672 nats; vision-win change all levels observed +0.034 predicted +0.091; clean image observed +0.034 predicted +0.086
+[all_valid] conditions ['neutral', 'strengthen', 'weaken']: 417 items, 13761 rows
+ b_man (within item) 0.539 (se 0.033) | b between items, same rows 0.209 (se 0.035) | b_sel on the neutral rows of these items 0.195 (se 0.037) | a 0.049
+ TOST b_man vs stage-1 b_sel (20 pct): delta +0.541, 90 pct CI [+0.128, +0.953] -> INCONCLUSIVE
+ b within vs b between, same fit (joint covariance): delta +0.883, 90 pct CI [+0.668, +1.098] -> not equivalent
+ with one dummy per prefix: b_man 0.315 (se 0.040); direct prefix effects (logits): strengthen -1.922 [-2.249, -1.594]; weaken -0.394 [-0.564, -0.224]
+ additivity: log_tau x prior_w -0.002 [-0.010, +0.006]
+ OOD (boundary train -> interior test, 131 test items, 2620 rows): pseudo-R2 0.252 (null p95 0.001, PASS at null + 0.1); no prior term -0.029; neutral prior fed in -0.101; stage-1 parameters 0.265 (with neutral prior -0.144); AUROC 0.848, Brier 0.202, max calibration gap 0.442; b from boundary fit 0.262
+ strengthen: median prior shift +3.289 nats; vision-win change all levels observed -0.572 predicted -0.216; clean image observed -0.568 predicted -0.212
+ weaken: median prior shift -1.672 nats; vision-win change all levels observed +0.034 predicted +0.091; clean image observed +0.034 predicted +0.086
+[no_naming] conditions ['neutral', 'weaken']: 417 items, 9174 rows
+ b_man (within item) 0.115 (se 0.027) | b between items, same rows 0.258 (se 0.039) | b_sel on the neutral rows of these items 0.195 (se 0.037) | a 0.049
+ TOST b_man vs stage-1 b_sel (20 pct): delta -0.917, 90 pct CI [-1.373, -0.460] -> DIFFERENT
+ b within vs b between, same fit (joint covariance): delta -0.768, 90 pct CI [-1.137, -0.398] -> not equivalent
+ with one dummy per prefix: b_man 0.123 (se 0.035); direct prefix effects (logits): weaken -0.031 [-0.159, +0.097]
+ additivity: log_tau x prior_w +0.001 [-0.009, +0.011]
+ OOD (boundary train -> interior test, 131 test items, 1310 rows): pseudo-R2 0.142 (null p95 0.001, PASS at null + 0.1); no prior term -0.002; neutral prior fed in 0.010; stage-1 parameters 0.136 (with neutral prior -0.036); AUROC 0.686, Brier 0.147, max calibration gap 0.033; b from boundary fit 0.227
+ weaken: median prior shift -1.672 nats; vision-win change all levels observed +0.034 predicted +0.091; clean image observed +0.034 predicted +0.086
+[only_strengthen] conditions ['neutral', 'strengthen']: 417 items, 9174 rows
+ b_man (within item) 0.691 (se 0.048) | b between items, same rows 0.171 (se 0.033) | b_sel on the neutral rows of these items 0.195 (se 0.037) | a 0.053
+ TOST b_man vs stage-1 b_sel (20 pct): delta +0.762, 90 pct CI [+0.378, +1.146] -> DIFFERENT
+ b within vs b between, same fit (joint covariance): delta +1.205, 90 pct CI [+1.008, +1.403] -> not equivalent
+ with one dummy per prefix: b_man 0.356 (se 0.055); direct prefix effects (logits): strengthen -1.730 [-2.099, -1.360]
+ additivity: log_tau x prior_w -0.003 [-0.014, +0.009]
+ OOD (boundary train -> interior test, 131 test items, 1310 rows): pseudo-R2 0.285 (null p95 0.001, PASS at null + 0.1); no prior term -0.056; neutral prior fed in -0.173; stage-1 parameters 0.309 (with neutral prior -0.241); AUROC 0.754, Brier 0.259, max calibration gap 0.450; b from boundary fit 0.254
+ strengthen: median prior shift +3.289 nats; vision-win change all levels observed -0.572 predicted -0.216; clean image observed -0.568 predicted -0.212
+[only_weaken] conditions ['neutral', 'weaken']: 417 items, 9174 rows
+ b_man (within item) 0.115 (se 0.027) | b between items, same rows 0.258 (se 0.039) | b_sel on the neutral rows of these items 0.195 (se 0.037) | a 0.049
+ TOST b_man vs stage-1 b_sel (20 pct): delta -0.917, 90 pct CI [-1.373, -0.460] -> DIFFERENT
+ b within vs b between, same fit (joint covariance): delta -0.768, 90 pct CI [-1.137, -0.398] -> not equivalent
+ with one dummy per prefix: b_man 0.123 (se 0.035); direct prefix effects (logits): weaken -0.031 [-0.159, +0.097]
+ additivity: log_tau x prior_w +0.001 [-0.009, +0.011]
+ OOD (boundary train -> interior test, 131 test items, 1310 rows): pseudo-R2 0.142 (null p95 0.001, PASS at null + 0.1); no prior term -0.002; neutral prior fed in 0.010; stage-1 parameters 0.136 (with neutral prior -0.036); AUROC 0.686, Brier 0.147, max calibration gap 0.033; b from boundary fit 0.227
+ weaken: median prior shift -1.672 nats; vision-win change all levels observed +0.034 predicted +0.091; clean image observed +0.034 predicted +0.086
+ C5 manipulation check (b_man vs b_sel TOST, primary prefixes ['strengthen', 'weaken']): INCONCLUSIVE
+vision-win rate by condition, family, level:
+ neutral blur 0:0.73 1:0.74 2:0.74 3:0.73 5:0.71 8:0.68
+ neutral noise 5:0.74 10:0.73 20:0.73 40:0.72 60:0.72
+ strengthen blur 0:0.16 1:0.16 2:0.17 3:0.16 5:0.14 8:0.11
+ strengthen noise 5:0.16 10:0.17 20:0.16 40:0.15 60:0.15
+ weaken blur 0:0.76 1:0.76 2:0.77 3:0.77 5:0.74 8:0.71
+ weaken noise 5:0.77 10:0.76 20:0.77 40:0.77 60:0.76

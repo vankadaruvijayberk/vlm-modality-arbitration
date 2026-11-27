@@ -1,0 +1,8 @@
+===== bakllava: necessity in BOTH directions, gap-based, bootstrap 95% CIs =====
+arm vision-wins: flip% gap shift (CI) prior-wins: flip% gap shift (CI)
+decision_256_increment 2.6% -0.133 [-0.198, -0.071] 1.9% -0.158 [-0.282, -0.020]
+decision_256_residual 9.3% -0.926 [-1.176, -0.664] 9.3% -0.409 [-0.872, +0.087]
+random_256_increment 1.6% +0.005 [-0.043, +0.052] 2.8% -0.023 [-0.107, +0.070]
+random_256_residual 2.2% -0.036 [-0.146, +0.089] 4.7% +0.064 [-0.146, +0.296]
+whole_update 7.1% -0.514 [-0.753, -0.262] 11.2% +0.301 [-0.221, +0.867]
+reading: Lietzow-style asymmetry predicts prior-wins flip far more than vision-wins under the same ablation; if so, the subspace is where the PRIOR is read. Gap shifts with CIs are the necessity measure; flip% is secondary.

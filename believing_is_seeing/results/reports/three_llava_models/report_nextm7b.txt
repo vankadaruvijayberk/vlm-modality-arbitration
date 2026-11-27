@@ -1,0 +1,9 @@
+===== nextm7b =====
+heads identified on n=424 | cfact mean layer 25.2 | fact mean layer 23.2
+GATE H_cofa shared 17/20 | H_fact shared 15/20 | paper cfact ranks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 20, 23, 30]
+rows 2113 | vision-win 0.763 | sinks/image median 18 | IoU raw-sink 0.910 raw-contrast 0.402
+head signal vs vision-win r=+0.610 p=0.0000
+region_raw_k40 head-controlled within-source: vilp +0.028 (p=0.502) | visual_counterfact -0.034 (p=0.460) | visual_counterfact_size +0.271 (p=0.000) | whoops_aha +0.150 (p=0.002)
+region_contrast_k80 head-controlled within-source: vilp +0.059 (p=0.154) | visual_counterfact -0.029 (p=0.528) | visual_counterfact_size -0.017 (p=0.670) | whoops_aha +0.168 (p=0.001)
+mass_cofa head-controlled within-source: vilp +0.180 (p=0.000) | visual_counterfact +0.087 (p=0.056) | visual_counterfact_size +0.005 (p=0.901) | whoops_aha +0.149 (p=0.002)
+attn_concentration_k40 head-controlled within-source: vilp -0.030 (p=0.467) | visual_counterfact +0.020 (p=0.667) | visual_counterfact_size -0.052 (p=0.202) | whoops_aha -0.110 (p=0.023)

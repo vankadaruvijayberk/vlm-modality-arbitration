@@ -1,0 +1,15 @@
+===== qwen25vl7b: band map (gray copy patched into clean run), image tokens vs answer position =====
+ L0-3_image n=300 recovered +1.00
+ L0-3_last n=300 recovered +0.02
+ L12-15_image n=300 recovered +0.95
+ L12-15_last n=300 recovered +0.09
+ L16-19_image n=300 recovered +0.84
+ L16-19_last n=300 recovered +0.28
+ L20-23_image n=300 recovered +0.67
+ L20-23_last n=300 recovered +0.62
+ L24-27_image n=300 recovered +0.17
+ L24-27_last n=300 recovered +1.59
+ L4-7_image n=300 recovered +0.97
+ L4-7_last n=300 recovered +0.02
+ L8-11_image n=300 recovered +0.97
+ L8-11_last n=300 recovered +0.04

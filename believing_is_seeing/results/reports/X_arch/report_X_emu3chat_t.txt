@@ -1,0 +1,30 @@
+===== X emu3chat (Emu3-Chat): BAAI/Emu3-Chat-hf | early fusion: discrete VQ image tokens in a shared vocabulary, LM trained on both modalities | transformers 4.57.6 | emu3 (emu3), 32 decoder layers; VQ tokens at 262144 pixels | attn sdpa | torch.bfloat16 =====
+items scored 500, errors 0
+maxsum: prior-valid 407 of 500; by source whoops_aha 407 (vision-win 0.641)
+lse: prior-valid 417 of 500; by source whoops_aha 417 (vision-win 0.631)
+answer tokenization: {'in_context': np.int64(500)}; same first content token for fact and counterfactual on 1 items; a whitespace piece skipped on 1 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=406): at relative depth 0.250: 0.60, 0.500: 0.70, 0.625: 0.74, 0.750: 0.81, 1.000: 1.00; max 1.00, within 0.02 of max from depth 1.00
+ text_control (n=499): at relative depth 0.250: 0.69, 0.500: 0.76, 0.625: 0.82, 0.750: 0.87, 1.000: 0.97; max 0.97, within 0.02 of max from depth 1.00
+runtime 31.0 min
+three-site band map (gray copy -> clean run; image positions / other prompt positions / answer position; self-test worst relative deviation 0.0e+00; errors 0):
+ conflict (screened 300, moved >= 0.5: 227; median positions: image 4160, text 30); text-site peak 0.16 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.01 [-0.00, 0.02] 0.01 [0.00, 0.02] 1.02
+ 1 4-7 0.12 0.99 [0.97, 1.00] 0.04 [0.02, 0.06] 0.01 [-0.00, 0.02] 1.04
+ 2 8-11 0.25 0.95 [0.93, 0.98] 0.08 [0.04, 0.12] 0.07 [0.04, 0.10] 1.11
+ 3 12-15 0.38 0.77 [0.71, 0.83] 0.14 [0.07, 0.21] 0.22 [0.17, 0.28] 1.13
+ 4 16-19 0.50 0.55 [0.48, 0.62] 0.16 [0.09, 0.22] 0.33 [0.28, 0.39] 1.04
+ 5 20-23 0.62 0.50 [0.43, 0.57] 0.15 [0.10, 0.19] 0.45 [0.38, 0.51] 1.09
+ 6 24-27 0.75 0.38 [0.30, 0.45] 0.10 [0.06, 0.13] 0.56 [0.49, 0.63] 1.04
+ 7 28-31 0.88 0.34 [0.27, 0.42] 0.05 [0.03, 0.08] 0.74 [0.68, 0.79] 1.13
+ agree (screened 86, moved >= 0.5: 48; median positions: image 4160, text 31); text-site peak 0.26 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.04 [0.01, 0.06] 0.00 [-0.01, 0.02] 1.04
+ 1 4-7 0.12 0.95 [0.91, 0.99] 0.07 [0.02, 0.13] 0.02 [-0.01, 0.04] 1.04
+ 2 8-11 0.25 0.89 [0.81, 0.96] 0.17 [0.10, 0.26] 0.01 [-0.06, 0.07] 1.07
+ 3 12-15 0.38 0.80 [0.66, 0.91] 0.19 [0.10, 0.30] 0.01 [-0.12, 0.12] 1.00
+ 4 16-19 0.50 0.63 [0.50, 0.75] 0.26 [0.14, 0.38] 0.15 [-0.01, 0.29] 1.04
+ 5 20-23 0.62 0.54 [0.40, 0.68] 0.24 [0.13, 0.36] 0.41 [0.24, 0.55] 1.19
+ 6 24-27 0.75 0.36 [0.23, 0.50] 0.13 [0.06, 0.20] 0.57 [0.38, 0.71] 1.05
+ 7 28-31 0.88 0.33 [0.20, 0.45] 0.05 [0.00, 0.10] 0.68 [0.56, 0.78] 1.06

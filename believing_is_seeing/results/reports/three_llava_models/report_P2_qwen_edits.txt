@@ -1,0 +1,8 @@
+===== qwen25vl7b: object-level edits on WHOOPS (second encoder family) =====
+ gray_object n=348 gap shift -0.878 [-1.127, -0.633] | vision-win 0.851 -> 0.796
+ gray_rest n=348 gap shift -0.375 [-0.586, -0.176] | vision-win 0.851 -> 0.822
+ gray_random_matched_area n=348 gap shift -0.227 [-0.356, -0.103] | vision-win 0.851 -> 0.833
+ size_0.5 n=348 gap shift -0.774 [-0.960, -0.583] | vision-win 0.851 -> 0.822
+ size_0.75 n=348 gap shift -0.455 [-0.600, -0.310] | vision-win 0.851 -> 0.836
+ size_1.0 n=348 gap shift -0.016 [-0.060, +0.031] | vision-win 0.851 -> 0.853
+counts if object/rest >= 3x, size dose monotone with size_1.0 flat, and random matched-area near rest.

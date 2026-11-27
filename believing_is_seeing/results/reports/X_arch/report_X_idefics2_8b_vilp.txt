@@ -1,0 +1,17 @@
+===== X idefics2_8b (Idefics2-8B): HuggingFaceM4/idefics2-8b | perceiver resampler: 64 latent tokens per image in the LM sequence | transformers 4.57.6 | idefics2 (idefics2), 32 decoder layers; no image splitting (64 tokens) | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1442 of 1593; by source whoops_aha 418 (vision-win 0.816), vilp 573 (vision-win 0.499), visual_counterfact 451 (vision-win 0.956)
+lse: prior-valid 1460 of 1593; by source whoops_aha 427 (vision-win 0.810), vilp 573 (vision-win 0.499), visual_counterfact 460 (vision-win 0.957)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 10 items; a whitespace piece skipped on 33 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=417): at relative depth 0.250: 0.67, 0.500: 0.76, 0.625: 0.83, 0.750: 0.90, 1.000: 0.99; max 0.99, within 0.02 of max from depth 0.94
+ vilp (n=569): at relative depth 0.250: 0.51, 0.500: 0.57, 0.625: 0.74, 0.750: 0.79, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=449): at relative depth 0.250: 0.45, 0.500: 0.73, 0.625: 0.93, 0.750: 0.97, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.91
+ text_control (n=497): at relative depth 0.250: 0.70, 0.500: 0.77, 0.625: 0.84, 0.750: 0.89, 1.000: 0.94; max 0.95, within 0.02 of max from depth 0.88
+dose grid: 573 vilp items, 5730 rows, errors 0
+ vision-win blur: clean 0.499 1:0.518 2:0.504 3:0.468 5:0.400 8:0.319
+ vision-win noise: clean 0.499 5:0.510 10:0.520 20:0.518 40:0.496 60:0.473
+F1: a = 0.169 [0.104, 0.234], b = 0.360 [0.242, 0.478], c = 1.11 [0.68, 1.54]; n = 1761/401; held out -0.070 (null p95 0.034); in-dist 0.035; AUROC 0.67; dF4 -0.267 (int p 0.01)
+ 50 splits: a median 0.135 (0.10 to 0.17), b median 0.314 (0.26 to 0.39), held out 0.080 (-0.08 to 0.22); both > 0 on 1.00
+ prior tertile edges 5.92 / 9.54 (median 7.81); clean vision-win by tertile {0: 0.675392670157068, 1: 0.518324607329843, 2: 0.3036649214659686}; proxy Spearman {'blur': 0.8285714285714287, 'noise': 0.48571428571428577}
+runtime 45.9 min

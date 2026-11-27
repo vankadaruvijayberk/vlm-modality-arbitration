@@ -1,0 +1,6 @@
+===== nextm7b: does the untrained layer-L Yes/No margin predict the model's ERRORS before generation? (AUROC for error; risk-coverage at 80% coverage) =====
+bench n acc L12 L16 L20 L24 |final| err@80%cov(L20)
+hallusionbench 951 0.523 0.538 0.460 0.447 0.455 0.572 0.514 (full-coverage error 0.477)
+mme 1500 0.783 0.526 0.490 0.510 0.497 0.768 0.247 (full-coverage error 0.217)
+pope 1500 0.880 0.517 0.496 0.615 0.510 0.835 0.105 (full-coverage error 0.120)
+reading: |margin| at layer 20 as a confidence score, no training; AUROC > 0.5 for error means the model's own mid-depth state flags answers it will get wrong; compare with |final| (post-hoc confidence).

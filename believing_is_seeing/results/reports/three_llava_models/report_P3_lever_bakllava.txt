@@ -1,0 +1,11 @@
+===== bakllava: HELD-OUT sign-corrected lever (selected m_plus_a1.0 on 400 items; tested on 800 conflicting + 1200 consistent) =====
+ test_conflicting selected base 0.400 | always-on 0.535 | gated 0.446 (n=800, SE~0.018)
+ test_conflicting original_sign base 0.400 | always-on 0.302 | gated 0.366 (n=800, SE~0.018)
+ test_conflicting random_dir base 0.400 | always-on 0.412 | gated 0.398 (n=800, SE~0.018)
+ test_conflicting text_site base 0.400 | always-on 0.003 | gated 0.346 (n=800, SE~0.018)
+ test_consistent selected base 0.768 | always-on 0.662 | gated 0.723 (n=1200, SE~0.014)
+ test_consistent original_sign base 0.768 | always-on 0.838 | gated 0.797 (n=1200, SE~0.014)
+ test_consistent random_dir base 0.768 | always-on 0.767 | gated 0.773 (n=1200, SE~0.014)
+ test_consistent text_site base 0.768 | always-on 1.000 | gated 0.811 (n=1200, SE~0.014)
+ ALL test items: base 0.621 | selected always-on 0.611 | selected gated 0.613
+reading: counts if held-out conflicting gain >= 2 SE, consistent loss <= 1 point, and net positive over all items; random_dir and text_site are the controls.

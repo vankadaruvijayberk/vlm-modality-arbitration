@@ -1,0 +1,46 @@
+===== X idefics2_8b (Idefics2-8B): HuggingFaceM4/idefics2-8b | perceiver resampler: 64 latent tokens per image in the LM sequence | transformers 4.57.6 | idefics2 (idefics2), 32 decoder layers; no image splitting (64 tokens) | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1442 of 1593; by source whoops_aha 418 (vision-win 0.816), vilp 573 (vision-win 0.499), visual_counterfact 451 (vision-win 0.956)
+lse: prior-valid 1460 of 1593; by source whoops_aha 427 (vision-win 0.810), vilp 573 (vision-win 0.499), visual_counterfact 460 (vision-win 0.957)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 10 items; a whitespace piece skipped on 33 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=417): at relative depth 0.250: 0.67, 0.500: 0.76, 0.625: 0.83, 0.750: 0.90, 1.000: 0.99; max 0.99, within 0.02 of max from depth 0.94
+ vilp (n=569): at relative depth 0.250: 0.51, 0.500: 0.57, 0.625: 0.74, 0.750: 0.79, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=449): at relative depth 0.250: 0.45, 0.500: 0.73, 0.625: 0.93, 0.750: 0.97, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.91
+ text_control (n=497): at relative depth 0.250: 0.70, 0.500: 0.77, 0.625: 0.84, 0.750: 0.89, 1.000: 0.94; max 0.95, within 0.02 of max from depth 0.88
+runtime 152.5 min
+enhancement, object against whole image (SAM3 masks; edits at full size; win = outcome score): 356 items, errors 0, clean vision-win 0.860 (306 image-wins, 50 prior-wins), median object area 0.103, random region {'shift': 256, 'none': 68, 'wrap': 32}
+ arm n gap shift [95% CI] vision-win change vs clean [95% CI] prior-wins rescued image-wins lost
+ unsharp150_object 356 -0.01 [-0.06, +0.05] 0.862 +0.003 [-0.008, +0.014] 0.060 0.007
+ unsharp150_rest 356 -0.07 [-0.14, -0.00] 0.848 -0.011 [-0.022, -0.003] 0.000 0.013
+ unsharp150_random 288 -0.03 [-0.06, +0.00] 0.844 +0.003 [-0.007, +0.014] 0.043 0.004
+ unsharp150_all 356 -0.04 [-0.10, +0.02] 0.851 -0.008 [-0.020, +0.003] 0.020 0.013
+ unsharp300_object 356 -0.13 [-0.21, -0.05] 0.860 +0.000 [-0.020, +0.020] 0.120 0.020
+ unsharp300_rest 356 -0.22 [-0.32, -0.13] 0.843 -0.017 [-0.034, -0.003] 0.020 0.023
+ unsharp300_random 288 -0.08 [-0.12, -0.03] 0.830 -0.010 [-0.024, +0.000] 0.000 0.012
+ unsharp300_all 356 -0.19 [-0.28, -0.10] 0.848 -0.011 [-0.028, +0.003] 0.040 0.020
+ unsharp500_object 356 -0.30 [-0.42, -0.19] 0.846 -0.014 [-0.037, +0.008] 0.120 0.036
+ unsharp500_rest 356 -0.38 [-0.52, -0.26] 0.837 -0.022 [-0.042, -0.006] 0.020 0.029
+ unsharp500_random 288 -0.15 [-0.21, -0.08] 0.833 -0.007 [-0.017, +0.000] 0.000 0.008
+ unsharp500_all 356 -0.43 [-0.55, -0.31] 0.829 -0.031 [-0.053, -0.011] 0.020 0.039
+ contrast1.25_object 356 -0.01 [-0.05, +0.03] 0.865 +0.006 [-0.006, +0.017] 0.060 0.003
+ contrast1.25_rest 356 -0.03 [-0.08, +0.02] 0.854 -0.006 [-0.020, +0.008] 0.040 0.013
+ contrast1.25_random 288 -0.05 [-0.08, -0.01] 0.837 -0.003 [-0.010, +0.000] 0.000 0.004
+ contrast1.25_all 356 +0.01 [-0.04, +0.05] 0.862 +0.003 [-0.008, +0.017] 0.060 0.007
+ contrast1.5_object 356 -0.09 [-0.17, -0.02] 0.868 +0.008 [-0.003, +0.020] 0.080 0.003
+ contrast1.5_rest 356 -0.14 [-0.22, -0.07] 0.846 -0.014 [-0.028, -0.003] 0.000 0.016
+ contrast1.5_random 288 -0.15 [-0.21, -0.09] 0.833 -0.007 [-0.017, +0.000] 0.000 0.008
+ contrast1.5_all 356 -0.11 [-0.19, -0.04] 0.860 +0.000 [-0.014, +0.014] 0.060 0.010
+ contrast2_object 356 -0.32 [-0.46, -0.20] 0.854 -0.006 [-0.025, +0.011] 0.100 0.023
+ contrast2_rest 356 -0.37 [-0.49, -0.26] 0.840 -0.020 [-0.039, -0.003] 0.040 0.029
+ contrast2_random 288 -0.31 [-0.42, -0.20] 0.833 -0.007 [-0.021, +0.007] 0.022 0.012
+ contrast2_all 356 -0.39 [-0.54, -0.26] 0.829 -0.031 [-0.051, -0.011] 0.040 0.042
+ crop_object 356 -1.05 [-1.43, -0.71] 0.798 -0.062 [-0.101, -0.025] 0.280 0.118
+ crop_random 256 -5.69 [-6.36, -4.99] 0.402 -0.438 [-0.496, -0.379] 0.049 0.530
+ unsharp150: gap shift, object minus whole image +0.03 [-0.03, +0.10]; object minus region elsewhere +0.03 [-0.05, +0.10]; object minus rest +0.06 [-0.02, +0.15]
+ unsharp300: gap shift, object minus whole image +0.06 [-0.04, +0.14]; object minus region elsewhere -0.05 [-0.14, +0.06]; object minus rest +0.09 [-0.03, +0.21]
+ unsharp500: gap shift, object minus whole image +0.13 [-0.00, +0.26]; object minus region elsewhere -0.13 [-0.25, +0.01]; object minus rest +0.08 [-0.08, +0.24]
+ contrast1.25: gap shift, object minus whole image -0.02 [-0.06, +0.04]; object minus region elsewhere +0.03 [-0.03, +0.10]; object minus rest +0.02 [-0.05, +0.09]
+ contrast1.5: gap shift, object minus whole image +0.02 [-0.06, +0.10]; object minus region elsewhere +0.06 [-0.04, +0.16]; object minus rest +0.05 [-0.06, +0.15]
+ contrast2: gap shift, object minus whole image +0.07 [-0.05, +0.20]; object minus region elsewhere +0.02 [-0.16, +0.16]; object minus rest +0.05 [-0.10, +0.20]
+ crop: gap shift, object minus region elsewhere +4.21 [+3.56, +4.84]

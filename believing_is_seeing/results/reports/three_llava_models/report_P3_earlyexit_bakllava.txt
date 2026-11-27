@@ -1,0 +1,7 @@
+===== bakllava: EARLY EXIT at layer 20 (n=2400 items; full-depth accuracy 0.582) =====
+ coverage 30%: exited accuracy 0.682 vs full-depth on the same items 0.679 (agreement with the final answer 0.978) | random layer m_L26 exit accuracy 0.686 | decoder layers saved on exited items 12/32
+ coverage 50%: exited accuracy 0.642 vs full-depth on the same items 0.642 (agreement with the final answer 0.962) | random layer m_L18 exit accuracy 0.631 | decoder layers saved on exited items 12/32
+ coverage 60%: exited accuracy 0.622 vs full-depth on the same items 0.619 (agreement with the final answer 0.943) | random layer m_L16 exit accuracy 0.588 | decoder layers saved on exited items 12/32
+ coverage 70%: exited accuracy 0.608 vs full-depth on the same items 0.605 (agreement with the final answer 0.921) | random layer m_L8 exit accuracy 0.505 | decoder layers saved on exited items 12/32
+ coverage 90%: exited accuracy 0.594 vs full-depth on the same items 0.588 (agreement with the final answer 0.860) | random layer m_L10 exit accuracy 0.509 | decoder layers saved on exited items 12/32
+ correctness-AURC (lower better): |centered L20 margin| 0.350 | |final margin| 0.341 | random 0.434

@@ -1,0 +1,1 @@
+===== nextm7b: does discernibility add to unimodal uncertainty (Zhang et al.)? AUROC entropy-only 0.694 | entropy + object area 0.696 (n=425) =====

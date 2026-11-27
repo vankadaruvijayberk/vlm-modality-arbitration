@@ -1,0 +1,20 @@
+===== AT llava15: arbitration trace on 500 COCO val2014 captions (llava-hf/llava-1.5-7b-hf, transformers 4.57.6, greedy, max 160 new tokens, prompt "Please describe this image in detail.") =====
+CHAIR (reimplemented): CHAIR_s 0.534, CHAIR_i 0.152 (546 of 3596 object mentions); mean 107 tokens
+hallucinated vs grounded mentions, AUROC [95% image-clustered CI] (n):
+ low image support (final) 0.541 [0.512, 0.569] (3596)
+ low token log-prob 0.683 [0.654, 0.713] (3596)
+ high entropy 0.681 [0.651, 0.713] (3596)
+ high prior (gray image) 0.437 [0.410, 0.463] (3596)
+ high prior (no image) 0.432 [0.405, 0.459] (3596)
+ low attention share (all heads) 0.464 [0.443, 0.486] (3596)
+ low attention share (visual heads) 0.428 [0.405, 0.452] (3596)
+ low image support (hidden state 16) 0.513 [0.486, 0.540] (3596)
+ low image support (hidden state 20) 0.537 [0.514, 0.560] (3596)
+ low image support (hidden state 24) 0.545 [0.518, 0.571] (3596)
+ mean image support: grounded +1.30, hallucinated +0.70 nats; hallucinated mentions with negative support 0.32
+pointing game on grounded mentions (2851): vis 0.611, arb 0.520, grad 0.632, center 0.495 | box energy: vis 0.488, arb 0.457, grad 0.465, uniform 0.323
+image support by caption position (content tokens): 0-20: mean +1.50, frac>0.5 0.44; 20-40: mean +0.30, frac>0.5 0.17; 40-60: mean +0.19, frac>0.5 0.12; 60-80: mean +0.16, frac>0.5 0.10; 80-100: mean +0.09, frac>0.5 0.07; 100-120: mean +0.08, frac>0.5 0.05; 120-140: mean +0.09, frac>0.5 0.04; 140-1000000: mean +0.01, frac>0.5 0.03
+ image half-life on the 346 captions with 100+ tokens (fraction of image-supported tokens halves every): 34 tokens
+ hallucination rate of mentions by position: 0-20 0.03, 20-40 0.06, 40-60 0.14, 60-80 0.27, 80-100 0.28, 100-120 0.30, 120-140 0.27, 140-1000000 0.18
+WHOOPS conflicts (400, vision-win 0.73): AUROC for vision-win of first-token margin 0.982 (consistency check), image-support contrast 0.846; prior-win from prior (gray) 0.668, (no image) 0.662; image support of the image answer on vision-wins +4.94, of the expected answer on prior-wins +0.16
+runtime 25.1 min

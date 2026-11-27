@@ -1,0 +1,5 @@
+===== nextm7b: concept encoding at image tokens vs grounding outcome (n=424) =====
+ L8: image-token concept projection, image-wins +0.003 vs prior-wins +0.012 (p=0.239) | answer-position projection -0.014 vs -0.030
+ L16: image-token concept projection, image-wins +0.009 vs prior-wins -0.002 (p=0.123) | answer-position projection -0.057 vs -0.138
+ L20: image-token concept projection, image-wins +0.026 vs prior-wins -0.009 (p=0.002) | answer-position projection -0.202 vs -0.501
+reading: Nooralahzadeh et al. report the visual attribute equally encoded whether or not the image wins; equal image-token projections with separated answer-position projections reproduces that dissociation on WHOOPS.

@@ -1,0 +1,7 @@
+===== llava15: VARIANCE-MATCHED subspace controls, full-rank bases fit on other sources, evaluated on WHOOPS (image tokens L16-24, gray edit->clean) =====
+ full n=416 recovered +0.706 [+0.570, +0.837]
+ pca_256 n=416 recovered +0.663 [+0.545, +0.779]
+ pca_next_256 n=416 recovered +0.090 [+0.071, +0.112]
+ varmatched_rand_256 n=416 recovered +0.263 [+0.221, +0.306]
+ rot_256 n=416 recovered +0.093 [+0.078, +0.109]
+reading: pca_256 above pca_next_256 AND above varmatched_rand_256 = the decision subspace is more than the high-variance subspace; rot_256 ~0 is the dimension control. Values outside [0, 1.2] indicate an off-distribution patch and are flagged, not interpreted.

@@ -1,0 +1,30 @@
+===== X llava15_x (LLaVA-1.5-7B (calibration)): llava-hf/llava-1.5-7b-hf | token concatenation, CLIP ViT-L + MLP projector (calibration against the paper) | transformers 4.57.6 | llava (llava), 32 decoder layers | attn eager | torch.float16 =====
+items scored 500, errors 0
+maxsum: prior-valid 417 of 500; by source whoops_aha 417 (vision-win 0.734)
+lse: prior-valid 421 of 500; by source whoops_aha 421 (vision-win 0.736)
+answer tokenization: {'in_context': np.int64(500)}; same first content token for fact and counterfactual on 3 items; a whitespace piece skipped on 1 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=416): at relative depth 0.250: 0.59, 0.500: 0.71, 0.625: 0.83, 0.750: 0.88, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ text_control (n=497): at relative depth 0.250: 0.59, 0.500: 0.69, 0.625: 0.79, 0.750: 0.86, 1.000: 0.96; max 0.96, within 0.02 of max from depth 1.00
+runtime 7.8 min
+three-site band map (gray copy -> clean run; image positions / other prompt positions / answer position; self-test worst relative deviation 0.0e+00; errors 0):
+ conflict (screened 300, moved >= 0.5: 144; median positions: image 576, text 20); text-site peak 0.13 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-3 0.00 1.00 [1.00, 1.00] -0.00 [-0.01, 0.00] 0.00 [-0.00, 0.00] 1.00
+ 1 4-7 0.12 1.00 [0.99, 1.01] 0.00 [-0.01, 0.01] 0.00 [-0.00, 0.01] 1.01
+ 2 8-11 0.25 0.99 [0.98, 1.01] 0.04 [0.02, 0.06] 0.01 [0.00, 0.02] 1.04
+ 3 12-15 0.38 0.93 [0.90, 0.96] 0.11 [0.08, 0.15] 0.11 [0.08, 0.14] 1.15
+ 4 16-19 0.50 0.79 [0.75, 0.83] 0.13 [0.10, 0.16] 0.32 [0.27, 0.36] 1.24
+ 5 20-23 0.62 0.45 [0.41, 0.50] 0.09 [0.07, 0.11] 0.71 [0.67, 0.74] 1.25
+ 6 24-27 0.75 0.19 [0.16, 0.22] 0.04 [0.03, 0.05] 0.88 [0.85, 0.90] 1.11
+ 7 28-31 0.88 0.07 [0.05, 0.09] 0.03 [0.02, 0.04] 0.98 [0.97, 0.98] 1.08
+ agree (screened 75, moved >= 0.5: 19; median positions: image 576, text 21); text-site peak 0.14 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-3 0.00 1.00 [1.00, 1.00] 0.01 [-0.02, 0.03] -0.01 [-0.03, 0.01] 1.00
+ 1 4-7 0.12 0.98 [0.96, 1.01] 0.05 [0.01, 0.10] 0.01 [0.00, 0.02] 1.04
+ 2 8-11 0.25 0.96 [0.93, 0.99] 0.05 [0.01, 0.10] 0.02 [0.00, 0.04] 1.04
+ 3 12-15 0.38 0.91 [0.84, 0.98] 0.10 [0.01, 0.19] 0.11 [0.05, 0.17] 1.12
+ 4 16-19 0.50 0.76 [0.65, 0.88] 0.14 [0.08, 0.20] 0.31 [0.18, 0.43] 1.21
+ 5 20-23 0.62 0.36 [0.26, 0.50] 0.10 [0.05, 0.15] 0.75 [0.61, 0.88] 1.21
+ 6 24-27 0.75 0.08 [-0.02, 0.22] 0.06 [0.03, 0.09] 0.84 [0.74, 0.92] 0.98
+ 7 28-31 0.88 0.08 [0.01, 0.18] 0.05 [0.02, 0.08] 0.97 [0.95, 0.98] 1.09

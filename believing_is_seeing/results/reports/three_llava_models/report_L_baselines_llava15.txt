@@ -1,0 +1,6 @@
+===== llava15: NaturalBench readout baselines (n=1200 natural conflicts) =====
+centered readout, median estimated on a DISJOINT half of items: AUROC 0.976 (n=587) | median on the same items: 0.975
+non-default-prior subset (text-only answer against the majority polarity): n=512, centered readout AUROC 0.985, follows-image rate 0.480
+TEXT-ONLY control (LM predicting its own text-only answer from its layer-20 margin, n=1200 questions): raw AUROC 0.907 | centered 0.907 (compare with the image-run readout above; comparable = property of the logit lens, lower = specific to arbitration)
+final-layer margin (same cost, sees the answer): AUROC 1.000
+1-D probe on the layer-20 margin (same folds; learns threshold and scale only): 0.930 | 2-D probe on (margin, text-only margin): 0.967

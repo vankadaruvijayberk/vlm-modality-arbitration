@@ -1,0 +1,121 @@
+===== nextm7b: subspace controls: sufficiency with the variance-matched control, necessity as a cumulative-removal curve (WHOOPS, n=424, blocks [16, 20, 24]) =====
+Layer convention: a basis for block L is fit on captures at hidden_states[L+1] (the output of block L) and applied by a forward hook on layers[L], the same tensor. The sprint fit its PCA on hidden_states[L] and patched block-L output; those bases are rerun as paperconv_* for the gate only.
+self-check: SELF-CHECK PASS (T1 hook identity, T2 full self-patch, T3 subspace self-patch, T4 ablate identity, T5 bootstrap)
+fit design: cross_source; K_DEC 256; TOP_BLOCK 1024; draws 20; bootstrap 1000 cluster (image) replicates; gate tolerance 0.05
+spectrum (per-token covariance of image-token residuals at the block output):
+ L16 (hs 17): n_fit 1081, pooled PCs 1081 | token-cov var frac: top-256 0.987, top-1024 0.996 | decision 0.968 (energy inside the token top block 0.826), next 0.008, random-in-span 0.268, random 0.0571
+ variance-matched outside rank 1024: target = decision variance; achievable max with 256 components = 0.001 x target (gap 525.3); greedy set after orthogonalizing against the decision basis = 0.002 x target (overlap removed 0.035); draws alpha 12.00 (capped: the remaining spectrum cannot reach the target), draw variance ratios 0.002-0.002
+ L20 (hs 21): n_fit 1081, pooled PCs 1081 | token-cov var frac: top-256 0.972, top-1024 0.990 | decision 0.931 (energy inside the token top block 0.750), next 0.015, random-in-span 0.245, random 0.0621
+ variance-matched outside rank 1024: target = decision variance; achievable max with 256 components = 0.002 x target (gap 534.4); greedy set after orthogonalizing against the decision basis = 0.004 x target (overlap removed 0.045); draws alpha 12.00 (capped: the remaining spectrum cannot reach the target), draw variance ratios 0.003-0.004
+ L24 (hs 25): n_fit 1081, pooled PCs 1081 | token-cov var frac: top-256 0.949, top-1024 0.981 | decision 0.881 (energy inside the token top block 0.673), next 0.023, random-in-span 0.241, random 0.0659
+ variance-matched outside rank 1024: target = decision variance; achievable max with 256 components = 0.005 x target (gap 548.3); greedy set after orthogonalizing against the decision basis = 0.007 x target (overlap removed 0.051); draws alpha 12.00 (capped: the remaining spectrum cannot reach the target), draw variance ratios 0.006-0.007
+ variance match within tolerance: NO: the remaining spectrum cannot reach the decision variance with 256 components; the greedy set is the achievable maximum and recovery per unit variance is the comparable number
+sufficiency: edited-to-clean patch at the image tokens, recovered = mean(gap_patched - gap_clean) / mean(gap_gray - gap_clean)
+ control conv n recovered [95% CI] var_frac rec/var rel_pert paper gate
+ gray_actual_shift none 424 -1.161 [-1.436, -0.899] nan nan nan - n/a
+ full block_output 424 +0.695 [+0.636, +0.746] 1.0000 0.70 0.629 0.76 FAIL
+ decision_256 block_output 424 +0.629 [+0.568, +0.686] 0.9266 0.68 0.424 0.68 FAIL
+ random_in_span_256 block_output 424 +0.170 [+0.142, +0.199] 0.2515 0.68 0.257 0.26 FAIL
+ next_256 block_output 424 +0.044 [+0.030, +0.062] 0.0156 2.85 0.187 0.08 PASS
+ varmatched_greedy_256 block_output 424 +0.012 [+0.006, +0.018] 0.0036 3.23 0.103 - n/a
+ varmatched_draw_256_pooled block_output 424 +0.011 [+0.005, +0.017] 0.0035 2.97 0.102 - n/a
+ varmatched_draw_256_00 block_output 424 +0.010 [+0.004, +0.017] 0.0035 2.93 0.102 - n/a
+ varmatched_draw_256_01 block_output 424 +0.012 [+0.007, +0.019] 0.0035 3.52 0.102 - n/a
+ varmatched_draw_256_02 block_output 424 +0.010 [+0.004, +0.016] 0.0035 2.76 0.102 - n/a
+ varmatched_draw_256_03 block_output 424 +0.010 [+0.004, +0.017] 0.0035 2.92 0.102 - n/a
+ varmatched_draw_256_04 block_output 424 +0.013 [+0.007, +0.020] 0.0035 3.79 0.102 - n/a
+ varmatched_draw_256_05 block_output 424 +0.010 [+0.004, +0.016] 0.0035 2.76 0.102 - n/a
+ varmatched_draw_256_06 block_output 424 +0.010 [+0.004, +0.016] 0.0035 2.85 0.102 - n/a
+ varmatched_draw_256_07 block_output 424 +0.011 [+0.005, +0.018] 0.0035 3.10 0.102 - n/a
+ varmatched_draw_256_08 block_output 424 +0.008 [+0.002, +0.014] 0.0035 2.18 0.102 - n/a
+ varmatched_draw_256_09 block_output 424 +0.012 [+0.006, +0.018] 0.0035 3.30 0.102 - n/a
+ varmatched_draw_256_10 block_output 424 +0.011 [+0.005, +0.018] 0.0035 3.16 0.102 - n/a
+ varmatched_draw_256_11 block_output 424 +0.009 [+0.003, +0.015] 0.0035 2.45 0.102 - n/a
+ varmatched_draw_256_12 block_output 424 +0.009 [+0.003, +0.015] 0.0035 2.56 0.102 - n/a
+ varmatched_draw_256_13 block_output 424 +0.012 [+0.006, +0.018] 0.0035 3.29 0.102 - n/a
+ varmatched_draw_256_14 block_output 424 +0.010 [+0.004, +0.016] 0.0035 2.78 0.102 - n/a
+ varmatched_draw_256_15 block_output 424 +0.009 [+0.004, +0.015] 0.0035 2.59 0.102 - n/a
+ varmatched_draw_256_16 block_output 424 +0.011 [+0.006, +0.017] 0.0035 3.24 0.102 - n/a
+ varmatched_draw_256_17 block_output 424 +0.010 [+0.005, +0.017] 0.0035 2.96 0.102 - n/a
+ varmatched_draw_256_18 block_output 424 +0.012 [+0.006, +0.019] 0.0035 3.36 0.102 - n/a
+ varmatched_draw_256_19 block_output 424 +0.010 [+0.005, +0.017] 0.0035 2.93 0.102 - n/a
+ paperconv_decision_256 paper_hs_L 424 +0.621 [+0.560, +0.677] nan nan 0.419 0.68 FAIL
+ paperconv_next_256 paper_hs_L 424 +0.042 [+0.027, +0.061] nan nan 0.183 0.08 PASS
+ paperconv_random_in_span_256 paper_hs_L 424 +0.140 [+0.113, +0.171] nan nan 0.255 0.26 FAIL
+ variance-matched draws: 20 draws, recovered min +0.008 max +0.013 sd 0.001
+reproduction gate (paper Table 2, cross-source design; the paperconv_* rows are the exact sprint construction, the plain rows the consistent convention):
+ GATE decision_256 [sprint convention (basis on hidden_states[L])] paper 0.680 recovered 0.621 diff -0.059 FAIL
+ GATE decision_256 [block-output convention] paper 0.680 recovered 0.629 diff -0.051 FAIL
+ GATE random_in_span_256 [sprint convention (basis on hidden_states[L])] paper 0.260 recovered 0.140 diff -0.120 FAIL
+ GATE random_in_span_256 [block-output convention] paper 0.260 recovered 0.170 diff -0.090 FAIL
+ GATE next_256 [sprint convention (basis on hidden_states[L])] paper 0.080 recovered 0.042 diff -0.038 PASS
+ GATE next_256 [block-output convention] paper 0.080 recovered 0.044 diff -0.036 PASS
+ GATE full [positive control] paper 0.760 recovered 0.695 diff -0.065 FAIL
+necessity (residual mode unless named otherwise): top-k dimensions projected out in all band blocks at once; flip = sign of the gap changes among image-wins (gap > 0 at baseline); maxsum flips where scored
+ site = answer position
+ control k n wins flip image-wins [CI] flip prior-wins d_gap image-wins [CI] d_gap all maxsum flip (n)
+ decision_increment 256 424 313 +0.029 [+0.010, +0.048] 0.036 -0.351 [-0.416, -0.282] -0.276 0.029 (424)
+ random_increment 256 424 313 +0.013 [+0.003, +0.026] 0.000 +0.014 [-0.005, +0.035] +0.010 0.013 (424)
+ decision 1 424 313 +0.003 [+0.000, +0.010] 0.000 +0.001 [-0.001, +0.004] +0.002 -
+ decision 2 424 313 +0.006 [+0.000, +0.016] 0.009 -0.004 [-0.033, +0.025] -0.012 -
+ decision 4 424 313 +0.006 [+0.000, +0.016] 0.009 -0.018 [-0.062, +0.025] -0.020 -
+ decision 8 424 313 +0.013 [+0.003, +0.026] 0.027 -0.118 [-0.179, -0.056] -0.099 -
+ decision 16 424 313 +0.026 [+0.009, +0.044] 0.027 -0.231 [-0.324, -0.140] -0.196 -
+ decision 32 424 313 +0.042 [+0.022, +0.066] 0.090 -0.390 [-0.535, -0.248] -0.264 -
+ decision 64 424 313 +0.061 [+0.035, +0.088] 0.099 -0.597 [-0.780, -0.422] -0.383 -
+ decision 128 424 313 +0.077 [+0.048, +0.107] 0.144 -0.778 [-0.960, -0.598] -0.465 -
+ decision 256 424 313 +0.083 [+0.053, +0.114] 0.144 -0.888 [-1.098, -0.693] -0.531 0.089 (424)
+ random 1 424 313 +0.000 [+0.000, +0.000] 0.009 -0.002 [-0.004, +0.001] +0.000 -
+ random 2 424 313 +0.000 [+0.000, +0.000] 0.009 -0.003 [-0.006, +0.001] -0.000 -
+ random 4 424 313 +0.000 [+0.000, +0.000] 0.000 -0.002 [-0.008, +0.004] +0.001 -
+ random 8 424 313 +0.000 [+0.000, +0.000] 0.000 -0.008 [-0.016, +0.001] -0.003 -
+ random 16 424 313 +0.006 [+0.000, +0.016] 0.000 -0.011 [-0.023, +0.001] -0.002 -
+ random 32 424 313 +0.010 [+0.000, +0.022] 0.009 -0.027 [-0.044, -0.010] -0.014 -
+ random 64 424 313 +0.016 [+0.003, +0.032] 0.009 -0.031 [-0.057, -0.006] -0.016 -
+ random 128 424 313 +0.019 [+0.006, +0.035] 0.027 -0.072 [-0.108, -0.036] -0.058 -
+ random 256 424 313 +0.022 [+0.006, +0.040] 0.045 -0.106 [-0.161, -0.053] -0.062 0.022 (424)
+ varmatched 1 424 313 +0.003 [+0.000, +0.010] 0.000 +0.000 [-0.003, +0.003] +0.000 -
+ varmatched 2 424 313 +0.003 [+0.000, +0.010] 0.009 +0.002 [-0.002, +0.007] +0.000 -
+ varmatched 4 424 313 +0.003 [+0.000, +0.010] 0.009 +0.001 [-0.005, +0.007] +0.002 -
+ varmatched 8 424 313 +0.003 [+0.000, +0.010] 0.009 +0.000 [-0.008, +0.008] +0.001 -
+ varmatched 16 424 313 +0.003 [+0.000, +0.010] 0.009 -0.004 [-0.015, +0.007] -0.002 -
+ varmatched 32 424 313 +0.006 [+0.000, +0.016] 0.027 +0.003 [-0.013, +0.020] +0.013 -
+ varmatched 64 424 313 +0.006 [+0.000, +0.016] 0.018 +0.018 [-0.005, +0.040] +0.024 -
+ varmatched 128 424 313 +0.010 [+0.000, +0.021] 0.036 +0.038 [+0.004, +0.073] +0.047 -
+ varmatched 256 424 313 +0.016 [+0.003, +0.033] 0.063 +0.070 [+0.021, +0.122] +0.097 0.016 (424)
+ site = image tokens
+ control k n wins flip image-wins [CI] flip prior-wins d_gap image-wins [CI] d_gap all maxsum flip (n)
+ decision 1 424 313 +0.026 [+0.009, +0.045] 0.018 -0.269 [-0.333, -0.207] -0.206 -
+ decision 2 424 313 +0.035 [+0.016, +0.055] 0.081 -0.312 [-0.421, -0.202] -0.135 -
+ decision 4 424 313 +0.035 [+0.016, +0.057] 0.027 -0.183 [-0.281, -0.096] -0.143 -
+ decision 8 424 313 +0.077 [+0.049, +0.108] 0.018 -0.825 [-0.996, -0.667] -0.742 -
+ decision 16 424 313 +0.105 [+0.075, +0.141] 0.036 -1.179 [-1.358, -0.995] -1.050 -
+ decision 32 424 313 +0.201 [+0.158, +0.247] 0.045 -1.844 [-2.087, -1.604] -1.594 -
+ decision 64 424 313 +0.278 [+0.226, +0.329] 0.045 -2.472 [-2.750, -2.194] -2.122 -
+ decision 128 424 313 +0.326 [+0.273, +0.376] 0.045 -3.177 [-3.449, -2.893] -2.777 -
+ decision 256 424 313 +0.361 [+0.306, +0.417] 0.045 -3.507 [-3.820, -3.212] -3.112 0.358 (424)
+ random 1 424 313 +0.000 [+0.000, +0.000] 0.000 -0.001 [-0.003, +0.001] -0.000 -
+ random 2 424 313 +0.000 [+0.000, +0.000] 0.000 -0.002 [-0.004, +0.000] -0.001 -
+ random 4 424 313 +0.000 [+0.000, +0.000] 0.000 -0.006 [-0.009, -0.003] -0.005 -
+ random 8 424 313 +0.000 [+0.000, +0.000] 0.009 -0.002 [-0.007, +0.003] -0.003 -
+ random 16 424 313 +0.000 [+0.000, +0.000] 0.000 -0.003 [-0.010, +0.004] -0.005 -
+ random 32 424 313 +0.003 [+0.000, +0.012] 0.009 +0.004 [-0.006, +0.013] +0.002 -
+ random 64 424 313 +0.003 [+0.000, +0.010] 0.009 +0.009 [-0.005, +0.023] +0.007 -
+ random 128 424 313 +0.010 [+0.000, +0.022] 0.009 -0.035 [-0.056, -0.014] -0.031 -
+ random 256 424 313 +0.010 [+0.000, +0.022] 0.018 -0.060 [-0.090, -0.029] -0.066 0.006 (424)
+ varmatched 1 424 313 +0.000 [+0.000, +0.000] 0.000 +0.000 [-0.001, +0.001] +0.000 -
+ varmatched 2 424 313 +0.000 [+0.000, +0.000] 0.000 -0.000 [-0.002, +0.001] -0.000 -
+ varmatched 4 424 313 +0.000 [+0.000, +0.000] 0.000 -0.001 [-0.003, +0.001] -0.001 -
+ varmatched 8 424 313 +0.000 [+0.000, +0.000] 0.009 -0.003 [-0.006, +0.001] -0.004 -
+ varmatched 16 424 313 +0.000 [+0.000, +0.000] 0.000 -0.002 [-0.006, +0.003] -0.004 -
+ varmatched 32 424 313 +0.003 [+0.000, +0.010] 0.000 -0.006 [-0.011, +0.001] -0.009 -
+ varmatched 64 424 313 +0.000 [+0.000, +0.000] 0.009 -0.018 [-0.026, -0.011] -0.021 -
+ varmatched 128 424 313 +0.000 [+0.000, +0.000] 0.009 -0.029 [-0.041, -0.017] -0.033 -
+ varmatched 256 424 313 +0.006 [+0.000, +0.016] 0.009 -0.050 [-0.066, -0.034] -0.046 0.013 (424)
+necessity comparison with the paper (k = K_DEC, answer position; maxsum flips; paper App. Necessity):
+ GATE residual: decision flips image-wins paper 0.118 flip 0.089 diff -0.029 PASS
+ GATE residual: random flips image-wins paper 0.022 flip 0.022 diff +0.000 PASS
+ GATE increment: decision flips image-wins paper 0.026 flip 0.029 diff +0.003 PASS
+ GATE increment: random flips image-wins paper 0.013 flip 0.013 diff -0.000 PASS
+ residual: decision d_gap over all items -0.531 (paper -0.78); over image-wins -0.888 (paper -1.14)
+reading: the decision subspace is a causal carrier beyond its variance if its recovery per unit of captured variance exceeds the variance-matched and random-in-span controls, and if its removal curve rises with k while the variance-matched and random curves stay flat at the same k; the gate rows say whether this run reproduces the paper before the new arms are read; the convention line says which tensor every basis was fit on.

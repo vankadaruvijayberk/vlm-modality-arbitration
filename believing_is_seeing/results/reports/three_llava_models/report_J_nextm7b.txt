@@ -1,0 +1,10 @@
+===== nextm7b: NaturalBench instrument test | items 2400 | natural conflicts 1200 =====
+accuracy consistent 0.717 | conflicting 0.427 | override rate 0.290
+depth curve (AUROC of layer-L margin for image-following on natural conflicts): L0:0.66 L2:0.69 L4:0.34 L6:0.35 L8:0.35 L10:0.32 L12:0.34 L14:0.46 L16:0.49 L18:0.55 L20:0.55 L22:0.60 L24:0.58 L26:0.57 L28:0.58 L30:0.67 L32:0.99
+readout L20 AUROC 0.549 | within yes-items 0.945 | within no-items 0.916
+baselines: text-only margin 0.592 | post-hoc final P(yes) 0.998 (this one sees the answer) | text-only L20 0.394
+trained probe on L20 residual (5-fold within NaturalBench) AUROC 0.636 vs untrained margin 0.549
+calibration: ECE 0.390 | selective accuracy on conflicts at coverage 90/80/70/50%: 0.441 0.448 0.448 0.485 (full 0.427)
+mechanism on real photos: object area of the question noun vs image-following on conflicts: r=+0.039 p=0.1788 (n=521)
+real-photo dose size0.5: trust shift toward truth, conflicting -0.126 | consistent -0.067
+real-photo dose size1.5: trust shift toward truth, conflicting -0.099 | consistent -0.056

@@ -1,0 +1,22 @@
+===== X llava15_x (LLaVA-1.5-7B (calibration)): llava-hf/llava-1.5-7b-hf | token concatenation, CLIP ViT-L + MLP projector (calibration against the paper) | transformers 4.57.6 | llava (llava), 32 decoder layers | attn eager | torch.float16 =====
+items scored 500, errors 0
+maxsum: prior-valid 417 of 500; by source whoops_aha 417 (vision-win 0.734)
+lse: prior-valid 421 of 500; by source whoops_aha 421 (vision-win 0.736)
+answer tokenization: {'in_context': np.int64(500)}; same first content token for fact and counterfactual on 3 items; a whitespace piece skipped on 1 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=416): at relative depth 0.250: 0.59, 0.500: 0.71, 0.625: 0.83, 0.750: 0.88, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ text_control (n=497): at relative depth 0.250: 0.59, 0.500: 0.69, 0.625: 0.79, 0.750: 0.86, 1.000: 0.96; max 0.96, within 0.02 of max from depth 1.00
+runtime 8.5 min
+object vs rest (SAM3 masks; gap shift against the clean image, logits; blur 8, noise 60; edits at full size): 361 items, errors 0, median object area 0.108, random region {'shift': 262, 'none': 69, 'wrap': 30}
+ all masked items (n=361): gray object -0.47 [-0.63, -0.31], rest -0.09 [-0.23, +0.03], random region -0.03 [-0.08, +0.02] (n=292), whole image -0.80 [-1.04, -0.56]
+ blur object -0.59 [-0.76, -0.42], rest +0.03 [-0.10, +0.15]; noise object -0.30 [-0.43, -0.19], rest +0.06 [-0.03, +0.16]
+ object minus rest: gray diff -0.38 [-0.57, -0.19], ratio 5.14 [-56.75, 33.12]; blur diff -0.62 [-0.84, -0.41], ratio -19.72 [-142.69, 152.14]; noise diff -0.37 [-0.53, -0.22], ratio -4.77 [-54.58, 28.35]
+ gray object minus random region: diff -0.43 [-0.61, -0.25], ratio 16.32 [-150.86, 154.92]; image-wins with the gap reversed: object 0.108, rest 0.040, random 0.009
+ matched subset (random region exists) (n=292): gray object -0.46 [-0.64, -0.27], rest -0.06 [-0.20, +0.08], random region -0.03 [-0.08, +0.02] (n=292), whole image -0.82 [-1.08, -0.55]
+ blur object -0.64 [-0.83, -0.46], rest +0.05 [-0.10, +0.20]; noise object -0.30 [-0.45, -0.18], rest +0.08 [-0.02, +0.19]
+ object minus rest: gray diff -0.41 [-0.63, -0.17], ratio 8.31 [-60.51, 66.26]; blur diff -0.69 [-0.95, -0.44], ratio -13.49 [-120.97, 93.84]; noise diff -0.39 [-0.56, -0.22], ratio -3.72 [-23.55, 20.14]
+ gray object minus random region: diff -0.43 [-0.61, -0.25], ratio 16.32 [-150.86, 154.92]; image-wins with the gap reversed: object 0.111, rest 0.037, random 0.009
+ near-square images (n=340): gray object -0.44 [-0.62, -0.29], rest -0.07 [-0.20, +0.04], random region -0.04 [-0.08, +0.01] (n=283), whole image -0.76 [-0.99, -0.53]
+ blur object -0.58 [-0.75, -0.42], rest +0.03 [-0.09, +0.17]; noise object -0.31 [-0.43, -0.18], rest +0.06 [-0.03, +0.16]
+ object minus rest: gray diff -0.37 [-0.57, -0.18], ratio 5.96 [-64.31, 62.31]; blur diff -0.61 [-0.85, -0.39], ratio -17.35 [-133.73, 110.59]; noise diff -0.36 [-0.52, -0.23], ratio -5.22 [-44.60, 35.06]
+ gray object minus random region: diff -0.43 [-0.63, -0.24], ratio 12.98 [-76.67, 103.53]; image-wins with the gap reversed: object 0.104, rest 0.035, random 0.009

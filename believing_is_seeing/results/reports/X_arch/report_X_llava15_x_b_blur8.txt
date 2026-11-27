@@ -1,0 +1,32 @@
+===== X llava15_x (LLaVA-1.5-7B): llava-hf/llava-1.5-7b-hf | token concatenation, CLIP ViT-L + MLP projector (calibration against the paper) | transformers 4.57.6 | llava (llava), 32 decoder layers | attn eager | torch.float16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1483 of 1593; by source whoops_aha 417 (vision-win 0.734), vilp 592 (vision-win 0.419), visual_counterfact 474 (vision-win 0.968)
+lse: prior-valid 1487 of 1593; by source whoops_aha 421 (vision-win 0.736), vilp 592 (vision-win 0.419), visual_counterfact 474 (vision-win 0.964)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 11 items; a whitespace piece skipped on 31 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=416): at relative depth 0.250: 0.59, 0.500: 0.71, 0.625: 0.83, 0.750: 0.88, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ vilp (n=587): at relative depth 0.250: 0.48, 0.500: 0.60, 0.625: 0.84, 0.750: 0.83, 1.000: 0.98; max 0.98, within 0.02 of max from depth 0.97
+ visual_counterfact (n=472): at relative depth 0.250: 0.72, 0.500: 0.77, 0.625: 0.95, 0.750: 0.99, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.69
+ text_control (n=497): at relative depth 0.250: 0.59, 0.500: 0.69, 0.625: 0.79, 0.750: 0.86, 1.000: 0.96; max 0.96, within 0.02 of max from depth 1.00
+band map (blur8 at 336 px short side copy -> clean run; self-test worst relative deviation 0.0e+00; screened {'conflict': 300, 'agree': 75}, moved >= 0.5: {'conflict': 267, 'agree': 58}):
+ conflict (n=267): crossover band 5 (layers [20, 23])
+ band layers rel image [95% CI] answer [95% CI]
+ 0 0-3 0.06 1.00 [1.00, 1.00] 0.00 [-0.00, 0.00]
+ 1 4-7 0.19 0.99 [0.98, 1.01] 0.00 [-0.00, 0.00]
+ 2 8-11 0.31 0.97 [0.94, 1.00] 0.01 [0.00, 0.02]
+ 3 12-15 0.44 0.85 [0.79, 0.90] 0.11 [0.09, 0.14]
+ 4 16-19 0.56 0.69 [0.63, 0.75] 0.36 [0.31, 0.41]
+ 5 20-23 0.69 0.38 [0.33, 0.43] 0.71 [0.68, 0.75]
+ 6 24-27 0.81 0.13 [0.10, 0.16] 0.87 [0.85, 0.89]
+ 7 28-31 0.94 0.04 [0.03, 0.05] 0.98 [0.97, 0.98]
+ agree (n=58): crossover band 5 (layers [20, 23])
+ band layers rel image [95% CI] answer [95% CI]
+ 0 0-3 0.06 1.00 [1.00, 1.00] 0.01 [-0.00, 0.02]
+ 1 4-7 0.19 1.01 [0.98, 1.04] 0.00 [-0.01, 0.01]
+ 2 8-11 0.31 0.94 [0.89, 0.99] 0.00 [-0.03, 0.03]
+ 3 12-15 0.44 0.74 [0.63, 0.84] 0.14 [0.08, 0.20]
+ 4 16-19 0.56 0.53 [0.37, 0.66] 0.44 [0.37, 0.53]
+ 5 20-23 0.69 0.16 [-0.07, 0.30] 0.79 [0.70, 0.89]
+ 6 24-27 0.81 0.04 [-0.03, 0.11] 0.91 [0.87, 0.96]
+ 7 28-31 0.94 0.01 [-0.04, 0.05] 0.97 [0.94, 0.98]
+runtime 6.0 min

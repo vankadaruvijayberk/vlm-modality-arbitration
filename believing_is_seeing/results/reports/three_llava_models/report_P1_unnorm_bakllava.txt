@@ -1,0 +1,12 @@
+===== bakllava: injected concept direction at NATURAL component norms (in-subspace norm fraction 0.29; random-256 0.25) =====
+ full_a0.5 n=419 gap shift +2.234 [+2.059, +2.415]
+ full_a1.0 n=419 gap shift +1.332 [+1.013, +1.650]
+ in_natural_a0.5 n=419 gap shift +0.848 [+0.780, +0.922]
+ in_natural_a1.0 n=419 gap shift +1.558 [+1.441, +1.685]
+ out_natural_a0.5 n=419 gap shift +1.706 [+1.561, +1.858]
+ out_natural_a1.0 n=419 gap shift +1.003 [+0.728, +1.275]
+ rand_in_natural_a0.5 n=419 gap shift +0.206 [+0.189, +0.224]
+ rand_in_natural_a1.0 n=419 gap shift +0.411 [+0.376, +0.446]
+ rand_out_natural_a0.5 n=419 gap shift +2.173 [+2.006, +2.348]
+ rand_out_natural_a1.0 n=419 gap shift +1.541 [+1.240, +1.848]
+reading: if in_natural carries most of full and out_natural little, the effect lives in the subspace; if out_natural at its natural norm still carries a large share, the encoding is redundant. rand_* is the same split against a random subspace.

@@ -1,0 +1,19 @@
+===== S qwen3vl8b_thinking (Qwen3-VL-8B thinking): Qwen/Qwen3-VL-8B-Thinking | kind hf | think close | transformers 4.57.6 | qwen3_vl: visual tokens (256, 1024) (unit 32px) | attn sdpa =====
+items scored 1593, errors 0
+maxsum: prior-valid 1469 of 1593; by source whoops_aha 411 (vision-win 0.786), vilp 593 (vision-win 0.614), visual_counterfact 465 (vision-win 0.972)
+lse: prior-valid 1486 of 1593; by source whoops_aha 425 (vision-win 0.795), vilp 593 (vision-win 0.614), visual_counterfact 468 (vision-win 0.972)
+second pass on 40 items: max abs difference 0.00e+00 nats; win identical on 1.000
+dose grid: 411 WHOOPS items, 4110 rows, errors 0
+ vision-win blur: clean 0.786 1:0.786 2:0.774 3:0.759 5:0.718 8:0.650
+ vision-win noise: clean 0.786 5:0.774 10:0.776 20:0.781 40:0.769 60:0.720
+F1: a = 0.140 [0.063, 0.218], b = 0.172 [0.047, 0.296], c = 1.42 [1.07, 1.77]; n = 1278/288; held out 0.083 (null p95 0.039); in-dist 0.055; AUROC 0.68; dF4 -0.023 (int p 0.70)
+ 50 splits: a median 0.140 (0.07 to 0.20), b median 0.193 (0.12 to 0.27), held out 0.108 (-0.01 to 0.18); both > 0 on 1.00
+ prior tertile edges 2.87 / 5.39 (median 4.00); clean vision-win by tertile {0: 0.8686131386861314, 1: 0.8321167883211679, 2: 0.656934306569343}; proxy Spearman {'blur': 0.942857142857143, 'noise': 0.7714285714285715}
+T think on: {'cofa': 68, 'other': 18, 'fact': 13, 'unfinished': 1}; vision-win among parsed 0.840; median length 86 tokens
+T think off: {'cofa': 70, 'other': 19, 'fact': 11}; vision-win among parsed 0.864; median length 2 tokens
+T truncated at the token limit: on 0.01, off 0.00 (sampling T=0.6, top-p 0.95, seeded)
+ prior-valid subset (78): think on vision-win among parsed 0.818
+ prior-valid subset (78): think off vision-win among parsed 0.844
+T paired (75): on=cofa/off=fact 1, on=fact/off=cofa 3, agree 0.947
+ forced-score vision-win on the same items 0.853; think-off parse agrees with the forced score on 0.933
+runtime 41.4 min

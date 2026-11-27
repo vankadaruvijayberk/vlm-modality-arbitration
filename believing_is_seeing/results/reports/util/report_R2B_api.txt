@@ -1,0 +1,51 @@
+===== R2B (CPU, cached API replies only, no new calls): how sensitive the API fits are to replies that match neither answer set =====
+open-model prior from 4 models, 2320 items
+stores: ['calls_fr_gem31pro.parquet', 'calls_fr_gem4argon.parquet', 'calls_fr_gpt61sol.parquet', 'calls_fr_sonnet55.parquet']
+--- gem31pro: 446 calls; text-only labels {'fact': 211, 'other': 108, 'cofa': 25}
+ clean rows, paper prior-valid set: 17 rows on 17 items, 5 match neither set (29.4%)
+ clean rows, wider set: 17 rows on 17 items, 5 match neither set (29.4%)
+ dose rows, paper prior-valid set: 85 rows on 17 items, 23 match neither set (27.1%)
+ dose rows, wider set: 85 rows on 17 items, 23 match neither set (27.1%)
+ paper: neither-replies dropped, prior-valid items too few rows (74)
+ neither-replies counted for the prior a -0.043 [-0.189, +0.102] b +0.054 [-0.272, +0.379] rows 102, items 17, clean vision-win 0.647
+ neither-replies counted for the image a +0.000 [+nan, +nan] b -0.013 [-0.194, +0.168] rows 102, items 17, clean vision-win 0.941
+ wider item set (text-only reply not the image answer), dropped too few rows (74)
+ wider item set, neither-replies counted for the prior a -0.043 [-0.189, +0.102] b +0.054 [-0.272, +0.379] rows 102, items 17, clean vision-win 0.647
+ wider item set, neither-replies counted for the image a +0.000 [+nan, +nan] b -0.013 [-0.194, +0.168] rows 102, items 17, clean vision-win 0.941
+ share of replies matching neither set by dose, prior-valid items: blur2: 0.294, blur5: 0.176, blur8: 0.294, noise20: 0.294, noise60: 0.294; clean: 0.294
+--- gem4argon: 2535 calls; text-only labels {'fact': 314, 'other': 129, 'cofa': 30}
+ clean rows, paper prior-valid set: 314 rows on 314 items, 31 match neither set (9.9%)
+ clean rows, wider set: 314 rows on 314 items, 31 match neither set (9.9%)
+ dose rows, paper prior-valid set: 1570 rows on 314 items, 182 match neither set (11.6%)
+ dose rows, wider set: 1570 rows on 314 items, 182 match neither set (11.6%)
+ paper: neither-replies dropped, prior-valid items a +0.183 [+0.086, +0.280] b +0.105 [-0.055, +0.264] rows 1671, items 295, clean vision-win 0.951
+ neither-replies counted for the prior a +0.123 [+0.063, +0.182] b +0.068 [-0.008, +0.143] rows 1884, items 314, clean vision-win 0.857
+ neither-replies counted for the image a +0.167 [+0.070, +0.265] b +0.055 [-0.039, +0.150] rows 1884, items 314, clean vision-win 0.955
+ wider item set (text-only reply not the image answer), dropped a +0.183 [+0.086, +0.280] b +0.105 [-0.055, +0.264] rows 1671, items 295, clean vision-win 0.951
+ wider item set, neither-replies counted for the prior a +0.123 [+0.063, +0.182] b +0.068 [-0.008, +0.143] rows 1884, items 314, clean vision-win 0.857
+ wider item set, neither-replies counted for the image a +0.167 [+0.070, +0.265] b +0.055 [-0.039, +0.150] rows 1884, items 314, clean vision-win 0.955
+ share of replies matching neither set by dose, prior-valid items: blur2: 0.111, blur5: 0.108, blur8: 0.137, noise20: 0.099, noise60: 0.124; clean: 0.099
+--- gpt61sol: 2557 calls; text-only labels {'fact': 318, 'other': 126, 'cofa': 29}
+ clean rows, paper prior-valid set: 318 rows on 318 items, 35 match neither set (11.0%)
+ clean rows, wider set: 318 rows on 318 items, 35 match neither set (11.0%)
+ dose rows, paper prior-valid set: 1590 rows on 318 items, 198 match neither set (12.5%)
+ dose rows, wider set: 1590 rows on 318 items, 198 match neither set (12.5%)
+ paper: neither-replies dropped, prior-valid items a +0.274 [+0.189, +0.359] b +0.128 [+0.029, +0.227] rows 1675, items 298, clean vision-win 0.901
+ neither-replies counted for the prior a +0.200 [+0.142, +0.259] b +0.091 [+0.022, +0.160] rows 1908, items 318, clean vision-win 0.802
+ neither-replies counted for the image a +0.251 [+0.168, +0.334] b +0.069 [-0.014, +0.153] rows 1908, items 318, clean vision-win 0.912
+ wider item set (text-only reply not the image answer), dropped a +0.274 [+0.189, +0.359] b +0.128 [+0.029, +0.227] rows 1675, items 298, clean vision-win 0.901
+ wider item set, neither-replies counted for the prior a +0.200 [+0.142, +0.259] b +0.091 [+0.022, +0.160] rows 1908, items 318, clean vision-win 0.802
+ wider item set, neither-replies counted for the image a +0.251 [+0.168, +0.334] b +0.069 [-0.014, +0.153] rows 1908, items 318, clean vision-win 0.912
+ share of replies matching neither set by dose, prior-valid items: blur2: 0.104, blur5: 0.126, blur8: 0.145, noise20: 0.113, noise60: 0.135; clean: 0.110
+--- sonnet55: 2431 calls; text-only labels {'fact': 297, 'other': 141, 'cofa': 35}
+ clean rows, paper prior-valid set: 297 rows on 297 items, 35 match neither set (11.8%)
+ clean rows, wider set: 297 rows on 297 items, 35 match neither set (11.8%)
+ dose rows, paper prior-valid set: 1485 rows on 297 items, 197 match neither set (13.3%)
+ dose rows, wider set: 1485 rows on 297 items, 197 match neither set (13.3%)
+ paper: neither-replies dropped, prior-valid items a +0.176 [+0.084, +0.268] b +0.067 [-0.065, +0.200] rows 1550, items 278, clean vision-win 0.920
+ neither-replies counted for the prior a +0.128 [+0.069, +0.187] b +0.070 [-0.002, +0.142] rows 1782, items 297, clean vision-win 0.811
+ neither-replies counted for the image a +0.160 [+0.068, +0.251] b +0.030 [-0.057, +0.118] rows 1782, items 297, clean vision-win 0.929
+ wider item set (text-only reply not the image answer), dropped a +0.176 [+0.084, +0.268] b +0.067 [-0.065, +0.200] rows 1550, items 278, clean vision-win 0.920
+ wider item set, neither-replies counted for the prior a +0.128 [+0.069, +0.187] b +0.070 [-0.002, +0.142] rows 1782, items 297, clean vision-win 0.811
+ wider item set, neither-replies counted for the image a +0.160 [+0.068, +0.251] b +0.030 [-0.057, +0.118] rows 1782, items 297, clean vision-win 0.929
+ share of replies matching neither set by dose, prior-valid items: blur2: 0.108, blur5: 0.148, blur8: 0.148, noise20: 0.125, noise60: 0.135; clean: 0.118

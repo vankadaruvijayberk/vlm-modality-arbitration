@@ -1,0 +1,6 @@
+===== llava15: NaturalBench v2 (spaCy nouns; mask coverage 0.63) =====
+ object area vs image-following on conflicts: r=-0.010 p=0.7898 (n=746)
+ conflicting objsteer base 0.473 | always-on 0.477 | gated 0.477 (n=1200, SE~0.014)
+ conflicting plusprior base 0.473 | always-on 0.524 | gated 0.497 (n=1200, SE~0.014)
+ consistent objsteer base 0.690 | always-on 0.693 | gated 0.690 (n=1200, SE~0.014)
+ consistent plusprior base 0.690 | always-on 0.646 | gated 0.662 (n=1200, SE~0.014)

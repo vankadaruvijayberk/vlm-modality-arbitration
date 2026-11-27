@@ -1,0 +1,11 @@
+===== nextm7b: HELD-OUT sign-corrected lever (selected m_plus_a1.0 on 400 items; tested on 800 conflicting + 1200 consistent) =====
+ test_conflicting selected base 0.421 | always-on 0.450 | gated 0.450 (n=800, SE~0.018)
+ test_conflicting original_sign base 0.421 | always-on 0.396 | gated 0.427 (n=800, SE~0.018)
+ test_conflicting random_dir base 0.421 | always-on 0.421 | gated 0.429 (n=800, SE~0.018)
+ test_conflicting text_site base 0.421 | always-on 0.000 | gated 0.352 (n=800, SE~0.018)
+ test_consistent selected base 0.717 | always-on 0.688 | gated 0.685 (n=1200, SE~0.014)
+ test_consistent original_sign base 0.717 | always-on 0.745 | gated 0.711 (n=1200, SE~0.014)
+ test_consistent random_dir base 0.717 | always-on 0.720 | gated 0.710 (n=1200, SE~0.014)
+ test_consistent text_site base 0.717 | always-on 1.000 | gated 0.777 (n=1200, SE~0.014)
+ ALL test items: base 0.599 | selected always-on 0.593 | selected gated 0.591
+reading: counts if held-out conflicting gain >= 2 SE, consistent loss <= 1 point, and net positive over all items; random_dir and text_site are the controls.

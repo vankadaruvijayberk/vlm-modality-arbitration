@@ -1,0 +1,9 @@
+===== llava15: interchange interventions at layer 20 on prior-win base examples (source = vision-win examples) =====
+bases n=111, baseline vision-win 0.009 (should be ~0 by construction)
+subspace n IIA (flip to vision) d_gap p
+discern_3d 111 0.009 +0.002 0.4536
+probe_1d 111 0.009 +0.000 0.6182
+random_3d 111 0.009 -0.002 0.2210
+shuffled_probe_1d 111 0.009 -0.001 0.0587
+unembed_diff_1d 111 0.009 -0.001 0.5359
+predictions: discernibility subspaces (probe, unembed diff, their span) flip a substantial share; random subspace and shuffled-label probe (illusion controls) do not.

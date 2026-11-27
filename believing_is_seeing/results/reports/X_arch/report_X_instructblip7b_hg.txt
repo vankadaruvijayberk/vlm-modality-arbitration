@@ -1,0 +1,25 @@
+===== X instructblip7b (InstructBLIP-Vicuna-7B): Salesforce/instructblip-vicuna-7b | Q-Former: 32 text-conditioned query tokens prepended to the LM sequence | transformers 4.57.6 | instructblip (instructblip), 32 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1427 of 1593; by source whoops_aha 403 (vision-win 0.787), vilp 567 (vision-win 0.397), visual_counterfact 457 (vision-win 0.978)
+lse: prior-valid 1447 of 1593; by source whoops_aha 419 (vision-win 0.792), vilp 567 (vision-win 0.397), visual_counterfact 461 (vision-win 0.978)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 10 items; a whitespace piece skipped on 31 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=402): at relative depth 0.250: 0.56, 0.500: 0.75, 0.625: 0.89, 0.750: 0.93, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ vilp (n=562): at relative depth 0.250: 0.54, 0.500: 0.64, 0.625: 0.86, 0.750: 0.89, 1.000: 0.98; max 0.98, within 0.02 of max from depth 1.00
+ visual_counterfact (n=455): at relative depth 0.250: 0.56, 0.500: 0.76, 0.625: 0.88, 0.750: 0.98, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.75
+ text_control (n=498): at relative depth 0.250: 0.53, 0.500: 0.63, 0.625: 0.78, 0.750: 0.84, 1.000: 0.93; max 0.93, within 0.02 of max from depth 0.94
+runtime 20.1 min
+heads: 1024 heads in 32 attention layers; top 20 by estimated ablation effect (gradient x (mean - activation) at the answer position, through the whole forward) on 200 selection items; ablated on 200 held-out items
+ top heads mean relative depth 0.62 (median layer 18); language-trusting bottom 20 mean relative depth 0.70; top-20 share of positive DLA 0.32; select-vs-eval DLA correlation 0.92
+ top heads: L18H28, L20H27, L19H12, L17H3, L13H17, L18H21, L13H0, L16H8, L13H25, L16H28, L29H22, L28H17, L23H24, L15H4, L15H13, L23H20, L12H0, L30H4, L31H25, L10H8
+ gradient selection: 8 of 20 heads shared with the DLA top set (whose median layer is 23); Spearman of DLA against the estimate over all heads 0.28; predicted gap change of the top set -1.24; graph forward against pass 1, max |gap difference| 0.000
+ estimate against exact single-head ablation (600 head-item pairs on 30 selection items): Pearson 0.97, same sign on 0.90, mean exact -0.067 against mean estimate -0.059
+ mean-ablate top 20: image-wins flipped 0.150 of 160, prior-wins flipped 0.025, mean gap change -1.39
+ 95% intervals over items: image-wins flipped [0.094, 0.212], prior-wins flipped [0.000, 0.100], mean gap change [-1.552, -1.207]
+ 20 layer-matched random sets, image-wins flipped: mean +0.006, range +0.000 to +0.013; top set +0.150; share of sets at least as extreme, with the top set counted, p = 0.048
+ 20 layer-matched random sets, prior-wins flipped: mean +0.013, range +0.000 to +0.075; top set +0.025; share of sets at least as extreme, with the top set counted, p = 0.333
+ 20 layer-matched random sets, mean gap change: mean +0.039, range -0.092 to +0.271; top set -1.387; share of sets at least as extreme, with the top set counted, p = 0.048
+ prior-agreeing items (n = 87, image and text-only answer agree): mean-ablate top 20: decisions flipped 0.023 [0.000, 0.058], mean gap change -1.01 [-1.219, -0.795]
+ random sets, decisions flipped: mean +0.002, range +0.000 to +0.012; p = 0.048
+ random sets, mean gap change: mean +0.008, range -0.070 to +0.140; p = 0.048
+ errors 0; minutes 18.2

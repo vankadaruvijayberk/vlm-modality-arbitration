@@ -1,0 +1,13 @@
+===== nextm7b: pre-generation trust detector (predicts which modality wins), probe layer 20 =====
+features AUROC(oof) AURC err@100% err@80% err@50% Brier
+internal_L20 0.825 0.091 0.218 0.163 0.085 0.185
+prior_strength_only 0.769 0.133 0.217 0.169 0.117 0.157
+attention_mass_only 0.781 0.142 0.195 0.137 0.104 0.144
+crossover_only 0.968 0.018 0.068 0.032 0.007 0.060
+scalars_combined 0.971 0.016 0.086 0.018 0.007 0.060
+dino_cls_external 0.754 0.139 0.264 0.221 0.134 0.230
+internal_L20+scalars 0.901 0.049 0.161 0.097 0.027 0.131
+internal_L20 within-source AUROC: {'vilp': np.float64(0.747), 'whoops_aha': np.float64(0.674)}
+transfer -> whoops_aha AUROC 0.616 (trained on the other sources, n_test=425)
+transfer -> vilp AUROC 0.574 (trained on the other sources, n_test=596)
+note: HALP (EACL 2026) predicts hallucination risk at up to 0.93 AUROC; this detector predicts the arbitration WINNER before generation, a different target.

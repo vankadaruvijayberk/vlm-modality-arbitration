@@ -1,0 +1,17 @@
+===== E_ii: CLIP evidence on the object crop | 418 uids, 7106 rows, 0 rows with the whole image as crop | CLIP openai/clip-vit-large-patch14-336, external openai/clip-vit-base-patch32 =====
+clean image: object-crop margin toward the image answer > 0 on 0.806 of items (mean +3.15, median +3.21); whole image 0.737 (mean +2.21); external CLIP 0.804; Spearman object vs whole 0.70, object vs external 0.77
+dose monotonicity of tau_ii = |object-crop margin| (per-level means; Spearman of the per-level means against the level; the stage-2 gate wants <= -0.9 for blur and noise):
+ blur 0: 3.97 (+3.15, p=0.78, n=418) | 1: 3.89 (+3.08, p=0.78, n=418) | 2: 3.75 (+2.99, p=0.78, n=418) | 3: 3.65 (+2.88, p=0.77, n=418) | 5: 3.34 (+2.53, p=0.75, n=418) | 8: 2.98 (+2.09, p=0.72, n=418) Spearman(level, tau) -1.00 PASS
+ noise 0: 3.97 (+3.15, p=0.78, n=418) | 5: 3.93 (+3.12, p=0.77, n=418) | 10: 3.95 (+3.11, p=0.76, n=418) | 20: 3.91 (+3.01, p=0.76, n=418) | 40: 3.70 (+2.85, p=0.75, n=418) | 60: 3.43 (+2.58, p=0.74, n=418) Spearman(level, tau) -0.94 PASS
+ size 0.5: 3.96 (+3.31, p=0.81, n=418) | 0.75: 3.95 (+3.28, p=0.80, n=418) | 1: 3.95 (+3.14, p=0.78, n=418) | 1.25: 3.99 (+3.21, p=0.79, n=418) | 1.5: 3.87 (+3.08, p=0.77, n=418) Spearman(level, tau) +0.21 PASS
+ blur: |margin| falls from level 0 to 8 on 0.624 of 418 items; proxy tau at 8 = 0.015, measured ratio of means 0.750
+ noise: |margin| falls from level 0 to 60 on 0.557 of 418 items; proxy tau at 60 = 0.017, measured ratio of means 0.864
+
+===== P5 nextm7b: text-only prior under 5 phrasings | 425 items (0 errors) =====
+phrasings: k0 = original | k1 = 'Common knowledge: ' | k2 = 'Fact: ' | k3 = 'It is well known that ' | k4 = 'In general, '
+prior_k0 vs the cached outcomes_v7 prior: Pearson 1.000, mean abs diff 0.004 nats (fp16 nondeterminism and prompt identity check)
+per-phrasing mean prior: k0 +4.82, k1 +5.26, k2 +4.90, k3 +5.00, k4 +5.21 | sign agreement with k0: k1 0.98, k2 0.98, k3 0.96, k4 0.97
+reliability: ICC(1) of a single phrasing 0.927 (MSB 58.62, MSW 0.91); between-item SD of the 5-phrasing mean 3.42; mean within-item SD 0.82; attenuation of a slope on a single phrasing relative to the mean of five: factor 0.93 vs 0.98 (Spearman-Brown)
+correlation of each phrasing with the mean of the others: k0 0.94, k1 0.97, k2 0.97, k3 0.95, k4 0.94
+
+reading: tau_ii should fall monotonically with blur and noise (Spearman <= -0.9) and the clean crop should favour the image answer on most items; the ICC says how much a single-phrasing prior attenuates b (stage 1 used one phrasing). The C notebook refits with F1_ii and PRIOR_MODE=p5 on these files.

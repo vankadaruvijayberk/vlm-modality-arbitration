@@ -1,0 +1,45 @@
+===== X gemma3_12b (Gemma-3-12B-it): google/gemma-3-12b-it | SigLIP + pooled soft tokens with bidirectional attention among image tokens | transformers 4.57.6 | gemma3 (gemma3), 48 decoder layers | attn sdpa | torch.bfloat16 =====
+items scored 1593, errors 0
+maxsum: prior-valid 1439 of 1593; by source whoops_aha 423 (vision-win 0.806), vilp 550 (vision-win 0.716), visual_counterfact 466 (vision-win 0.981)
+lse: prior-valid 1450 of 1593; by source whoops_aha 432 (vision-win 0.808), vilp 550 (vision-win 0.716), visual_counterfact 468 (vision-win 0.981)
+answer tokenization: {'in_context': np.int64(1593)}; same first content token for fact and counterfactual on 6 items; a whitespace piece skipped on 32 items
+readout (lens margin, AUROC by depth; final-layer lens vs actual gap max |diff| 0.000):
+ whoops_aha (n=423): at relative depth 0.250: 0.59, 0.500: 0.62, 0.625: 0.82, 0.750: 0.93, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.90
+ vilp (n=549): at relative depth 0.250: 0.48, 0.500: 0.48, 0.625: 0.66, 0.750: 0.90, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.88
+ visual_counterfact (n=464): at relative depth 0.250: 0.41, 0.500: 0.87, 0.625: 0.87, 0.750: 0.95, 1.000: 1.00; max 1.00, within 0.02 of max from depth 0.81
+ text_control (n=498): at relative depth 0.250: 0.56, 0.500: 0.63, 0.625: 0.75, 0.750: 0.84, 1.000: 0.93; max 0.93, within 0.02 of max from depth 0.96
+runtime 37.3 min
+object vs rest (SAM3 masks; gap shift against the clean image, logits; blur 8, noise 60; edits at full size): 363 items, errors 0, median object area 0.103, random region {'shift': 264, 'none': 69, 'wrap': 30}
+ all masked items (n=363): gray object -0.93 [-1.35, -0.52], rest -0.73 [-1.06, -0.39], random region +0.10 [-0.06, +0.28] (n=294), whole image -1.95 [-2.48, -1.41]
+ blur object -2.12 [-2.67, -1.59], rest -0.90 [-1.34, -0.45]; noise object -1.45 [-1.88, -1.02], rest -0.34 [-0.64, -0.01]
+ object minus rest: gray diff -0.20 [-0.67, +0.27], ratio 1.28 [0.70, 2.43]; blur diff -1.22 [-1.93, -0.59], ratio 2.36 [1.50, 4.69]; noise diff -1.11 [-1.56, -0.68], ratio 4.28 [1.36, 24.35]
+ gray object minus random region: diff -0.97 [-1.45, -0.53], ratio -8.40 [-70.91, 84.32]; image-wins with the gap reversed: object 0.061, rest 0.045, random 0.012
+ matched subset (random region exists) (n=294): gray object -0.87 [-1.35, -0.43], rest -0.85 [-1.25, -0.47], random region +0.10 [-0.06, +0.28] (n=294), whole image -1.96 [-2.59, -1.41]
+ blur object -2.11 [-2.76, -1.51], rest -1.03 [-1.61, -0.45]; noise object -1.21 [-1.69, -0.71], rest -0.25 [-0.63, +0.11]
+ object minus rest: gray diff -0.01 [-0.59, +0.53], ratio 1.02 [0.47, 2.01]; blur diff -1.08 [-1.90, -0.28], ratio 2.04 [1.20, 4.44]; noise diff -0.95 [-1.51, -0.40], ratio 4.74 [-32.57, 37.17]
+ gray object minus random region: diff -0.97 [-1.45, -0.53], ratio -8.40 [-70.91, 84.32]; image-wins with the gap reversed: object 0.068, rest 0.056, random 0.012
+ near-square images (n=342): gray object -0.80 [-1.21, -0.37], rest -0.66 [-0.99, -0.30], random region +0.11 [-0.05, +0.28] (n=285), whole image -1.78 [-2.29, -1.26]
+ blur object -2.06 [-2.64, -1.52], rest -0.87 [-1.34, -0.40]; noise object -1.36 [-1.84, -0.87], rest -0.27 [-0.54, +0.04]
+ object minus rest: gray diff -0.14 [-0.60, +0.31], ratio 1.21 [0.60, 2.68]; blur diff -1.19 [-1.88, -0.48], ratio 2.37 [1.42, 4.94]; noise diff -1.09 [-1.57, -0.64], ratio 5.03 [-27.38, 36.55]
+ gray object minus random region: diff -0.94 [-1.42, -0.50], ratio -7.72 [-74.79, 54.17]; image-wins with the gap reversed: object 0.055, rest 0.041, random 0.008
+three-site band map (gray copy -> clean run; image positions / other prompt positions / answer position; self-test worst relative deviation 0.0e+00; errors 0):
+ conflict (screened 300, moved >= 0.5: 226; median positions: image 256, text 19); text-site peak 0.34 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-5 0.00 1.00 [1.00, 1.00] 0.00 [-0.01, 0.01] 0.00 [-0.00, 0.01] 1.01
+ 1 6-11 0.12 1.00 [0.99, 1.01] 0.01 [-0.01, 0.02] 0.00 [-0.01, 0.01] 1.01
+ 2 12-17 0.25 0.99 [0.98, 1.01] 0.03 [0.01, 0.06] 0.00 [-0.01, 0.02] 1.03
+ 3 18-23 0.38 0.97 [0.92, 1.02] 0.17 [0.12, 0.22] 0.04 [-0.00, 0.07] 1.17
+ 4 24-29 0.50 0.66 [0.59, 0.74] 0.34 [0.29, 0.40] 0.41 [0.33, 0.49] 1.41
+ 5 30-35 0.62 0.44 [0.36, 0.52] 0.20 [0.16, 0.23] 0.56 [0.48, 0.64] 1.19
+ 6 36-41 0.75 0.33 [0.26, 0.41] 0.13 [0.10, 0.17] 0.65 [0.58, 0.74] 1.12
+ 7 42-47 0.88 0.19 [0.12, 0.26] 0.11 [0.07, 0.14] 0.97 [0.95, 0.98] 1.26
+ agree (screened 68, moved >= 0.5: 51; median positions: image 256, text 19); text-site peak 0.33 in band 4
+ band layers entry image [95% CI] text [95% CI] answer [95% CI] sum
+ 0 0-5 0.00 1.00 [1.00, 1.00] -0.00 [-0.02, 0.02] -0.01 [-0.03, 0.00] 0.98
+ 1 6-11 0.12 1.01 [0.99, 1.04] -0.00 [-0.02, 0.02] -0.02 [-0.05, 0.00] 0.99
+ 2 12-17 0.25 0.99 [0.95, 1.02] -0.01 [-0.06, 0.04] -0.01 [-0.04, 0.02] 0.97
+ 3 18-23 0.38 0.96 [0.89, 1.03] 0.18 [0.08, 0.29] 0.04 [-0.02, 0.10] 1.19
+ 4 24-29 0.50 0.67 [0.54, 0.79] 0.33 [0.23, 0.44] 0.41 [0.31, 0.51] 1.41
+ 5 30-35 0.62 0.45 [0.32, 0.58] 0.18 [0.11, 0.25] 0.56 [0.46, 0.66] 1.19
+ 6 36-41 0.75 0.31 [0.21, 0.41] 0.16 [0.09, 0.22] 0.63 [0.54, 0.72] 1.10
+ 7 42-47 0.88 0.17 [0.10, 0.24] 0.12 [0.05, 0.18] 0.98 [0.96, 1.00] 1.27

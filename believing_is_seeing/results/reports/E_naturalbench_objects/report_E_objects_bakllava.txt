@@ -1,0 +1,39 @@
+===== bakllava: object-only vs rest-only edit battery on NaturalBench photographs | items 300 (selected 300) | rows 3900 (incl. clean forwards of unselected candidates) | error rows 0 | masks sam3 =====
+outcome conventions: m = yes/no margin (max Yes/yes minus max No/no in-context logprob); m_hs20 = logit-lens Yes/No margin at hidden_states[20] of the answer position (hidden_states index, J convention; H naturalbench_v1 used index 21), centered by the median over clean items (+9.231); deltas are signed toward the true answer.
+strata: truth_yes 150/300 | prior-agree (sign m_clean == sign m_txt) 156 vs prior-override 144 | consistent (truth == prior) 134 | clean accuracy 0.680 | median sam_score 0.86 | median object area 0.096
+--- final margin m: mean |delta| object-only vs rest-only (cluster bootstrap over image ids, B=2000) ---
+family n object |d| rest |d| ratio obj/rest Wilcoxon p signed object | signed rest
+gray 300 +0.908 [+0.746, +1.077] +0.986 [+0.839, +1.142] 0.92 [0.72, 1.17] 5.20e-03 -0.349 [-0.543, -0.158] | -0.195 [-0.392, -0.018]
+blur8 300 +0.904 [+0.756, +1.067] +1.455 [+1.272, +1.659] 0.62 [0.50, 0.76] 2.34e-08 -0.304 [-0.495, -0.135] | -0.276 [-0.514, -0.044]
+noise40 300 +0.594 [+0.511, +0.684] +0.726 [+0.631, +0.827] 0.82 [0.68, 0.98] 5.20e-04 -0.220 [-0.335, -0.115] | +0.058 [-0.072, +0.186]
+pooled 900 +0.802 [+0.704, +0.910] +1.056 [+0.959, +1.157] 0.76 [0.65, 0.90] 3.67e-12 nan | nan
+--- hidden_states[20] margin: mean |delta| object-only vs rest-only (cluster bootstrap over image ids, B=2000) ---
+family n object |d| rest |d| ratio obj/rest Wilcoxon p signed object | signed rest
+gray 300 +1.479 [+1.205, +1.765] +1.544 [+1.307, +1.801] 0.96 [0.74, 1.23] 6.77e-02 -0.442 [-0.754, -0.134] | -0.228 [-0.540, +0.054]
+blur8 300 +1.472 [+1.232, +1.740] +2.462 [+2.126, +2.796] 0.60 [0.48, 0.74] 8.53e-09 -0.391 [-0.691, -0.110] | -0.281 [-0.716, +0.123]
+noise40 300 +0.961 [+0.812, +1.122] +1.121 [+0.967, +1.281] 0.86 [0.71, 1.04] 1.31e-03 -0.296 [-0.492, -0.111] | +0.172 [-0.025, +0.369]
+pooled 900 +1.304 [+1.132, +1.487] +1.709 [+1.539, +1.884] 0.76 [0.65, 0.90] 2.04e-10 nan | nan
+--- matched-area controls (gray and blur8 on a random square of the object area; gray on the most salient non-object pixels of matched area), mean |delta| and signed delta on m ---
+ gray_random_matched_area n= 300 |d| +0.369 [+0.314, +0.433] signed -0.042 [-0.116, +0.029] | hs20 |d| +0.608 [+0.508, +0.722]
+ blur8_random_matched_area n= 300 |d| +0.492 [+0.405, +0.591] signed -0.084 [-0.189, +0.024] | hs20 |d| +0.845 [+0.701, +0.994]
+ gray_saliency_matched_area n= 300 |d| +0.395 [+0.347, +0.451] signed -0.020 [-0.090, +0.054] | hs20 |d| +0.604 [+0.517, +0.703]
+--- recomposite controls (fill_blur=25): signed mean delta toward truth ---
+ size_0.5 n= 300 m -0.361 [-0.515, -0.207] |m| +0.980 [+0.862, +1.105] hs20 -0.527 [-0.794, -0.259]
+ size_1.0 n= 300 m -0.001 [-0.024, +0.023] |m| +0.102 [+0.082, +0.124] hs20 -0.002 [-0.037, +0.032]
+ size_1.5 n= 300 m -0.169 [-0.319, -0.030] |m| +0.831 [+0.723, +0.947] hs20 -0.217 [-0.463, +0.021]
+ size dose monotone per item (0.5 < 1.0 < 1.5 on m): 0.203 of 300 | mean delta 1.5 minus 0.5 on m +0.192 [-0.012, +0.388] | Wilcoxon p 1.31e-02
+--- answer flips relative to clean (fraction of items) ---
+family n object only rest only both neither
+gray 300 0.080 0.090 0.047 0.783
+blur8 300 0.077 0.137 0.030 0.757
+noise40 300 0.053 0.057 0.033 0.857
+--- splits: pooled ratio (m) and pooled ratio (hs20), by prior-agree vs prior-override and by truth_yes ---
+ prior-agree n= 156 ratio m 0.76 [0.60, 0.95] ratio hs20 0.75 [0.59, 0.95] | object |d| 0.771 rest |d| 1.019 | size_1.0 -0.015 [-0.049, +0.018]
+ prior-override n= 144 ratio m 0.76 [0.60, 0.96] ratio hs20 0.77 [0.60, 1.00] | object |d| 0.835 rest |d| 1.096 | size_1.0 +0.015 [-0.018, +0.049]
+ truth_yes n= 150 ratio m 0.84 [0.66, 1.06] ratio hs20 0.86 [0.66, 1.08] | object |d| 0.896 rest |d| 1.062 | size_1.0 +0.007 [-0.028, +0.038]
+ truth_no n= 150 ratio m 0.67 [0.56, 0.81] ratio hs20 0.68 [0.56, 0.82] | object |d| 0.708 rest |d| 1.049 | size_1.0 -0.009 [-0.044, +0.024]
+ consistent n= 134 ratio m 0.77 [0.60, 0.98] ratio hs20 0.79 [0.62, 1.00] | object |d| 0.802 rest |d| 1.043 | size_1.0 +0.002 [-0.030, +0.035]
+ conflicting n= 166 ratio m 0.75 [0.61, 0.92] ratio hs20 0.74 [0.60, 0.93] | object |d| 0.801 rest |d| 1.066 | size_1.0 -0.003 [-0.036, +0.028]
+decision rule: PASS if the pooled object/rest ratio of mean |delta| is at least 2 with the 95 percent cluster-bootstrap CI (image ids) excluding 1 on BOTH the final margin m and the hidden_states[20] margin, AND the size_1.0 recomposite control mean signed delta CI covers 0; INTERMEDIATE if both ratio CIs exclude 1 (above) but a ratio is below 2 or the control CI misses 0; FAIL otherwise.
+outcome: FAIL (pooled ratio m 0.76 [0.65, 0.90]; pooled ratio hs20 0.76 [0.65, 0.90]; size_1.0 control m -0.001 [-0.024, +0.023], hs20 -0.002 [-0.037, +0.032])
+reading: a ratio of 2 or more with the artifact control at zero says the object, not the pixel budget, carries the image's weight on real photographs; the random and saliency matched-area rows are the ceiling a non-object region of equal size reaches.

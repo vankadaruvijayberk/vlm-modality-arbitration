@@ -1,0 +1,75 @@
+########## nextm7b ##########
+ dim-sweep full n=216 recovered +0.677 [+0.418, +0.972]
+ dim-sweep pca_256 n=216 recovered +0.613 [+0.371, +0.890]
+ dim-sweep pca_next_256 n=216 recovered +4.268 [+3.745, +4.770]
+ dim-sweep varmatched_rand_256 n=216 recovered +4.571 [+4.053, +5.086]
+ dim-sweep rot_256 n=216 recovered +0.006 [-0.013, +0.025]
+ dim-sweep pca_1024 n=216 recovered +0.639 [+0.389, +0.922]
+ dim-sweep rot_1024 n=216 recovered +0.124 [+0.075, +0.178]
+ dim-sweep pca_64 n=216 recovered +0.536 [+0.325, +0.777]
+ dim-sweep pca_16 n=216 recovered +0.352 [+0.193, +0.541]
+ dim-sweep pca_1 n=216 recovered +0.085 [+0.045, +0.126]
+ TEXT-ONLY WHOOPS: n=424 AUROC 0.725 (text-only vision-win rate 0.075)
+ BENCH bench10c_conflict_yesno: n=1720 | base 0.744 | pai_last_r0.5 0.749 | object_last_r0.5 0.747 | pai_last_r1.0 0.754 | object_last_r1.0 0.744 | pai_text_r0.5 0.748 | object_text_r0.5 0.747 | pai_text_r1.0 0.756 | object_text_r1.0 0.747
+ BENCH bench10c_hallusionbench: n=951 | base 0.485 | pai_last_r0.5 0.483 | object_last_r0.5 0.485 | pai_last_r1.0 0.466 | object_last_r1.0 0.485 | pai_text_r0.5 0.489 | object_text_r0.5 0.485 | pai_text_r1.0 0.467 | object_text_r1.0 0.485
+ BENCH bench10c_mme: n=1500 | base 0.617 | pai_last_r0.5 0.625 | object_last_r0.5 0.617 | pai_last_r1.0 0.628 | object_last_r1.0 0.617 | pai_text_r0.5 0.623 | object_text_r0.5 0.617 | pai_text_r1.0 0.627 | object_text_r1.0 0.617
+ BENCH bench10c_pope: n=1500 | base 0.697 | pai_last_r0.5 0.704 | object_last_r0.5 0.708 | pai_last_r1.0 0.705 | object_last_r1.0 0.716 | pai_text_r0.5 0.703 | object_text_r0.5 0.707 | pai_text_r1.0 0.706 | object_text_r1.0 0.712
+ BENCH bench10d_conflict_yesno: n=1720 | base 0.744 | concept_a0.5 0.747 | concept_a1.0 0.745 | pai_last_r0.5 0.748 | object_last_r0.5 0.748 | pai_last_r1.0 0.753 | object_last_r1.0 0.745 | pai_text_r0.5 0.748 | object_text_r0.5 0.747 | pai_text_r1.0 0.755 | object_text_r1.0 0.747
+ BENCH bench10d_hallusionbench: n=951 | base 0.485 | pai_last_r0.5 0.486 | object_last_r0.5 0.485 | pai_last_r1.0 0.464 | object_last_r1.0 0.485 | pai_text_r0.5 0.486 | object_text_r0.5 0.485 | pai_text_r1.0 0.466 | object_text_r1.0 0.485
+ BENCH bench10d_mme: n=1500 | base 0.617 | pai_last_r0.5 0.622 | object_last_r0.5 0.617 | pai_last_r1.0 0.627 | object_last_r1.0 0.617 | pai_text_r0.5 0.623 | object_text_r0.5 0.617 | pai_text_r1.0 0.627 | object_text_r1.0 0.617
+ BENCH bench10d_pope: n=1500 | base 0.698 | pai_last_r0.5 0.704 | object_last_r0.5 0.707 | pai_last_r1.0 0.706 | object_last_r1.0 0.716 | pai_text_r0.5 0.704 | object_text_r0.5 0.707 | pai_text_r1.0 0.705 | object_text_r1.0 0.713
+ sizedose columns: ['uid', 'scale', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ size 0.5: n=364 gap shift -1.082 [-1.258, -0.906]
+ size 0.75: n=364 gap shift -0.551 [-0.672, -0.440]
+ size 1.25: n=364 gap shift -0.189 [-0.284, -0.092]
+ size 1.5: n=364 gap shift -0.338 [-0.487, -0.200]
+########## llava15 ##########
+ dim-sweep full n=216 recovered +0.751 [+0.435, +1.092]
+ dim-sweep pca_256 n=216 recovered +0.655 [+0.392, +0.946]
+ dim-sweep pca_next_256 n=216 recovered +3.846 [+3.324, +4.385]
+ dim-sweep varmatched_rand_256 n=216 recovered +4.286 [+3.761, +4.813]
+ dim-sweep rot_256 n=216 recovered +0.052 [+0.026, +0.080]
+ dim-sweep pca_1024 n=216 recovered +0.681 [+0.398, +0.987]
+ dim-sweep rot_1024 n=216 recovered +0.143 [+0.079, +0.210]
+ dim-sweep pca_64 n=216 recovered +0.598 [+0.377, +0.847]
+ dim-sweep pca_16 n=216 recovered +0.411 [+0.252, +0.603]
+ dim-sweep pca_1 n=216 recovered +0.033 [+0.007, +0.057]
+ TEXT-ONLY WHOOPS: n=416 AUROC 0.734 (text-only vision-win rate 0.058)
+ BENCH bench10c_conflict_yesno: n=1720 | base 0.786 | pai_last_r0.5 0.784 | object_last_r0.5 0.785 | pai_last_r1.0 0.786 | object_last_r1.0 0.786 | pai_text_r0.5 0.787 | object_text_r0.5 0.785 | pai_text_r1.0 0.785 | object_text_r1.0 0.785
+ BENCH bench10c_hallusionbench: n=951 | base 0.484 | pai_last_r0.5 0.476 | object_last_r0.5 0.484 | pai_last_r1.0 0.475 | object_last_r1.0 0.484 | pai_text_r0.5 0.474 | object_text_r0.5 0.484 | pai_text_r1.0 0.476 | object_text_r1.0 0.484
+ BENCH bench10c_mme: n=1500 | base 0.652 | pai_last_r0.5 0.652 | object_last_r0.5 0.652 | pai_last_r1.0 0.647 | object_last_r1.0 0.652 | pai_text_r0.5 0.652 | object_text_r0.5 0.652 | pai_text_r1.0 0.646 | object_text_r1.0 0.652
+ BENCH bench10c_pope: n=1500 | base 0.741 | pai_last_r0.5 0.740 | object_last_r0.5 0.741 | pai_last_r1.0 0.741 | object_last_r1.0 0.742 | pai_text_r0.5 0.740 | object_text_r0.5 0.742 | pai_text_r1.0 0.739 | object_text_r1.0 0.743
+ BENCH bench10d_conflict_yesno: n=1720 | base 0.787 | concept_a0.5 0.785 | concept_a1.0 0.787 | pai_last_r0.5 0.786 | object_last_r0.5 0.787 | pai_last_r1.0 0.784 | object_last_r1.0 0.787 | pai_text_r0.5 0.787 | object_text_r0.5 0.787 | pai_text_r1.0 0.785 | object_text_r1.0 0.787
+ BENCH bench10d_hallusionbench: n=951 | base 0.485 | pai_last_r0.5 0.475 | object_last_r0.5 0.485 | pai_last_r1.0 0.477 | object_last_r1.0 0.485 | pai_text_r0.5 0.475 | object_text_r0.5 0.485 | pai_text_r1.0 0.476 | object_text_r1.0 0.485
+ BENCH bench10d_mme: n=1500 | base 0.652 | pai_last_r0.5 0.650 | object_last_r0.5 0.652 | pai_last_r1.0 0.645 | object_last_r1.0 0.652 | pai_text_r0.5 0.650 | object_text_r0.5 0.652 | pai_text_r1.0 0.646 | object_text_r1.0 0.652
+ BENCH bench10d_pope: n=1500 | base 0.741 | pai_last_r0.5 0.741 | object_last_r0.5 0.742 | pai_last_r1.0 0.740 | object_last_r1.0 0.741 | pai_text_r0.5 0.740 | object_text_r0.5 0.742 | pai_text_r1.0 0.739 | object_text_r1.0 0.741
+ sizedose columns: ['uid', 'scale', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ size 0.5: n=361 gap shift -0.599 [-0.776, -0.430]
+ size 0.75: n=361 gap shift -0.173 [-0.269, -0.082]
+ size 1.25: n=361 gap shift +0.006 [-0.063, +0.080]
+ size 1.5: n=361 gap shift -0.092 [-0.199, +0.016]
+########## bakllava ##########
+ dim-sweep full n=217 recovered +0.715 [+0.469, +0.981]
+ dim-sweep pca_256 n=217 recovered +0.660 [+0.431, +0.917]
+ dim-sweep pca_next_256 n=217 recovered +3.214 [+2.760, +3.656]
+ dim-sweep varmatched_rand_256 n=217 recovered +3.635 [+3.162, +4.090]
+ dim-sweep rot_256 n=217 recovered -0.000 [-0.028, +0.028]
+ dim-sweep pca_1024 n=217 recovered +0.679 [+0.436, +0.934]
+ dim-sweep rot_1024 n=217 recovered +0.058 [+0.005, +0.115]
+ dim-sweep pca_64 n=217 recovered +0.562 [+0.365, +0.786]
+ dim-sweep pca_16 n=217 recovered +0.329 [+0.178, +0.490]
+ dim-sweep pca_1 n=217 recovered +0.021 [-0.027, +0.071]
+ TEXT-ONLY WHOOPS: n=419 AUROC 0.825 (text-only vision-win rate 0.122)
+ BENCH bench10c_conflict_yesno: n=1720 | base 0.727 | pai_last_r0.5 0.731 | object_last_r0.5 0.732 | pai_last_r1.0 0.729 | object_last_r1.0 0.733 | pai_text_r0.5 0.738 | object_text_r0.5 0.745 | pai_text_r1.0 0.738 | object_text_r1.0 0.753
+ BENCH bench10c_hallusionbench: n=951 | base 0.463 | pai_last_r0.5 0.467 | object_last_r0.5 0.463 | pai_last_r1.0 0.470 | object_last_r1.0 0.463 | pai_text_r0.5 0.466 | object_text_r0.5 0.463 | pai_text_r1.0 0.475 | object_text_r1.0 0.463
+ BENCH bench10c_mme: n=1500 | base 0.677 | pai_last_r0.5 0.679 | object_last_r0.5 0.677 | pai_last_r1.0 0.680 | object_last_r1.0 0.677 | pai_text_r0.5 0.677 | object_text_r0.5 0.677 | pai_text_r1.0 0.673 | object_text_r1.0 0.677
+ BENCH bench10c_pope: n=1500 | base 0.743 | pai_last_r0.5 0.742 | object_last_r0.5 0.746 | pai_last_r1.0 0.741 | object_last_r1.0 0.749 | pai_text_r0.5 0.745 | object_text_r0.5 0.747 | pai_text_r1.0 0.743 | object_text_r1.0 0.760
+ BENCH bench10d_conflict_yesno: n=1720 | base 0.728 | concept_a0.5 0.762 | concept_a1.0 0.791 | pai_last_r0.5 0.731 | object_last_r0.5 0.731 | pai_last_r1.0 0.728 | object_last_r1.0 0.733 | pai_text_r0.5 0.738 | object_text_r0.5 0.747 | pai_text_r1.0 0.737 | object_text_r1.0 0.755
+ BENCH bench10d_hallusionbench: n=951 | base 0.463 | pai_last_r0.5 0.469 | object_last_r0.5 0.463 | pai_last_r1.0 0.470 | object_last_r1.0 0.463 | pai_text_r0.5 0.466 | object_text_r0.5 0.463 | pai_text_r1.0 0.476 | object_text_r1.0 0.463
+ BENCH bench10d_mme: n=1500 | base 0.677 | pai_last_r0.5 0.677 | object_last_r0.5 0.677 | pai_last_r1.0 0.679 | object_last_r1.0 0.677 | pai_text_r0.5 0.677 | object_text_r0.5 0.677 | pai_text_r1.0 0.673 | object_text_r1.0 0.677
+ BENCH bench10d_pope: n=1500 | base 0.743 | pai_last_r0.5 0.742 | object_last_r0.5 0.748 | pai_last_r1.0 0.744 | object_last_r1.0 0.751 | pai_text_r0.5 0.745 | object_text_r0.5 0.748 | pai_text_r1.0 0.743 | object_text_r1.0 0.759
+ sizedose columns: ['uid', 'scale', 'error', 'gap', 'score_maxsum', 'win_maxsum']
+ size 0.5: n=360 gap shift -0.858 [-1.106, -0.616]
+ size 0.75: n=360 gap shift -0.254 [-0.394, -0.111]
+ size 1.25: n=360 gap shift -0.053 [-0.164, +0.062]
+ size 1.5: n=360 gap shift -0.227 [-0.403, -0.046]

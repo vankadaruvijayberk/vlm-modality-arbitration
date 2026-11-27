@@ -1,0 +1,8 @@
+===== llava15 =====
+heads identified on n=416 | cfact mean layer 22.4 | fact mean layer 22.3
+rows 1941 | vision-win 0.650 | sinks/image median 9 | IoU raw-sink 0.809 raw-contrast 0.363
+head signal vs vision-win r=+0.578 p=0.0000
+region_raw_k40 head-controlled within-source: vilp +nan (p=nan) | visual_counterfact +0.038 (p=0.415) | visual_counterfact_size +nan (p=nan) | whoops_aha +0.014 (p=0.778)
+region_contrast_k80 head-controlled within-source: vilp +nan (p=nan) | visual_counterfact +0.045 (p=0.325) | visual_counterfact_size +nan (p=nan) | whoops_aha +0.030 (p=0.542)
+mass_cofa head-controlled within-source: vilp +0.229 (p=0.000) | visual_counterfact -0.047 (p=0.305) | visual_counterfact_size +0.078 (p=0.094) | whoops_aha +0.017 (p=0.723)
+attn_concentration_k40 head-controlled within-source: vilp +0.039 (p=0.346) | visual_counterfact +0.000 (p=0.999) | visual_counterfact_size -0.302 (p=0.000) | whoops_aha -0.003 (p=0.955)

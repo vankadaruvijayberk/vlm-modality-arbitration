@@ -1,0 +1,6 @@
+===== llama32v11b: cross-attention heads and attended region =====
+rows 1469 | vision-win 0.844 | head signal r=+0.447
+region_raw_k40 head-controlled within-source: vilp -0.001 (p=0.982) | visual_counterfact +0.044 (p=0.334) | whoops_aha +0.017 (p=0.731)
+eff_tokens head-controlled within-source: vilp +0.198 (p=0.000) | visual_counterfact -0.073 (p=0.110) | whoops_aha +0.007 (p=0.886)
+mass_cofa head-controlled within-source: vilp +0.294 (p=0.000) | visual_counterfact +0.008 (p=0.859) | whoops_aha +0.002 (p=0.960)
+attn_concentration_k40 head-controlled within-source: vilp -0.200 (p=0.000) | visual_counterfact +0.056 (p=0.225) | whoops_aha -0.060 (p=0.218)

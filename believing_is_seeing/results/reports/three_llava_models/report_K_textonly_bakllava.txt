@@ -1,0 +1,1 @@
+===== bakllava: TEXT-ONLY control on WHOOPS (n=419): LM layer-20 margin predicts its own text-only answer at AUROC 0.825 (image-run readout on WHOOPS: 0.80/0.83/0.80) =====

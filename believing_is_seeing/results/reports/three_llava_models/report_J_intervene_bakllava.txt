@@ -1,0 +1,8 @@
+===== bakllava: answer-agnostic gated interventions on real photos =====
+gated share: conflicting 0.512 | consistent 0.694 | errors 0 | objsteer rows 966
+conflicting objsteer base 0.395 | always-on 0.395 | gated 0.398 (n=1200)
+conflicting priorsup base 0.395 | always-on 0.361 | gated 0.384 (n=1200)
+consistent objsteer base 0.768 | always-on 0.766 | gated 0.762 (n=1200)
+consistent priorsup base 0.768 | always-on 0.792 | gated 0.779 (n=1200)
+ALL objsteer base 0.582 | always-on 0.580 | gated 0.580 (n=2400)
+ALL priorsup base 0.582 | always-on 0.576 | gated 0.582 (n=2400)

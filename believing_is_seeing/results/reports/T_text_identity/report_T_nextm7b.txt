@@ -1,0 +1,17 @@
+===== T nextm7b: E04 text-conflict identity test (WHOOPS, lead position), 416 items =====
+text-win (gap > 0): conflict premise 0.952, no premise 0.067, image 0.743; text_conflict_weak: no
+image heads: cached pkl (n 424); recomputed here, Jaccard with pkl 0.90
+cofa heads image [(18, 12), (19, 8), (19, 9), (20, 14), (20, 17), (21, 7), (24, 11), (24, 21), (24, 22), (25, 9), (25, 15), (28, 13), (28, 15), (29, 2), (29, 12), (29, 14), (30, 9), (30, 29), (31, 22), (31, 27)]
+cofa heads text [(18, 0), (18, 2), (18, 3), (19, 8), (19, 9), (19, 16), (20, 6), (20, 14), (20, 17), (20, 21), (20, 23), (20, 28), (21, 7), (21, 11), (21, 19), (22, 30), (30, 4), (31, 4), (31, 18), (31, 22)]
+ overlap cofa jaccard observed 0.176 null mean 0.038 p99 0.111 rank p 0.0020
+ overlap fact jaccard observed 0.379 null mean 0.031 p99 0.111 rank p 0.0010
+ overlap all spearman_all observed 0.508 null mean 0.024 p99 0.103 rank p 0.0010
+ overlap image_recomputed_vs_pkl jaccard observed 0.905 null mean nan p99 nan rank p nan
+cross-ablation, text items: base evidence-wins 396; flip evidence->prior same 0.083 cross 0.005 shared 0.005 cross_only 0.000 random mean 0.001 [0.000, 0.003] | ratio 0.06 [0.00, 0.15] rank p 0.091; d_gap same -2.79 cross -0.29 [-0.36, -0.22] random mean -0.07 (most negative -0.25) d_gap ratio 0.10 rank p 0.091; fact same 0.250 cross 0.050 (prior->evidence)
+cross-ablation, image items: base evidence-wins 309; flip evidence->prior same 0.133 cross 0.045 shared 0.013 cross_only 0.013 random mean 0.011 [0.000, 0.026] | ratio 0.34 [0.19, 0.50] rank p 0.091; d_gap same -1.33 cross -0.52 [-0.58, -0.45] random mean +0.02 (most negative -0.10) d_gap ratio 0.39 rank p 0.091; fact same 0.056 cross 0.084 (prior->evidence)
+ direction hs16: cosine +0.248 (null p99 +0.190); classes image 309/107 text 396/20; stable False
+ direction hs20: cosine +0.282 (null p99 +0.172); classes image 309/107 text 396/20; stable False
+ direction hs24: cosine +0.344 (null p99 +0.171); classes image 309/107 text 396/20; stable False
+logit-lens emergence (first hidden state at half the final margin): text 20, image 22, none -1
+VERDICT nextm7b: partial | J=0.18 (null p99 0.11) | cross_ratio img->txt 0.06 txt->img 0.34 | cos band 0.29 | emergence text 20 image 22 | C1 False C2 False C3 False (testable False) C4 True
+runtime 81.1 min

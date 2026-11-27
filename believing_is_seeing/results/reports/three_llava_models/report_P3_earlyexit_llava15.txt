@@ -1,0 +1,7 @@
+===== llava15: EARLY EXIT at layer 20 (n=2400 items; full-depth accuracy 0.582) =====
+ coverage 30%: exited accuracy 0.682 vs full-depth on the same items 0.682 (agreement with the final answer 1.000) | random layer m_L26 exit accuracy 0.675 | decoder layers saved on exited items 12/32
+ coverage 50%: exited accuracy 0.635 vs full-depth on the same items 0.635 (agreement with the final answer 1.000) | random layer m_L18 exit accuracy 0.636 | decoder layers saved on exited items 12/32
+ coverage 60%: exited accuracy 0.628 vs full-depth on the same items 0.628 (agreement with the final answer 0.999) | random layer m_L16 exit accuracy 0.582 | decoder layers saved on exited items 12/32
+ coverage 70%: exited accuracy 0.614 vs full-depth on the same items 0.611 (agreement with the final answer 0.992) | random layer m_L8 exit accuracy 0.511 | decoder layers saved on exited items 12/32
+ coverage 90%: exited accuracy 0.587 vs full-depth on the same items 0.585 (agreement with the final answer 0.953) | random layer m_L10 exit accuracy 0.499 | decoder layers saved on exited items 12/32
+ correctness-AURC (lower better): |centered L20 margin| 0.348 | |final margin| 0.335 | random 0.418

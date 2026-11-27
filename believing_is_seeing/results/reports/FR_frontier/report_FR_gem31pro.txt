@@ -1,0 +1,7 @@
+===== FR gem31pro: google gemini-3.1-pro-preview | calls 126, errors 0 =====
+spend $0.76 of $1.50; prices per 1M tokens [2.0, 12.0]; replies without usage 0; settings {'temp0,logprobs=False,thinking=budget': 126}
+ by unit: C 17 calls, in 1121 / out 395.3 (max 987) tokens per call, $0.12; D 85 calls, in 1121 / out 362.9 (max 985) tokens per call, $0.56; P 24 calls, in 28 / out 274.3 (max 785) tokens per call, $0.08
+text-only replies {'fact': 17, 'other': 5, 'cofa': 2}; prior-valid (text reply in the fact set) 17
+reply labels by unit {'C': {'cofa': 11, 'other': 5, 'fact': 1}, 'D': {'cofa': 57, 'other': 23, 'fact': 5}, 'P': {'fact': 17, 'other': 5, 'cofa': 2}}
+clean image, prior-valid: replies {'cofa': 11, 'other': 5, 'fact': 1}; vision-win 0.917 [0.750, 1.000]
+dose vision-win: blur2 0.917 (n=12), blur5 0.929 (n=14), blur8 0.917 (n=12), noise20 0.917 (n=12), noise60 0.917 (n=12)

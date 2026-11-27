@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper it belongs to."
+title: "Code for two papers on how vision-language models weigh an image against their prior"
+authors:
+  - family-names: Vankadaru
+    given-names: Vijay
+    email: vankadaruvijay@berkeley.edu
+    affiliation: "University of California, Berkeley"
+  - family-names: DuTell
+    given-names: Vasha
+    affiliation: "University of California, Berkeley"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Vision-Language Models Trust What They Can Discern: Image and Representational Properties Governing Modality Arbitration"
+  authors:
+    - family-names: Vankadaru
+      given-names: Vijay
+    - family-names: DuTell
+      given-names: Vasha
+  collection-title: "Explainable Computer Vision Workshop (eXCV) at ECCV 2026, Proceedings Track"
+  publisher:
+    name: Springer
+  year: 2026
+  status: in-press
+references:
+  - type: unpublished
+    title: "Believing Is Seeing: How Vision-Language Models Decide to Believe an Image"
+    authors:
+      - family-names: Vankadaru
+        given-names: Vijay
+      - family-names: DuTell
+        given-names: Vasha
+    year: 2026
+    notes: "Under review"

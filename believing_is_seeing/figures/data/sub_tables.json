@@ -1,0 +1,538 @@
+{
+ "source": "Supp. tables archsub, archsubmean and imgablate (image-token subspace on other architectures; subspace against image-token ablation)",
+ "other": [
+  {
+   "model": "InstructBLIP-7B",
+   "label": "InstructBLIP-7B",
+   "whole": 0.67,
+   "fitted": [
+    0.53,
+    0.48,
+    0.58
+   ],
+   "inspan": 0.2,
+   "next": 0.06,
+   "iw": [
+    29.4,
+    23.7,
+    35.0
+   ],
+   "rand": 2.8,
+   "vm": 0.0,
+   "pw": [
+    4.9,
+    1.1,
+    9.9
+   ],
+   "allmean": 39.1,
+   "mean": 25.6,
+   "share": [
+    0.67,
+    0.62,
+    0.72
+   ],
+   "keep": 16.9,
+   "reading": "holds"
+  },
+  {
+   "model": "LFM2-VL-3B",
+   "label": "LFM2-VL-3B",
+   "whole": 0.84,
+   "fitted": [
+    0.84,
+    0.76,
+    0.92
+   ],
+   "inspan": 0.36,
+   "next": 0.1,
+   "iw": [
+    60.7,
+    55.8,
+    66.1
+   ],
+   "rand": 5.3,
+   "vm": 2.2,
+   "pw": [
+    10.9,
+    4.9,
+    17.9
+   ],
+   "allmean": 66.0,
+   "mean": 61.9,
+   "share": [
+    0.94,
+    0.92,
+    0.96
+   ],
+   "keep": 8.8,
+   "reading": "holds"
+  },
+  {
+   "model": "Gemma-3-12B",
+   "label": "Gemma-3-12B",
+   "whole": 0.77,
+   "fitted": [
+    0.5,
+    0.41,
+    0.57
+   ],
+   "inspan": 0.3,
+   "next": -0.04,
+   "iw": [
+    30.0,
+    25.1,
+    34.8
+   ],
+   "rand": 47.6,
+   "vm": 0.9,
+   "pw": [
+    7.2,
+    2.5,
+    13.5
+   ],
+   "allmean": 49.4,
+   "mean": 27.4,
+   "share": [
+    0.7,
+    0.68,
+    0.73
+   ],
+   "keep": 14.7,
+   "reading": "fails A"
+  },
+  {
+   "model": "Idefics2-8B",
+   "label": "Idefics2-8B",
+   "whole": 0.74,
+   "fitted": [
+    0.53,
+    0.43,
+    0.64
+   ],
+   "inspan": 0.13,
+   "next": 0.02,
+   "iw": [
+    14.4,
+    11.1,
+    18.1
+   ],
+   "rand": 0.9,
+   "vm": 0.3,
+   "pw": [
+    7.9,
+    2.6,
+    14.5
+   ],
+   "allmean": 32.0,
+   "mean": 18.5,
+   "share": [
+    0.51,
+    0.47,
+    0.57
+   ],
+   "keep": 5.9,
+   "reading": "fails C"
+  },
+  {
+   "model": "Fuyu-8B",
+   "label": "Fuyu-8B",
+   "whole": 0.97,
+   "fitted": [
+    0.77,
+    0.69,
+    0.83
+   ],
+   "inspan": 0.2,
+   "next": 0.11,
+   "iw": [
+    61.9,
+    55.7,
+    67.9
+   ],
+   "rand": 8.5,
+   "vm": 2.4,
+   "pw": [
+    12.5,
+    7.4,
+    17.7
+   ],
+   "allmean": 61.9,
+   "mean": 53.4,
+   "share": [
+    0.92,
+    0.86,
+    0.98
+   ],
+   "keep": 28.3,
+   "reading": "holds"
+  },
+  {
+   "model": "Emu3",
+   "label": "Emu3",
+   "whole": 0.66,
+   "fitted": [
+    0.43,
+    0.37,
+    0.5
+   ],
+   "inspan": 0.19,
+   "next": 0.05,
+   "iw": [
+    27.4,
+    22.1,
+    33.0
+   ],
+   "rand": 1.5,
+   "vm": 0.8,
+   "pw": [
+    4.9,
+    1.9,
+    8.8
+   ],
+   "allmean": 56.7,
+   "mean": 43.0,
+   "share": [
+    0.75,
+    0.71,
+    0.78
+   ],
+   "keep": 32.3,
+   "reading": "holds"
+  },
+  {
+   "model": "Gemma-3-4B",
+   "label": "Gemma-3-4B",
+   "whole": 0.66,
+   "fitted": [
+    0.36,
+    0.24,
+    0.46
+   ],
+   "inspan": 0.19,
+   "next": -0.02,
+   "iw": [
+    36.7,
+    31.6,
+    41.9
+   ],
+   "rand": 41.9,
+   "vm": 2.6,
+   "pw": [
+    5.0,
+    1.2,
+    10.2
+   ],
+   "allmean": 33.4,
+   "mean": 22.9,
+   "share": [
+    0.71,
+    0.67,
+    0.75
+   ],
+   "keep": 6.5,
+   "reading": "fails A"
+  },
+  {
+   "model": "Gemma-3-27B",
+   "label": "Gemma-3-27B",
+   "whole": 0.67,
+   "fitted": [
+    0.35,
+    0.27,
+    0.42
+   ],
+   "inspan": 0.08,
+   "next": 0.04,
+   "iw": [
+    15.3,
+    11.7,
+    19.2
+   ],
+   "rand": 16.1,
+   "vm": 0.6,
+   "pw": [
+    9.9,
+    3.8,
+    17.4
+   ],
+   "allmean": 26.5,
+   "mean": 8.9,
+   "share": [
+    0.28,
+    0.24,
+    0.33
+   ],
+   "keep": 11.5,
+   "reading": "fails A, C"
+  },
+  {
+   "model": "InstructBLIP-13B",
+   "label": "InstructBLIP-13B",
+   "whole": 0.45,
+   "fitted": [
+    0.37,
+    0.32,
+    0.42
+   ],
+   "inspan": 0.19,
+   "next": 0.04,
+   "iw": [
+    18.7,
+    14.0,
+    23.5
+   ],
+   "rand": 1.2,
+   "vm": 0.0,
+   "pw": [
+    18.6,
+    9.5,
+    27.3
+   ],
+   "allmean": 24.2,
+   "mean": 20.2,
+   "share": [
+    0.63,
+    0.53,
+    0.73
+   ],
+   "keep": 5.2,
+   "reading": "fails B"
+  },
+  {
+   "model": "Idefics2-8B-chatty",
+   "label": "Idefics2-8B-chatty",
+   "whole": 0.71,
+   "fitted": [
+    0.55,
+    0.48,
+    0.62
+   ],
+   "inspan": 0.18,
+   "next": 0.02,
+   "iw": [
+    24.3,
+    19.6,
+    28.8
+   ],
+   "rand": 1.8,
+   "vm": 0.3,
+   "pw": [
+    1.2,
+    0.0,
+    4.3
+   ],
+   "allmean": 34.6,
+   "mean": 25.7,
+   "share": [
+    0.7,
+    0.68,
+    0.73
+   ],
+   "keep": 6.8,
+   "reading": "holds"
+  },
+  {
+   "model": "LFM2-VL-1.6B",
+   "label": "LFM2-VL-1.6B",
+   "whole": 0.77,
+   "fitted": [
+    0.73,
+    0.65,
+    0.8
+   ],
+   "inspan": 0.31,
+   "next": 0.11,
+   "iw": [
+    49.7,
+    43.8,
+    55.4
+   ],
+   "rand": 2.9,
+   "vm": 1.0,
+   "pw": [
+    10.6,
+    4.8,
+    17.0
+   ],
+   "allmean": 63.1,
+   "mean": 59.2,
+   "share": [
+    0.9,
+    0.89,
+    0.92
+   ],
+   "keep": 12.7,
+   "reading": "fails C"
+  },
+  {
+   "model": "LLaVA-1.5-7B",
+   "label": "LLaVA-1.5-7B (float32)",
+   "whole": 0.77,
+   "fitted": [
+    0.61,
+    0.55,
+    0.67
+   ],
+   "inspan": 0.22,
+   "next": 0.13,
+   "iw": [
+    33.9,
+    28.8,
+    39.2
+   ],
+   "rand": 1.6,
+   "vm": 0.3,
+   "pw": [
+    2.8,
+    0.0,
+    6.2
+   ],
+   "allmean": 54.7,
+   "mean": 48.2,
+   "share": [
+    0.87,
+    0.85,
+    0.88
+   ],
+   "keep": 12.4,
+   "reading": "holds"
+  },
+  {
+   "model": "BakLLaVA",
+   "label": "BakLLaVA (bfloat16)",
+   "whole": 0.74,
+   "fitted": [
+    0.66,
+    0.59,
+    0.73
+   ],
+   "inspan": 0.16,
+   "next": 0.05,
+   "iw": [
+    34.7,
+    29.2,
+    39.9
+   ],
+   "rand": 1.3,
+   "vm": 0.3,
+   "pw": [
+    7.5,
+    2.9,
+    13.5
+   ],
+   "allmean": 40.8,
+   "mean": 36.3,
+   "share": [
+    0.87,
+    0.84,
+    0.89
+   ],
+   "keep": 6.1,
+   "reading": "holds"
+  },
+  {
+   "model": "LLaVA-1.5-13B",
+   "label": "LLaVA-1.5-13B",
+   "whole": 0.54,
+   "fitted": [
+    0.46,
+    0.41,
+    0.53
+   ],
+   "inspan": 0.17,
+   "next": 0.09,
+   "iw": [
+    11.1,
+    7.8,
+    14.6
+   ],
+   "rand": 1.0,
+   "vm": 0.6,
+   "pw": [
+    6.5,
+    2.6,
+    11.8
+   ],
+   "allmean": 23.2,
+   "mean": 16.2,
+   "share": [
+    0.84,
+    0.8,
+    0.88
+   ],
+   "keep": 8.6,
+   "reading": "holds"
+  },
+  {
+   "model": "Qwen2.5-VL-7B",
+   "label": "Qwen2.5-VL-7B",
+   "whole": 0.86,
+   "fitted": [
+    0.78,
+    0.72,
+    0.84
+   ],
+   "inspan": 0.32,
+   "next": 0.06,
+   "iw": [
+    43.9,
+    38.3,
+    49.1
+   ],
+   "rand": 1.5,
+   "vm": 0.9,
+   "pw": [
+    2.5,
+    0.0,
+    6.3
+   ],
+   "allmean": 73.9,
+   "mean": 57.0,
+   "share": [
+    0.76,
+    0.74,
+    0.78
+   ],
+   "keep": 9.4,
+   "reading": "holds"
+  }
+ ],
+ "proj256": {
+  "BakLLaVA": {
+   "iw": [
+    34.0,
+    28.8,
+    39.2
+   ],
+   "pw": [
+    2.9,
+    0.0,
+    6.0
+   ]
+  },
+  "LLaVA-1.5": {
+   "iw": [
+    42.3,
+    37.1,
+    48.2
+   ],
+   "pw": [
+    3.7,
+    0.9,
+    7.4
+   ]
+  },
+  "LLaVA-NeXT": {
+   "iw": [
+    36.1,
+    31.0,
+    41.4
+   ],
+   "pw": [
+    4.5,
+    1.0,
+    8.8
+   ]
+  }
+ }
+}

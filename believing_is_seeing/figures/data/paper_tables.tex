@@ -1,0 +1,29 @@
+% Table 1 and the API-model table as typeset in the paper. fig_cues_path.py reads the cells marked with a
+% dagger from here.
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.1pt}
+\caption{\textbf{Eleven models, eight architectures} (WHOOPS conflicts). $a$, $b$: precision and prior weights of the additive model with 95\% intervals (\cref{sec:rule}). Dose grid: size in pixels at which blur and noise are applied (full: the original image). Crossing: relative depth at which the image-site and answer-site curves of the band map cross, interpolated on band starts (\cref{sec:where}); single-layer crossings are 0.03 to 0.07 later (Supp.~P). Readout: AUROC of the untrained readout (\cref{sec:read}) at 0.625 / 0.75 of depth. Heads: image-wins reversed by mean-ablating the top-20 heads / range over 20 layer-matched random sets (3 on Qwen2.5-VL). Object $-$ rest: difference in margin shift under gray, in logits. $\dagger$: from the run that fixes the library version (Supp.~M).}\label{tab:models}
+\begin{tabular}{@{}llcccccccc@{}}\toprule
+Model & Image pathway & Vision-win & Dose grid & $a$ (precision) & $b$ (prior) & Crossing & Readout & Heads / random & Object $-$ rest \\ \midrule
+LLaVA-NeXT-7B & CLIP, MLP, multi-crop & 0.736 & full & 0.11 [0.03, 0.18] & 0.19 [0.06, 0.32] & 0.57 & 0.80 / 0.85 & 11.8\% / 0.0--0.7\% & $-$0.55 [$-$0.80, $-$0.32] \\
+LLaVA-1.5-7B & CLIP, MLP & 0.734 & 336 & 0.31 [0.23, 0.40] & 0.22 [0.10, 0.35] & 0.58 & 0.83 / 0.88 & 10.5\% / 0.0--1.4\% & $-$0.38 [$-$0.57, $-$0.19] \\
+BakLLaVA-7B & CLIP, MLP & 0.743 & 336 & 0.31 [0.24, 0.39] & 0.15 [0.04, 0.26] & 0.59 & 0.80 / 0.86 & 14.7\% / 0.7--3.3\% & $-$0.31 [$-$0.60, $-$0.04] \\
+Qwen2.5-VL-7B & ViT, MLP, dynamic res. & 0.798 & full & 0.13 [0.06, 0.20]$^\dagger$ & 0.14 [0.02, 0.26]$^\dagger$ & 0.73 & 0.58 / 0.57 & 7.3\% / 1.8--2.4\% & $-$0.46 [$-$0.79, $-$0.16] \\
+InstructBLIP-7B & Q-Former & 0.787 & 224 & 0.33 [0.23, 0.42] & 0.18 [0.04, 0.31] & 0.55 & 0.89 / 0.93 & 8.7\% / 0.0--1.9\% & $-$0.52 [$-$0.71, $-$0.32] \\
+Idefics2-8B & Perceiver resampler & 0.816 & full & 0.15 [0.06, 0.24] & 0.19 [0.02, 0.35] & 0.57 & 0.83 / 0.90 & 4.1\% / 0.0--2.4\% & $-$0.40 [$-$0.73, $-$0.11] \\
+LFM2-VL-3B & Conv--attention LM & 0.771 & full & 0.17 [0.10, 0.23] & 0.19 [0.04, 0.33] & 0.66 & 0.63 / 0.78 & 21.1\% / 0.0--1.3\% & $-$0.27 [$-$0.50, $-$0.08] \\
+Fuyu-8B & Raw patches & 0.675 & full & 0.22 [0.13, 0.31] & 0.24 [0.13, 0.34] & 0.74 & 0.54 / 0.72 & 11.5\% / 0.0--0.8\% & $-$0.57 [$-$0.81, $-$0.36] \\
+Emu3-Chat & Discrete VQ tokens & 0.641 & 512$^2$ & 0.31 [0.22, 0.40] & 0.23 [0.11, 0.35] & 0.68 & 0.74 / 0.81 & 25.2\% / 0.7--6.5\% & $-$0.34 [$-$0.63, $-$0.05] \\
+Llama-3.2-11B & Cross-attention & 0.745 & 560 & 0.22 [0.14, 0.31] & 0.24 [0.11, 0.38] & 0.53 & 0.82 / 0.90 & 6.5\% / 0.0--1.9\% & $-$0.43 [$-$0.67, $-$0.18] \\
+Gemma-3-12B & SigLIP, pooled & 0.806 & full & 0.16 [0.08, 0.25] & 0.09 [$-$0.02, 0.19] & 0.59 & 0.82 / 0.93 & 1.8\% / 0.0\% & $-$0.20 [$-$0.67, 0.27] \\ \bottomrule
+\end{tabular}\end{table*}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Three API models} (WHOOPS). Calls, with none failed. Vision-win on prior-valid items with 95\% intervals; at blur 8 and noise 60; $a$ and $b$ of the additive model with the prior from the open models; share of crop items that keep the image's answer under the object crop and the random crop, and their difference.}\label{tab:frontier}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccccc}\toprule
+Model & Calls & Prior-valid & Vision-win & Blur 8 & Noise 60 & $a$ & $b$ & Object / random crop & Difference \\ \midrule
+GPT-6.1 Sol & 2,557 & 318 & 0.901 [0.862, 0.933] & 0.761 & 0.793 & 0.27 [0.19, 0.36] & 0.13 [0.03, 0.23] & 0.83 / 0.31 ($n$=58) & 0.52 [0.38, 0.66] \\
+Claude Sonnet 5.5 & 2,431 & 297 & 0.920 [0.885, 0.950] & 0.842 & 0.879 & 0.18 [0.08, 0.27] & 0.07 [$-$0.07, 0.20] & 0.91 / 0.30 ($n$=53) & 0.60 [0.47, 0.74] \\
+Gemini 4 Argon & 2,535 & 314 & 0.951 [0.922, 0.975] & 0.908 & 0.924 & 0.18 [0.09, 0.28] & 0.11 [$-$0.06, 0.26] & 0.90 / 0.51 ($n$=41) & 0.39 [0.22, 0.56] \\ \bottomrule
+\end{tabular}}\end{table}
+

@@ -32,7 +32,7 @@ What came out (*Trust What They Can Discern*, one model):
 - Edits of the image move the outcome in a graded way: saturation up, blur and noise down. These are the
   paper's causal tests.
 - The outcome can be decoded from the model's own layer-20 representation of the attended tokens (AUC
-  0.71), better than from an external encoder given the same image (0.60).
+  0.71), better than from an external encoder given the same image (0.69 against 0.62 on matched folds).
 - After correction within each family, three properties predict the outcome: overlap with the concept
   direction, a decodability score, and the size of the attended region.
 - Separation from the language prior, which the plan listed as a candidate, does not predict the outcome.

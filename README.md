@@ -13,6 +13,18 @@ The second paper extends the first. `src/arbitration` is a short reference imple
 measurement both papers use (scoring, image edits, bootstrap, band map, additive model). The analysis
 scripts and the tests use it. The experiment notebooks carry their own copies of the same functions.
 
+## Where to start
+
+| If you want | Read |
+|---|---|
+| The findings in two paragraphs | [What the papers found](#what-the-papers-found) |
+| Every experiment with its outcome, including what failed | [`docs/experiments.md`](docs/experiments.md) |
+| The tests whose criteria were fixed in advance, and how each came out | [`docs/prespecified_tests.md`](docs/prespecified_tests.md) |
+| The original research question and how the plan changed | [`docs/research_plan.md`](docs/research_plan.md) |
+| Which notebook and report each table and figure comes from | [`believing_is_seeing/RESULTS.md`](believing_is_seeing/RESULTS.md) |
+| What was rerun for this release and what could not be checked | [`docs/provenance.md`](docs/provenance.md) |
+| The papers | [`papers/`](papers/) |
+
 ## What the papers found
 
 **Trust What They Can Discern.** We show LLaVA-NeXT images that contradict what it expects, for example a
@@ -34,6 +46,22 @@ layers), where a small set of attention heads (twenty per model) writes it into 
 those heads reverses up to a quarter of the image wins, more than removing random heads of the same
 layers. Amplifying them wins back only 12 to 33% of the overridden images.
 
+![Weights of the two cues and the effect of object edits, per model](docs/figures/fig_cues.png)
+
+*Paper 2, Fig. 2.* (a, b) Weights of the additive model for image precision and prior strength, with
+intervals, on eleven open and three API models. (c) Margin shift from graying the object, the rest of the
+image, or a same-size region elsewhere. (d) Object minus rest under gray, blur and noise. (e) Change in
+image-win rate ("vision-win" in the papers) under blur and noise, at the model's input size (solid) and on the full-size image (dashed).
+
+![Band map on nine models, ordered by crossing depth](docs/figures/fig_path.png)
+
+*Paper 2, Fig. 4.* Each curve is the share of the gray edit's effect reproduced by patching a grayscale
+copy's activations into the clean run in one band of layers, at the image positions (blue) or at the
+answer position (black). Dotted: items where image and prior agree. Vertical line: crossing depth. Bottom
+row: how well the decision can be read at each depth (AUROC).
+
+Both figures are rebuilt from the data in this repository by `bash believing_is_seeing/figures/build.sh`.
+
 ## Layout
 
 ```
@@ -44,6 +72,10 @@ believing_is_seeing/           paper 2: notebooks, job configs, analysis scripts
 papers/                        the two PDFs
 docs/data.md                   data sources, licenses, and where the large files come from
 docs/provenance.md             what was rerun for this release, and numbers without a saved output
+docs/experiments.md            every experiment of both papers with its outcome
+docs/prespecified_tests.md     paper 2: the tests with criteria fixed in advance, and their outcomes
+docs/research_plan.md          the original research question and how the plan changed
+docs/figures/                  the two figures shown in this README
 ```
 
 ## Install
